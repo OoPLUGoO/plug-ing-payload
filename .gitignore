@@ -1,0 +1,27 @@
+# PS5 Payload SDK & Build Artifacts
+ps5-payload/.sdk/
+ps5-payload/build/
+ps5-payload/src/web_assets.h
+ps5-payload/src/media_assets.h
+ps5-payload/src/media_assets.S
+ps5-payload/plug-ing-payload-host
+ps5-payload/assets/pic0.*
+ps5-payload/*.elf
+ps5-payload/*.o
+
+# Built Binaries & Logs (upload .elf to GitHub Releases instead)
+output/*.elf
+output/*.bin
+output/*.log
+payloads/*.elf
+payloads/*.bin
+
+# Python / OS / IDE Junk
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

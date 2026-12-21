@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "ps5_ip": "192.168.1.167",
+    "ps5_port": 9021,
+    "tcp_timeout_sec": 8,
+    "http_timeout_sec": 10
+  },
+  "profiles": [
+    {
+      "id": "gta-vi-vicefx-thai",
+      "name": "GTA VI",
+      "subtitle": "Frame Gen + Game/Modmenu [PLUG]",
+      "badge": "PS5",
+      "accent": "#ff2a85",
+      "ps5_ip": "",
+      "ps5_port": 9021,
+      "title_id": "PPSA38500",
+      "launch_url": "http://127.0.0.1:19113/api/ps5/app/launch",
+      "pre_launch_payloads": [
+        {
+          "file": "GTA6 LPZ FRAME Gen 2.0.elf",
+          "delay_after_ms": 2000
+        },
+        {
+          "file": "GTA6 [MOD THAI][PLUG].elf",
+          "delay_after_ms": 2000
+        },
+        {
+          "file": "PS5Debug-NG.elf",
+          "delay_after_ms": 2000
+        }
+      ],
+      "post_launch_delay_sec": 45,
+      "post_launch_payload": "GTA6 Menu Leonida (เปิด PS5Debug-NGก่อน).elf",
+      "restart_warning": true,
+      "notes": "Auto-launches PPSA38500 via local PS5Upload engine (127.0.0.1:19113). Reboot PS5 before switching between different frame-generation or FPS payloads."
+    }
+  ]
+}

@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090612" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="[PLUG]-ing - Payload" />
+  <title>[PLUG]-ing - Payload</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg-0: #090612;
+      --bg-1: #120c22;
+      --bg-2: #1b1233;
+      --card: rgba(23, 15, 44, 0.86);
+      --card-border: rgba(255, 42, 133, 0.25);
+      --pink: #ff2a85;
+      --pink-soft: rgba(255, 42, 133, 0.16);
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.14);
+      --gold: #ffb800;
+      --gold-soft: rgba(255, 184, 0, 0.16);
+      --purple: #9d4edd;
+      --green: #22f59d;
+      --red: #ff4769;
+      --text: #f7f4ff;
+      --muted: #a699c4;
+      --radius: 18px;
+      --shadow-pink: 0 0 24px rgba(255, 42, 133, 0.28);
+      --shadow-cyan: 0 0 24px rgba(0, 240, 255, 0.22);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-0);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Noto Sans Thai", sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(255, 42, 133, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(157, 78, 221, 0.20), transparent 45%),
+        linear-gradient(180deg, #0b0716 0%, #090612 55%, #0c071a 100%);
+      background-attachment: fixed;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Subtle retro Vice horizon grid overlay at top */
+    .vice-grid {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 133, 0.25) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      background: rgba(9, 6, 18, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 42, 133, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.35);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ff2a85 0%, #ff8a3d 48%, #00f0ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pill-clickable {
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .pill-clickable:active { transform: scale(0.96); }
+    .pill-clickable:hover { border-color: var(--cyan); }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
+    }
+    .dot.offline { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .dot.pulse { animation: pulseDot 1.3s infinite; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      min-height: 42px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .btn-lang {
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(0, 240, 255, 0.22));
+      border-color: rgba(255, 42, 133, 0.55);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff2a85 0%, #c724b1 55%, #00c6ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: var(--shadow-pink);
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 0 28px rgba(255, 42, 133, 0.48);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(0, 145, 255, 0.28));
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: #d9feff;
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.24), rgba(255, 102, 0, 0.28));
+      border: 1px solid rgba(255, 184, 0, 0.55);
+      color: #fff2cc;
+    }
+
+    .btn-danger {
+      background: rgba(255, 71, 105, 0.18);
+      border: 1px solid rgba(255, 71, 105, 0.52);
+      color: #ffd5dd;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Active Sequence Runner */
+    .runner-card {
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.14), 0 10px 32px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .runner-card.state-failed {
+      border-color: rgba(255, 71, 105, 0.65);
+      box-shadow: 0 0 28px rgba(255, 71, 105, 0.2);
+    }
+
+    .runner-card.state-completed {
+      border-color: rgba(34, 245, 157, 0.55);
+      box-shadow: 0 0 28px rgba(34, 245, 157, 0.18);
+    }
+
+    .runner-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .runner-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .runner-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .st-idle { background: rgba(255,255,255,0.08); color: var(--muted); }
+    .st-running_pre, .st-launching, .st-running_post {
+      background: var(--cyan-soft); color: var(--cyan); border-color: rgba(0,240,255,0.4);
+    }
+    .st-countdown {
+      background: var(--pink-soft); color: #ff7ab5; border-color: rgba(255,42,133,0.45);
+    }
+    .st-paused {
+      background: var(--gold-soft); color: var(--gold); border-color: rgba(255,184,0,0.45);
+    }
+    .st-completed {
+      background: rgba(34, 245, 157, 0.16); color: var(--green); border-color: rgba(34,245,157,0.45);
+    }
+    .st-failed, .st-cancelled {
+      background: rgba(255, 71, 105, 0.18); color: #ff8098; border-color: rgba(255,71,105,0.5);
+    }
+
+    .warning-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.38);
+      color: #ffe399;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .launch-prompt-banner {
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 133, 0.22));
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.22);
+      margin: 12px 0;
+      text-align: center;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(255, 42, 133, 0.38); }
+    }
+
+    .launch-prompt-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .launch-prompt-sub {
+      font-size: 0.8rem;
+      color: #d7faff;
+      margin-top: 3px;
+    }
+
+    /* Countdown Box */
+    .countdown-box {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 6, 18, 0.72);
+      border: 1px solid rgba(255, 42, 133, 0.32);
+    }
+
+    .countdown-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .countdown-digits {
+      font-size: 2.6rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ff2a85, #ffb800, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+
+    .countdown-target {
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .countdown-target strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2a85 0%, #ff8a3d 45%, #00f0ff 100%);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+      transition: width 0.2s linear;
+    }
+
+    .runner-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .runner-controls {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* Step List inside Runner */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.84rem;
+    }
+
+    .step-item.sending, .step-item.waiting {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+    }
+    .step-item.done {
+      border-color: rgba(34, 245, 157, 0.32);
+    }
+    .step-item.failed {
+      border-color: rgba(255, 71, 105, 0.5);
+      background: rgba(255, 71, 105, 0.09);
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 42, 133, 0.22);
+      color: #ff9bc4;
+      flex-shrink: 0;
+    }
+
+    .step-file {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .step-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Game Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent, #ff2a85), #00f0ff);
+    }
+
+    .game-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .game-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent, #ff2a85), #5b1b9b);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 20px rgba(255, 42, 133, 0.3);
+    }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .game-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e4dbf7;
+    }
+    .chip-cyan { background: var(--cyan-soft); border-color: rgba(0,240,255,0.3); color: #9ff8ff; }
+    .chip-pink { background: var(--pink-soft); border-color: rgba(255,42,133,0.34); color: #ff9dc6; }
+    .chip-gold { background: var(--gold-soft); border-color: rgba(255,184,0,0.35); color: #ffe08a; }
+
+    .payload-chain {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+    }
+
+    .chain-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chain-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #ebe4fb;
+    }
+
+    .missing-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ff8ba0;
+      background: rgba(255, 71, 105, 0.16);
+      border: 1px solid rgba(255, 71, 105, 0.35);
+      border-radius: 6px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+    }
+
+    .ok-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .game-actions .btn-primary {
+      flex: 1;
+      min-height: 46px;
+      font-size: 0.94rem;
+    }
+
+    /* Live Logs */
+    .log-box {
+      background: #07040e;
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      height: 250px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
+
+    .log-line {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      word-break: break-word;
+    }
+
+    .log-ts { color: #716493; margin-right: 6px; }
+    .log-lvl { font-weight: 800; margin-right: 6px; }
+    .lvl-info { color: var(--cyan); }
+    .lvl-success { color: var(--green); }
+    .lvl-warn { color: var(--gold); }
+    .lvl-error { color: var(--red); }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #c8bce6;
+      letter-spacing: 0.03em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(9, 6, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 184, 0, 0.08);
+      border: 1px solid rgba(255, 184, 0, 0.24);
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+
+    .pre-row {
+      display: grid;
+      grid-template-columns: 1fr 96px auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+    .swatch.active {
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 3, 12, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #140d27;
+      border: 1px solid rgba(255, 42, 133, 0.35);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: 22px;
+        padding: 22px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(11, 7, 22, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 42, 133, 0.24);
+      padding: 6px 10px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 22%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink);
+      display: none;
+    }
+    .nav-badge.show { display: block; animation: pulseDot 1s infinite; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 99;
+      background: rgba(20, 13, 39, 0.96);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="vice-grid"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/static/icons/icon-192.png" alt="PLUG Icon" class="brand-logo" />
+        <div>
+          <div class="brand-title">[PLUG]-ing - Payload</div>
+          <div class="brand-sub" data-i18n="brandSub">PS5 Vice City Payload Launcher</div>
+        </div>
+      </div>
+      <div class="status-cluster">
+        <button class="btn-sm btn-lang" id="btnToggleLang" title="Switch Language">🌐 ไทย</button>
+        <button class="pill pill-clickable" id="ps5TargetPill" title="Jump to PS5 IP Settings">
+          <span class="dot" id="sseDot"></span>
+          <span id="headerTargetText">192.168.1.167:9021</span>
+        </button>
+        <button class="btn-sm btn-cyan" id="btnTestPs5Quick" data-i18n="testPs5">Test PS5</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION: Live Sequence Runner -->
+    <section id="sec-runner" class="hidden">
+      <div class="card runner-card" id="runnerCard">
+        <div class="runner-header">
+          <div>
+            <h2 class="runner-title" id="runnerProfileName">Active Sequence</h2>
+            <div class="runner-sub" id="runnerStepLabel">Ready</div>
+          </div>
+          <span class="badge-status st-idle" id="runnerStatusBadge">IDLE</span>
+        </div>
+
+        <div class="warning-banner hidden" id="runnerRestartWarn">
+          <span>⚠️</span>
+          <span data-i18n="rebootReminder">Reboot Reminder: Reboot your PS5 before switching between different frame-gen / FPS payloads.</span>
+        </div>
+
+        <!-- Manual Launch Prompt -->
+        <div class="launch-prompt-banner hidden" id="manualLaunchBanner">
+          <div class="launch-prompt-title" data-i18n="openGameNow">🎮 Open the game on PS5 now!</div>
+          <div class="launch-prompt-sub" id="manualLaunchSub" data-i18n="countdownSub">
+            Countdown is running — Payload #4 will send automatically at 0s.
+          </div>
+        </div>
+
+        <!-- Countdown Panel -->
+        <div class="countdown-box hidden" id="countdownBox">
+          <div class="countdown-top">
+            <div class="countdown-digits" id="countdownDigits">45s</div>
+            <div class="countdown-target">
+              <span data-i18n="nextPost4">Next: Post-Launch #4</span>
+              <strong id="countdownFileLabel">ps5-vicefx.elf</strong>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="countdownBar" style="width: 100%"></div>
+          </div>
+          <div class="runner-controls">
+            <button class="btn-gold" id="btnPauseResume">⏸ Pause</button>
+            <button class="btn-ghost" id="btnAdd10s">+10s</button>
+            <button class="btn-cyan" id="btnSendPostNow" data-i18n="send4Now">⚡ Send #4 Now</button>
+            <button class="btn-danger" id="btnCancelSeq" data-i18n="cancel">✖ Cancel</button>
+          </div>
+        </div>
+
+        <!-- Step Breakdown -->
+        <div class="step-list" id="runnerStepsList"></div>
+
+        <!-- Footer Controls (Cancel while pre-sending / Retry #4 after) -->
+        <div class="btn-row" style="margin-top: 14px; justify-content: flex-end;">
+          <button class="btn-danger hidden" id="btnCancelPre" data-i18n="cancelSeq">✖ Cancel Sequence</button>
+          <button class="btn-primary hidden" id="btnRetryPost" data-i18n="retry4">🔁 Retry #4</button>
+          <button class="btn-ghost btn-sm hidden" id="btnDismissRunner" data-i18n="hidePanel">Hide Panel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Game Cards Dashboard -->
+    <section id="sec-games">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="gameProfiles">🕹️ Game Profiles</h2>
+        <div class="btn-row">
+          <button class="btn-sm btn-ghost" id="btnRefreshPayloads"><span data-i18n="refreshElf">↻ Refresh .elf</span> (<span id="payloadCountNum">0</span>)</button>
+          <button class="btn-sm btn-cyan" id="btnNewProfile" data-i18n="newProfile">+ New Profile</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="profilesGrid"></div>
+    </section>
+
+    <!-- SECTION: Quick Single Payload Send -->
+    <section id="sec-quick">
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <h2 class="section-title" style="color: var(--pink);" data-i18n="quickSingle">⚡ Quick Single Payload</h2>
+          <span class="hint"><span data-i18n="sendsDirectly">Sends directly to</span> <strong id="quickTargetSpan">192.168.1.167:9021</strong></span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <select id="quickPayloadSelect" style="flex: 1; min-width: 190px;"></select>
+          <button class="btn-cyan" id="btnQuickSend" data-i18n="sendElf">Send .elf</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Live Session Log -->
+    <section id="sec-logs">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title"><span data-i18n="liveLog">📡 Live Log</span> <span class="hint" style="text-transform: none; font-weight: 500;">(output\session.log)</span></h2>
+          <div class="btn-row">
+            <button class="btn-sm btn-ghost" id="btnCopyLogs" data-i18n="copy">Copy</button>
+            <button class="btn-sm btn-ghost" id="btnClearLogs" data-i18n="clear">Clear</button>
+          </div>
+        </div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: PS5 Settings & Export -->
+    <section id="sec-settings">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="ps5Settings">⚙️ PS5 Connection Settings</h2>
+          <button class="btn-sm btn-ghost" id="btnExportProfiles" data-i18n="exportProfiles">💾 Export Profiles</button>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="setPs5Ip" data-i18n="lblPs5Ip">Default PS5 IP Address</label>
+            <input type="text" id="setPs5Ip" placeholder="192.168.1.167" />
+          </div>
+          <div class="field">
+            <label for="setPs5Port" data-i18n="lblPs5Port">Default ELF Loader Port</label>
+            <input type="number" id="setPs5Port" value="9021" min="1" max="65535" />
+          </div>
+          <div class="field">
+            <label for="setTcpTimeout" data-i18n="lblTcpTimeout">TCP Timeout (seconds)</label>
+            <input type="number" id="setTcpTimeout" value="8" min="1" max="120" />
+          </div>
+          <div class="field">
+            <label for="setHttpTimeout" data-i18n="lblHttpTimeout">Launch URL Timeout (seconds)</label>
+            <input type="number" id="setHttpTimeout" value="10" min="1" max="60" />
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 14px;">
+          <button class="btn-primary" id="btnSaveSettings" data-i18n="saveSettings">Save Settings</button>
+          <button class="btn-cyan" id="btnTestPs5Settings" data-i18n="testConn">Test PS5 Connection</button>
+        </div>
+
+        <div class="hint" style="margin-top: 14px;" id="lanUrlsHint">
+          Open this app on your phone using your PC's LAN IP on port 8080.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Profile Editor Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Edit Game Profile</h3>
+        <button class="btn-sm btn-ghost" id="btnCloseModal">✕</button>
+      </div>
+
+      <form id="profileForm" class="form-grid">
+        <input type="hidden" id="editId" />
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="editName">Game / Profile Name *</label>
+            <input type="text" id="editName" required placeholder="GTA VI (ViceFX + Thai Mod)" />
+          </div>
+          <div class="field">
+            <label for="editBadge">Icon / Badge (1–5 chars)</label>
+            <input type="text" id="editBadge" maxlength="6" placeholder="VI" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editSubtitle">Subtitle / Description</label>
+          <input type="text" id="editSubtitle" placeholder="ViceFX Frame Gen + Thai Localization" />
+        </div>
+
+        <div class="field">
+          <label>Card Neon Accent</label>
+          <div class="swatches" id="accentSwatches">
+            <button type="button" class="swatch" data-color="#ff2a85" style="background:#ff2a85"></button>
+            <button type="button" class="swatch" data-color="#00f0ff" style="background:#00f0ff"></button>
+            <button type="button" class="swatch" data-color="#ffb800" style="background:#ffb800"></button>
+            <button type="button" class="swatch" data-color="#9d4edd" style="background:#9d4edd"></button>
+            <button type="button" class="swatch" data-color="#22f59d" style="background:#22f59d"></button>
+          </div>
+          <input type="hidden" id="editAccent" value="#ff2a85" />
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="editPs5Ip">PS5 IP Override (optional)</label>
+            <input type="text" id="editPs5Ip" placeholder="Leave blank for default IP" />
+          </div>
+          <div class="field">
+            <label for="editPs5Port">PS5 Port</label>
+            <input type="number" id="editPs5Port" value="9021" min="1" max="65535" />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="editTitleId">Title ID (for {title_id})</label>
+            <input type="text" id="editTitleId" placeholder="PPSA38500" />
+          </div>
+          <div class="field">
+            <label for="editLaunchMethod">Auto-Launch HTTP Method</label>
+            <select id="editLaunchMethod">
+              <option value="POST">POST (JSON — PS5Upload)</option>
+              <option value="GET">GET (URL template)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <label for="editLaunchUrl">Auto-Launch URL (optional)</label>
+            <button type="button" class="btn-sm btn-ghost" id="btnPresetPs5Upload">⚡ PS5Upload Preset</button>
+          </div>
+          <input type="text" id="editLaunchUrl" placeholder="http://127.0.0.1:19113/api/ps5/app/launch" />
+        </div>
+
+        <div class="field">
+          <label for="editLaunchBody">Launch JSON Body (for POST, supports {ps5_ip} &amp; {title_id})</label>
+          <textarea id="editLaunchBody" style="min-height:54px; font-family:monospace; font-size:0.82rem;" placeholder='{"addr": "{ps5_ip}", "title_id": "{title_id}"}'></textarea>
+          <span class="hint">Leave Launch URL blank to always prompt manual game launch on PS5.</span>
+        </div>
+
+        <!-- Pre-launch payloads -->
+        <div class="field">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <label>Pre-Launch Payloads (sent sequentially)</label>
+            <button type="button" class="btn-sm btn-cyan" id="btnAddPreRow">+ Add Payload</button>
+          </div>
+          <div id="preRowsContainer" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+          <span class="hint">Pick `.elf` files from the `payloads\` folder. Delay is in milliseconds (default 2000ms).</span>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="editPostDelay">Post-Launch Delay (seconds)</label>
+            <input type="number" id="editPostDelay" value="45" min="0" max="600" />
+          </div>
+          <div class="field">
+            <label for="editPostPayload">Post-Launch Payload (#4)</label>
+            <select id="editPostPayload"></select>
+          </div>
+        </div>
+
+        <label class="switch-row" for="editRestartWarn">
+          <div>
+            <strong style="font-size:0.86rem; color:#ffe399;">⚠️ Reboot PS5 Warning</strong>
+            <div class="hint">Remind to reboot PS5 before switching frame-gen payloads</div>
+          </div>
+          <input type="checkbox" id="editRestartWarn" />
+        </label>
+
+        <div class="field">
+          <label for="editNotes">Notes (optional)</label>
+          <textarea id="editNotes" placeholder="Extra instructions or mod version notes..."></textarea>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: 6px;">
+          <button type="button" class="btn-danger hidden" id="btnDeleteProfile">🗑 Delete</button>
+          <div class="btn-row" style="margin-left:auto;">
+            <button type="button" class="btn-ghost" id="btnCancelModal">Cancel</button>
+            <button type="submit" class="btn-primary">💾 Save Profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="sec-games">
+      <span class="nav-icon">🕹️</span>
+      <span data-i18n="navGames">Games</span>
+    </button>
+    <button class="nav-btn" data-target="sec-runner">
+      <span class="nav-badge" id="navRunnerDot"></span>
+      <span class="nav-icon">🚀</span>
+      <span data-i18n="navRunner">Runner</span>
+    </button>
+    <button class="nav-btn" data-target="sec-logs">
+      <span class="nav-icon">📡</span>
+      <span data-i18n="navLogs">Logs</span>
+    </button>
+    <button class="nav-btn" data-target="sec-settings">
+      <span class="nav-icon">⚙️</span>
+      <span data-i18n="navSettings">Settings</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        langBtn: "🌐 ไทย",
+        brandSub: "PS5 Vice City Payload Launcher",
+        testPs5: "Test PS5",
+        rebootReminder: "Reboot Reminder: Reboot your PS5 before switching between different frame-gen / FPS payloads.",
+        openGameNow: "🎮 Open the game on PS5 now!",
+        countdownSub: "Countdown is running — Payload #4 will send automatically at 0s.",
+        nextPost4: "Next: Post-Launch #4",
+        pause: "⏸ Pause",
+        resume: "▶ Resume",
+        send4Now: "⚡ Send #4 Now",
+        cancel: "✖ Cancel",
+        cancelSeq: "✖ Cancel Sequence",
+        retry4: "🔁 Retry #4",
+        hidePanel: "Hide Panel",
+        gameProfiles: "🕹️ Game Profiles",
+        refreshElf: "↻ Refresh .elf",
+        newProfile: "+ New Profile",
+        quickSingle: "⚡ Quick Single Payload",
+        sendsDirectly: "Sends directly to",
+        sendElf: "Send .elf",
+        liveLog: "📡 Live Log",
+        copy: "Copy",
+        clear: "Clear",
+        ps5Settings: "⚙️ PS5 Connection Settings",
+        exportProfiles: "💾 Export Profiles",
+        lblPs5Ip: "Default PS5 IP Address",
+        lblPs5Port: "Default ELF Loader Port",
+        lblTcpTimeout: "TCP Timeout (seconds)",
+        lblHttpTimeout: "Launch URL Timeout (seconds)",
+        saveSettings: "Save Settings",
+        testConn: "Test PS5 Connection",
+        navGames: "Games",
+        navRunner: "Runner",
+        navLogs: "Logs",
+        navSettings: "Settings",
+        payloadsWord: "Payloads",
+        delayWord: "Delay",
+        autoLaunch: "Auto-Launch",
+        rebootWarnChip: "Reboot Warn",
+        missing: "missing",
+        ready: "ready",
+        launchSeq: "🚀 Launch Sequence",
+        editTitle: "Edit Game Profile",
+        newTitle: "New Game Profile",
+        langSwitched: "Switched to English"
+      },
+      th: {
+        langBtn: "🌐 EN",
+        brandSub: "ตัวส่ง Payload PS5 สไตล์ Vice City",
+        testPs5: "ทดสอบ PS5",
+        rebootReminder: "คำเตือน: ควรรีสตาร์ทเครื่อง PS5 ก่อนสลับใช้ Payload เพิ่มเฟรม (Frame Gen / FPS) ตัวอื่น",
+        openGameNow: "🎮 เปิดเกมบน PS5 ได้เลยตอนนี้!",
+        countdownSub: "กำลังนับถอยหลัง — Payload #4 จะถูกส่งอัตโนมัติเมื่อถึง 0 วิ",
+        nextPost4: "ส่งหลังเข้าเกม #4",
+        pause: "⏸ หยุดชั่วคราว",
+        resume: "▶ นับต่อ",
+        send4Now: "⚡ ส่ง #4 ทันที",
+        cancel: "✖ ยกเลิก",
+        cancelSeq: "✖ ยกเลิกลำดับ",
+        retry4: "🔁 ส่ง #4 ซ้ำ",
+        hidePanel: "ซ่อนแผง",
+        gameProfiles: "🕹️ โปรไฟล์เกม",
+        refreshElf: "↻ รีเฟรช .elf",
+        newProfile: "+ เพิ่มโปรไฟล์",
+        quickSingle: "⚡ ส่งไฟล์เดี่ยวทันที",
+        sendsDirectly: "ส่งตรงไปที่",
+        sendElf: "ส่ง .elf",
+        liveLog: "📡 บันทึกสถานะสด",
+        copy: "คัดลอก",
+        clear: "ล้าง",
+        ps5Settings: "⚙️ ตั้งค่าการเชื่อมต่อ PS5",
+        exportProfiles: "💾 ส่งออกโปรไฟล์",
+        lblPs5Ip: "IP ของเครื่อง PS5 (ค่าเริ่มต้น)",
+        lblPs5Port: "พอร์ต ELF Loader (ค่าเริ่มต้น)",
+        lblTcpTimeout: "เวลาหมดเขต TCP (วินาที)",
+        lblHttpTimeout: "เวลาหมดเขตลิงก์เปิดเกม (วินาที)",
+        saveSettings: "บันทึกการตั้งค่า",
+        testConn: "ทดสอบเชื่อมต่อ PS5",
+        navGames: "เกม",
+        navRunner: "ทำงาน",
+        navLogs: "บันทึก",
+        navSettings: "ตั้งค่า",
+        payloadsWord: "ไฟล์",
+        delayWord: "หน่วงเวลา",
+        autoLaunch: "เปิดอัตโนมัติ",
+        rebootWarnChip: "เตือนรีบูต",
+        missing: "ไม่พบไฟล์",
+        ready: "พร้อม",
+        launchSeq: "🚀 เริ่มส่งชุด Payload",
+        editTitle: "แก้ไขโปรไฟล์เกม",
+        newTitle: "สร้างโปรไฟล์เกมใหม่",
+        langSwitched: "เปลี่ยนเป็นภาษาไทยแล้ว"
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem("plug_lang") || "th",
+      settings: { ps5_ip: "192.168.1.167", ps5_port: 9021, tcp_timeout_sec: 8, http_timeout_sec: 10 },
+      profiles: [],
+      payloads: [],
+      lan_ips: [],
+      sequence: null,
+      logs: [],
+      runnerDismissed: false,
+      sse: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+
+    function applyLang() {
+      document.documentElement.lang = state.lang;
+      $("btnToggleLang").textContent = t("langBtn");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+      renderProfiles();
+      renderRunner();
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        ...opts
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || data.message || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function payloadExists(filename) {
+      return state.payloads.some((p) => p.name === filename);
+    }
+
+    // ---------------------------------------------------------------------
+    // Rendering
+    // ---------------------------------------------------------------------
+
+    function renderSettings() {
+      const s = state.settings;
+      $("setPs5Ip").value = s.ps5_ip || "";
+      $("setPs5Port").value = s.ps5_port || 9021;
+      $("setTcpTimeout").value = s.tcp_timeout_sec || 8;
+      $("setHttpTimeout").value = s.http_timeout_sec || 5;
+
+      const targetLabel = `${s.ps5_ip}:${s.ps5_port}`;
+      $("headerTargetText").textContent = targetLabel;
+      $("quickTargetSpan").textContent = targetLabel;
+
+      if (state.lan_ips && state.lan_ips.length) {
+        const urls = state.lan_ips.map((ip) => `http://${ip}:8080`).join("  •  ");
+        $("lanUrlsHint").innerHTML = `📱 Phone URL on same Wi-Fi: <strong style="color:var(--cyan)">${escapeHtml(urls)}</strong>`;
+      }
+    }
+
+    function renderQuickPayloadSelect() {
+      const sel = $("quickPayloadSelect");
+      $("payloadCountNum").textContent = state.payloads.length;
+      if (!state.payloads.length) {
+        sel.innerHTML = `<option value="">No .elf files found in payloads\\</option>`;
+        return;
+      }
+      sel.innerHTML = state.payloads
+        .map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${formatBytes(p.size_bytes)})</option>`)
+        .join("");
+    }
+
+    function renderProfiles() {
+      const grid = $("profilesGrid");
+      if (!state.profiles.length) {
+        grid.innerHTML = `
+          <div class="card" style="text-align:center; padding:32px 16px;">
+            <div style="font-size:1.4rem; margin-bottom:6px;">🎮</div>
+            <div style="font-weight:700; margin-bottom:4px;">No game profiles yet</div>
+            <div class="hint" style="margin-bottom:14px;">Create a profile to automate your PS5 payload sequence.</div>
+            <button class="btn-primary" onclick="openProfileModal()">+ Create First Profile</button>
+          </div>
+        `;
+        return;
+      }
+
+      const seqActive = !!(state.sequence && state.sequence.active);
+
+      grid.innerHTML = state.profiles.map((p) => {
+        const pre = p.pre_launch_payloads || [];
+        const hasPost = !!(p.post_launch_payload && p.post_launch_payload.trim());
+        const totalPayloads = pre.length + (hasPost ? 1 : 0);
+        const effIp = (p.ps5_ip && p.ps5_ip.trim()) ? p.ps5_ip.trim() : state.settings.ps5_ip;
+        const effPort = p.ps5_port || state.settings.ps5_port || 9021;
+
+        const chainRows = [
+          ...pre.map((item, idx) => {
+            const exists = payloadExists(item.file);
+            return `
+              <div class="chain-row">
+                <span class="chain-name">${idx + 1}. ${escapeHtml(item.file)}</span>
+                ${exists ? `<span class="ok-tag">✓ ${item.delay_after_ms}ms</span>` : `<span class="missing-tag">missing</span>`}
+              </div>
+            `;
+          }),
+          hasPost ? `
+            <div class="chain-row" style="border-top:1px dashed rgba(255,255,255,0.1); padding-top:5px; margin-top:2px;">
+              <span class="chain-name" style="color:var(--cyan);">⏱ ${p.post_launch_delay_sec}s → #${pre.length + 1} ${escapeHtml(p.post_launch_payload)}</span>
+              ${payloadExists(p.post_launch_payload) ? `<span class="ok-tag">✓ ready</span>` : `<span class="missing-tag">missing</span>`}
+            </div>
+          ` : ""
+        ].join("");
+
+        return `
+          <article class="card game-card" style="--accent: ${escapeHtml(p.accent || '#ff2a85')}">
+            <div class="game-top">
+              <div class="game-badge">${escapeHtml(p.badge || "PS5")}</div>
+              <div class="game-info">
+                <h3 class="game-name">${escapeHtml(p.name)}</h3>
+                ${p.subtitle ? `<div class="game-subtitle">${escapeHtml(p.subtitle)}</div>` : ""}
+              </div>
+              <button class="btn-sm btn-ghost" onclick="openProfileModal('${escapeHtml(p.id)}')" title="Edit Profile">✏️</button>
+            </div>
+
+            <div class="meta-chips">
+              <span class="chip chip-pink">📦 ${totalPayloads} ${escapeHtml(t("payloadsWord"))}</span>
+              <span class="chip chip-cyan">⏱ ${p.post_launch_delay_sec}s ${escapeHtml(t("delayWord"))}</span>
+              <span class="chip">🎯 ${escapeHtml(effIp)}:${effPort}</span>
+              ${p.launch_url ? `<span class="chip chip-cyan">🎮 ${escapeHtml(t("autoLaunch"))}${p.title_id ? ` (${escapeHtml(p.title_id)})` : ""}</span>` : ""}
+              ${p.restart_warning ? `<span class="chip chip-gold">⚠️ ${escapeHtml(t("rebootWarnChip"))}</span>` : ""}
+            </div>
+
+            <div class="payload-chain">${chainRows || `<span class="hint">No payloads configured</span>`}</div>
+
+            <div class="game-actions">
+              <button class="btn-primary" ${seqActive ? "disabled" : ""} onclick="startSequence('${escapeHtml(p.id)}')">
+                ${escapeHtml(t("launchSeq"))}
+              </button>
+              ${hasPost ? `<button class="btn-cyan" ${seqActive ? "disabled" : ""} onclick="retryPost('${escapeHtml(p.id)}')" title="Send post-launch payload #4 directly">⚡ #4</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderRunner() {
+      const s = state.sequence;
+      const sec = $("sec-runner");
+      const navDot = $("navRunnerDot");
+
+      if (!s || (s.status === "idle" && !s.profile_id)) {
+        sec.classList.add("hidden");
+        navDot.classList.remove("show");
+        return;
+      }
+
+      if (s.active) {
+        state.runnerDismissed = false;
+      }
+      if (state.runnerDismissed && !s.active) {
+        sec.classList.add("hidden");
+      } else {
+        sec.classList.remove("hidden");
+      }
+
+      navDot.classList.toggle("show", !!s.active);
+
+      const card = $("runnerCard");
+      card.classList.remove("state-failed", "state-completed");
+      if (s.status === "failed") card.classList.add("state-failed");
+      if (s.status === "completed") card.classList.add("state-completed");
+
+      $("runnerProfileName").textContent = `${s.profile_name} (${s.target_ip}:${s.target_port})`;
+      $("runnerStepLabel").textContent = s.current_step_label || "";
+
+      const badge = $("runnerStatusBadge");
+      badge.className = `badge-status st-${s.status}`;
+      badge.textContent = s.status.replace("_", " ").toUpperCase();
+
+      $("runnerRestartWarn").classList.toggle("hidden", !s.restart_warning);
+
+      // Manual launch banner
+      const showPrompt = !!s.manual_launch_prompt && ["launching", "countdown", "paused"].includes(s.status);
+      $("manualLaunchBanner").classList.toggle("hidden", !showPrompt);
+      if (showPrompt && s.launch_step && s.launch_step.message) {
+        $("manualLaunchSub").textContent = `${s.launch_step.message} — Payload #4 will auto-send at 0s.`;
+      }
+
+      // Countdown box
+      const inCountdown = ["countdown", "paused"].includes(s.status);
+      $("countdownBox").classList.toggle("hidden", !inCountdown);
+      if (inCountdown) {
+        const rem = Math.max(0, Math.ceil(s.countdown_remaining_sec || 0));
+        const total = Math.max(1, s.countdown_total_sec || 1);
+        const pct = Math.max(0, Math.min(100, ((s.countdown_remaining_sec || 0) / total) * 100));
+        $("countdownDigits").textContent = `${rem}s`;
+        $("countdownFileLabel").textContent = (s.post_step && s.post_step.file) || "Post-launch payload";
+        $("countdownBar").style.width = `${pct}%`;
+        $("btnPauseResume").textContent = s.paused ? t("resume") : t("pause");
+      }
+
+      // Step list
+      const rows = [];
+      (s.pre_steps || []).forEach((st) => {
+        let meta = st.status;
+        if (st.status === "done") meta = `✓ ${formatBytes(st.bytes_sent)} (${st.elapsed_ms}ms)`;
+        else if (st.status === "sending") meta = "Sending...";
+        else if (st.status === "waiting") meta = `Wait ${st.delay_after_ms}ms...`;
+        else if (st.status === "failed") meta = `✖ ${st.error || "Failed"}`;
+
+        rows.push(`
+          <div class="step-item ${escapeHtml(st.status)}">
+            <div class="step-left">
+              <span class="step-num">#${st.index}</span>
+              <span class="step-file">${escapeHtml(st.file)}</span>
+            </div>
+            <span class="step-meta">${escapeHtml(meta)}</span>
+          </div>
+        `);
+      });
+
+      // Launch step row
+      if (s.launch_step && s.launch_step.status !== "pending") {
+        const lClass = s.launch_step.status === "auto_launched" ? "done" : "waiting";
+        rows.push(`
+          <div class="step-item ${lClass}">
+            <div class="step-left">
+              <span class="step-num" style="background:var(--cyan-soft); color:var(--cyan);">🎮</span>
+              <span class="step-file">Game Launch</span>
+            </div>
+            <span class="step-meta">${escapeHtml(s.launch_step.message || s.launch_step.status)}</span>
+          </div>
+        `);
+      }
+
+      // Post-launch payload #4 row
+      if (s.post_step && s.post_step.file) {
+        const ps = s.post_step;
+        let meta = ps.status;
+        if (ps.status === "pending" && inCountdown) meta = `In ${Math.ceil(s.countdown_remaining_sec)}s`;
+        else if (ps.status === "sending") meta = "Sending...";
+        else if (ps.status === "done") meta = `✓ ${formatBytes(ps.bytes_sent)} (${ps.elapsed_ms}ms)`;
+        else if (ps.status === "failed") meta = `✖ ${ps.error || "Failed"}`;
+
+        rows.push(`
+          <div class="step-item ${escapeHtml(ps.status)}">
+            <div class="step-left">
+              <span class="step-num" style="background:var(--gold-soft); color:var(--gold);">#${(s.pre_steps || []).length + 1}</span>
+              <span class="step-file">${escapeHtml(ps.file)}</span>
+            </div>
+            <span class="step-meta">${escapeHtml(meta)}</span>
+          </div>
+        `);
+      }
+
+      $("runnerStepsList").innerHTML = rows.join("");
+
+      $("btnCancelPre").classList.toggle("hidden", !(s.active && !inCountdown));
+      $("btnRetryPost").classList.toggle("hidden", !(s.can_retry_post && !s.active));
+      $("btnDismissRunner").classList.toggle("hidden", !!s.active);
+
+      renderProfiles();
+    }
+
+    function appendLogEntry(entry, autoScroll = true) {
+      const box = $("logBox");
+      const div = document.createElement("div");
+      div.className = "log-line";
+      const lvl = (entry.level || "info").toLowerCase();
+      if (entry.source === "history" && !entry.ts) {
+        div.innerHTML = `<span class="lvl-${escapeHtml(lvl)}">${escapeHtml(entry.message)}</span>`;
+      } else {
+        div.innerHTML = `<span class="log-ts">[${escapeHtml(entry.ts || "")}]</span><span class="log-lvl lvl-${escapeHtml(lvl)}">${escapeHtml(lvl.toUpperCase())}</span><span>${escapeHtml(entry.message)}</span>`;
+      }
+      box.appendChild(div);
+      while (box.children.length > 300) {
+        box.removeChild(box.firstChild);
+      }
+      if (autoScroll) {
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function renderAllLogs() {
+      const box = $("logBox");
+      box.innerHTML = "";
+      state.logs.forEach((entry) => appendLogEntry(entry, false));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // ---------------------------------------------------------------------
+    // Actions
+    // ---------------------------------------------------------------------
+
+    async function loadInitialData() {
+      try {
+        const [cfg, logsRes] = await Promise.all([api("/api/config"), api("/api/logs")]);
+        state.settings = cfg.settings;
+        state.profiles = cfg.profiles;
+        state.payloads = cfg.payloads;
+        state.lan_ips = cfg.lan_ips || [];
+        state.sequence = cfg.sequence;
+        state.logs = logsRes.logs || [];
+
+        renderSettings();
+        renderQuickPayloadSelect();
+        renderProfiles();
+        renderRunner();
+        renderAllLogs();
+      } catch (err) {
+        showToast(`Failed to load config: ${err.message}`);
+      }
+    }
+
+    async function refreshPayloads() {
+      try {
+        const res = await api("/api/payloads");
+        state.payloads = res.payloads || [];
+        renderQuickPayloadSelect();
+        renderProfiles();
+        showToast(`Found ${state.payloads.length} .elf file(s) in payloads\\`);
+      } catch (err) {
+        showToast(`Refresh failed: ${err.message}`);
+      }
+    }
+
+    async function startSequence(profileId) {
+      try {
+        state.runnerDismissed = false;
+        const seqState = await api("/api/sequence/start", {
+          method: "POST",
+          body: JSON.stringify({ profile_id: profileId })
+        });
+        state.sequence = seqState;
+        renderRunner();
+        $("sec-runner").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function retryPost(profileId) {
+      try {
+        state.runnerDismissed = false;
+        const res = await api("/api/sequence/retry-post", {
+          method: "POST",
+          body: JSON.stringify({ profile_id: profileId || (state.sequence && state.sequence.profile_id) })
+        });
+        state.sequence = res.state;
+        renderRunner();
+        showToast(res.result.ok ? "Payload #4 sent!" : `Retry #4 failed: ${res.result.error}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function testPs5Connection() {
+      try {
+        const ip = $("setPs5Ip").value.trim() || state.settings.ps5_ip;
+        const port = parseInt($("setPs5Port").value, 10) || state.settings.ps5_port;
+        showToast(`Testing ${ip}:${port}...`);
+        const res = await api("/api/ps5/test", {
+          method: "POST",
+          body: JSON.stringify({ ps5_ip: ip, ps5_port: port })
+        });
+        const pu = res.ps5upload ? (res.ps5upload.ok ? " | PS5Upload Auto-Launch OK" : " | PS5Upload offline") : "";
+        showToast((res.ok ? `✅ ${res.message}` : `⚠️ ${res.message}`) + pu);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // Profile Editor Modal
+    // ---------------------------------------------------------------------
+
+    function buildElfOptionsHtml(selectedValue, allowBlank = false) {
+      const names = state.payloads.map((p) => p.name);
+      const opts = [];
+      if (allowBlank) {
+        opts.push(`<option value="">— None —</option>`);
+      }
+      if (selectedValue && !names.includes(selectedValue)) {
+        opts.push(`<option value="${escapeHtml(selectedValue)}" selected>${escapeHtml(selectedValue)} (not in payloads\\)</option>`);
+      }
+      names.forEach((name) => {
+        const sel = name === selectedValue ? "selected" : "";
+        opts.push(`<option value="${escapeHtml(name)}" ${sel}>${escapeHtml(name)}</option>`);
+      });
+      if (!allowBlank && !selectedValue && !names.length) {
+        opts.push(`<option value="">No .elf files in payloads\\</option>`);
+      }
+      return opts.join("");
+    }
+
+    function addPreRow(file = "", delayMs = 2000) {
+      const container = $("preRowsContainer");
+      const row = document.createElement("div");
+      row.className = "pre-row";
+      row.innerHTML = `
+        <select class="pre-file">${buildElfOptionsHtml(file, false)}</select>
+        <input type="number" class="pre-delay" value="${Number(delayMs) || 0}" min="0" max="60000" step="250" title="Delay after (ms)" />
+        <button type="button" class="btn-sm btn-danger" title="Remove">✕</button>
+      `;
+      row.querySelector("button").addEventListener("click", () => row.remove());
+      container.appendChild(row);
+    }
+
+    function setActiveSwatch(color) {
+      $("editAccent").value = color || "#ff2a85";
+      document.querySelectorAll("#accentSwatches .swatch").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.color.toLowerCase() === (color || "#ff2a85").toLowerCase());
+      });
+    }
+
+    function openProfileModal(profileId = null) {
+      const isEdit = !!profileId;
+      const p = isEdit ? state.profiles.find((item) => item.id === profileId) : null;
+
+      $("modalTitle").textContent = isEdit ? t("editTitle") : t("newTitle");
+      $("editId").value = p ? p.id : "";
+      $("editName").value = p ? p.name : "";
+      $("editSubtitle").value = p ? (p.subtitle || "") : "";
+      $("editBadge").value = p ? (p.badge || "PS5") : "PS5";
+      setActiveSwatch(p ? p.accent : "#ff2a85");
+      $("editPs5Ip").value = p ? (p.ps5_ip || "") : "";
+      $("editPs5Port").value = p ? (p.ps5_port || 9021) : (state.settings.ps5_port || 9021);
+      $("editTitleId").value = p ? (p.title_id || "") : "";
+      $("editLaunchUrl").value = p ? (p.launch_url || "") : "";
+      $("editLaunchMethod").value = p ? ((p.launch_method || (p.launch_body ? "POST" : "GET")).toUpperCase()) : "POST";
+      $("editLaunchBody").value = p ? (p.launch_body || "") : "";
+      $("editPostDelay").value = p ? (p.post_launch_delay_sec ?? 45) : 45;
+      $("editPostPayload").innerHTML = buildElfOptionsHtml(p ? (p.post_launch_payload || "") : "", true);
+      $("editRestartWarn").checked = p ? !!p.restart_warning : false;
+      $("editNotes").value = p ? (p.notes || "") : "";
+
+      const preContainer = $("preRowsContainer");
+      preContainer.innerHTML = "";
+      if (p && p.pre_launch_payloads && p.pre_launch_payloads.length) {
+        p.pre_launch_payloads.forEach((item) => addPreRow(item.file, item.delay_after_ms));
+      } else if (!isEdit) {
+        addPreRow(state.payloads[0] ? state.payloads[0].name : "", 2000);
+      }
+
+      $("btnDeleteProfile").classList.toggle("hidden", !isEdit);
+      $("profileModal").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      $("profileModal").classList.remove("open");
+    }
+
+    // ---------------------------------------------------------------------
+    // SSE Live Stream
+    // ---------------------------------------------------------------------
+
+    function connectSSE() {
+      if (state.sse) {
+        state.sse.close();
+      }
+      const es = new EventSource("/api/events");
+      state.sse = es;
+
+      es.onopen = () => {
+        $("sseDot").classList.remove("offline");
+      };
+
+      es.addEventListener("state", (ev) => {
+        try {
+          state.sequence = JSON.parse(ev.data);
+          renderRunner();
+        } catch {}
+      });
+
+      es.addEventListener("log", (ev) => {
+        try {
+          const entry = JSON.parse(ev.data);
+          state.logs.push(entry);
+          if (state.logs.length > 300) state.logs.shift();
+          appendLogEntry(entry, true);
+        } catch {}
+      });
+
+      es.onerror = () => {
+        $("sseDot").classList.add("offline");
+      };
+    }
+
+    // ---------------------------------------------------------------------
+    // Event Bindings
+    // ---------------------------------------------------------------------
+
+    $("btnToggleLang").addEventListener("click", () => {
+      state.lang = state.lang === "th" ? "en" : "th";
+      localStorage.setItem("plug_lang", state.lang);
+      applyLang();
+      showToast(t("langSwitched"));
+    });
+    $("btnRefreshPayloads").addEventListener("click", refreshPayloads);
+    $("btnNewProfile").addEventListener("click", () => openProfileModal());
+    $("btnCloseModal").addEventListener("click", closeProfileModal);
+    $("btnCancelModal").addEventListener("click", closeProfileModal);
+    $("btnAddPreRow").addEventListener("click", () => addPreRow(state.payloads[0] ? state.payloads[0].name : "", 2000));
+    $("btnPresetPs5Upload").addEventListener("click", () => {
+      $("editLaunchMethod").value = "POST";
+      $("editLaunchUrl").value = "http://127.0.0.1:19113/api/ps5/app/launch";
+      $("editLaunchBody").value = '{"addr": "{ps5_ip}", "title_id": "{title_id}"}';
+      showToast("Applied PS5Upload auto-launch preset!");
+    });
+    $("btnTestPs5Quick").addEventListener("click", testPs5Connection);
+    $("btnTestPs5Settings").addEventListener("click", testPs5Connection);
+
+    $("ps5TargetPill").addEventListener("click", () => {
+      $("sec-settings").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll("#accentSwatches .swatch").forEach((btn) => {
+      btn.addEventListener("click", () => setActiveSwatch(btn.dataset.color));
+    });
+
+    $("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("editId").value.trim();
+      const preRows = [...$("preRowsContainer").querySelectorAll(".pre-row")].map((row) => ({
+        file: row.querySelector(".pre-file").value.trim(),
+        delay_after_ms: Math.max(0, parseInt(row.querySelector(".pre-delay").value, 10) || 0)
+      })).filter((r) => r.file);
+
+      const body = {
+        name: $("editName").value.trim(),
+        subtitle: $("editSubtitle").value.trim(),
+        badge: $("editBadge").value.trim() || "PS5",
+        accent: $("editAccent").value || "#ff2a85",
+        ps5_ip: $("editPs5Ip").value.trim(),
+        ps5_port: parseInt($("editPs5Port").value, 10) || 9021,
+        title_id: $("editTitleId").value.trim(),
+        launch_url: $("editLaunchUrl").value.trim(),
+        launch_method: $("editLaunchMethod").value || "GET",
+        launch_body: $("editLaunchBody").value.trim(),
+        pre_launch_payloads: preRows,
+        post_launch_delay_sec: Math.max(0, parseInt($("editPostDelay").value, 10) || 0),
+        post_launch_payload: $("editPostPayload").value.trim(),
+        restart_warning: $("editRestartWarn").checked,
+        notes: $("editNotes").value.trim()
+      };
+
+      try {
+        if (id) {
+          await api(`/api/profiles/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(body) });
+          showToast("Profile updated!");
+        } else {
+          await api("/api/profiles", { method: "POST", body: JSON.stringify(body) });
+          showToast("Profile created!");
+        }
+        closeProfileModal();
+        await loadInitialData();
+      } catch (err) {
+        showToast(`Save failed: ${err.message}`);
+      }
+    });
+
+    $("btnDeleteProfile").addEventListener("click", async () => {
+      const id = $("editId").value.trim();
+      if (!id) return;
+      if (!confirm("Delete this game profile?")) return;
+      try {
+        await api(`/api/profiles/${encodeURIComponent(id)}`, { method: "DELETE" });
+        closeProfileModal();
+        showToast("Profile deleted.");
+        await loadInitialData();
+      } catch (err) {
+        showToast(`Delete failed: ${err.message}`);
+      }
+    });
+
+    // Sequence controls
+    $("btnPauseResume").addEventListener("click", async () => {
+      const paused = state.sequence && state.sequence.paused;
+      try {
+        state.sequence = await api(paused ? "/api/sequence/resume" : "/api/sequence/pause", { method: "POST" });
+        renderRunner();
+      } catch (err) { showToast(err.message); }
+    });
+
+    $("btnAdd10s").addEventListener("click", async () => {
+      try {
+        state.sequence = await api("/api/sequence/add-time", {
+          method: "POST",
+          body: JSON.stringify({ seconds: 10 })
+        });
+        renderRunner();
+      } catch (err) { showToast(err.message); }
+    });
+
+    $("btnSendPostNow").addEventListener("click", async () => {
+      try {
+        state.sequence = await api("/api/sequence/send-post-now", { method: "POST" });
+        renderRunner();
+      } catch (err) { showToast(err.message); }
+    });
+
+    const handleCancel = async () => {
+      try {
+        state.sequence = await api("/api/sequence/cancel", { method: "POST" });
+        renderRunner();
+      } catch (err) { showToast(err.message); }
+    };
+    $("btnCancelSeq").addEventListener("click", handleCancel);
+    $("btnCancelPre").addEventListener("click", handleCancel);
+
+    $("btnRetryPost").addEventListener("click", () => retryPost());
+    $("btnDismissRunner").addEventListener("click", () => {
+      state.runnerDismissed = true;
+      renderRunner();
+    });
+
+    // Quick send
+    $("btnQuickSend").addEventListener("click", async () => {
+      const file = $("quickPayloadSelect").value;
+      if (!file) {
+        showToast("Drop .elf files into payloads\\ first.");
+        return;
+      }
+      try {
+        showToast(`Sending ${file}...`);
+        const res = await api("/api/payload/send", {
+          method: "POST",
+          body: JSON.stringify({ file })
+        });
+        showToast(res.ok ? `✅ Sent ${file} (${formatBytes(res.bytes_sent)})` : `❌ ${res.error}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Settings
+    $("btnSaveSettings").addEventListener("click", async () => {
+      try {
+        const body = {
+          ps5_ip: $("setPs5Ip").value.trim(),
+          ps5_port: parseInt($("setPs5Port").value, 10) || 9021,
+          tcp_timeout_sec: parseInt($("setTcpTimeout").value, 10) || 8,
+          http_timeout_sec: parseInt($("setHttpTimeout").value, 10) || 5
+        };
+        const res = await api("/api/settings", { method: "PUT", body: JSON.stringify(body) });
+        state.settings = res.settings;
+        renderSettings();
+        renderProfiles();
+        showToast("Settings saved!");
+      } catch (err) {
+        showToast(`Save failed: ${err.message}`);
+      }
+    });
+
+    $("btnExportProfiles").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/profiles/export", { method: "POST" });
+        showToast(`Exported to output\\${res.filename}`);
+        const blob = new Blob([JSON.stringify(res.data, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = res.filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        showToast(`Export failed: ${err.message}`);
+      }
+    });
+
+    // Logs
+    $("btnClearLogs").addEventListener("click", async () => {
+      await api("/api/logs", { method: "DELETE" });
+      state.logs = [];
+      renderAllLogs();
+    });
+
+    $("btnCopyLogs").addEventListener("click", async () => {
+      const text = state.logs.map((l) => (l.ts ? `[${l.ts}] [${l.level.toUpperCase()}] ${l.message}` : l.message)).join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Logs copied to clipboard!");
+      } catch {
+        showToast("Clipboard unavailable on insecure HTTP — check output\\session.log");
+      }
+    });
+
+    // Bottom navigation
+    document.querySelectorAll(".bottom-nav .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = $(btn.dataset.target);
+        if (target) {
+          if (btn.dataset.target === "sec-runner" && state.sequence && state.sequence.profile_id) {
+            state.runnerDismissed = false;
+            renderRunner();
+          }
+          if (target.classList.contains("hidden")) {
+            showToast("No active sequence yet — tap Launch on a game card!");
+          } else {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
+    // Service Worker registration for installable PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      });
+    }
+
+    // Boot
+    applyLang();
+    loadInitialData();
+    connectSSE();
+  </script>
+</body>
+</html>

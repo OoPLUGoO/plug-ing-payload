@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" id="metaTheme" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="[PLUG]-ing" />
+  <title>[PLUG]-ing - Payload</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; min-height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Leelawadee UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--p-pri); outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* ================= 5 SIGNATURE THEMES ================= */
+
+    /* 1. Dark Black OLED (DEFAULT) */
+    .skin-oled {
+      --p-bg0: #000000;
+      --p-surface: #08080b;
+      --p-card: rgba(14, 14, 18, 0.94);
+      --p-border: rgba(255, 255, 255, 0.16);
+      --p-border-soft: rgba(255, 255, 255, 0.09);
+      --p-pri: #e5e7eb;
+      --p-sec: #a1a1aa;
+      --p-ok: #10b981;
+      --p-warn: #f59e0b;
+      --p-err: #ef4444;
+      --p-txt: #fafafa;
+      --p-mut: #8e8e98;
+      --p-grad: linear-gradient(135deg, #27272a 0%, #52525b 50%, #18181b 100%);
+      --p-btn-txt: #ffffff;
+      --p-glow: 0 0 0 1px rgba(255,255,255,0.26), 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 2. Spider-Man */
+    .skin-spiderman {
+      --p-bg0: #09060c;
+      --p-surface: #140a14;
+      --p-card: rgba(23, 11, 20, 0.92);
+      --p-border: rgba(239, 35, 60, 0.44);
+      --p-border-soft: rgba(255, 255, 255, 0.10);
+      --p-pri: #ef233c;
+      --p-sec: #3b82f6;
+      --p-ok: #34d399;
+      --p-warn: #fbbf24;
+      --p-err: #ff4d6d;
+      --p-txt: #fff7f8;
+      --p-mut: #b9a4b0;
+      --p-grad: linear-gradient(135deg, #d90429 0%, #ef233c 52%, #2563eb 100%);
+      --p-btn-txt: #ffffff;
+      --p-glow: 0 6px 24px rgba(239, 35, 60, 0.45);
+    }
+
+    /* 3. Wolverine */
+    .skin-wolverine {
+      --p-bg0: #090a0d;
+      --p-surface: #121318;
+      --p-card: rgba(18, 19, 24, 0.94);
+      --p-border: rgba(250, 204, 21, 0.42);
+      --p-border-soft: rgba(250, 204, 21, 0.15);
+      --p-pri: #facc15;
+      --p-sec: #38bdf8;
+      --p-ok: #4ade80;
+      --p-warn: #fde047;
+      --p-err: #f87171;
+      --p-txt: #fefce8;
+      --p-mut: #b3b09c;
+      --p-grad: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      --p-btn-txt: #090a0d;
+      --p-glow: 0 6px 24px rgba(250, 204, 21, 0.36);
+    }
+
+    /* 4. Dr. Doom */
+    .skin-doom {
+      --p-bg0: #030a07;
+      --p-surface: #081510;
+      --p-card: rgba(10, 24, 18, 0.93);
+      --p-border: rgba(34, 197, 94, 0.42);
+      --p-border-soft: rgba(203, 213, 225, 0.12);
+      --p-pri: #22c55e;
+      --p-sec: #cbd5e1;
+      --p-ok: #4ade80;
+      --p-warn: #fbbf24;
+      --p-err: #f87171;
+      --p-txt: #ecfdf5;
+      --p-mut: #8fb3a1;
+      --p-grad: linear-gradient(135deg, #059669 0%, #22c55e 52%, #94a3b8 100%);
+      --p-btn-txt: #03110a;
+      --p-glow: 0 6px 24px rgba(34, 197, 94, 0.42);
+    }
+
+    /* 5. Vice City Neon (GTA VI Twilight Sky) */
+    .skin-vice {
+      --p-bg0: #130b24;
+      --p-surface: #1e1236;
+      --p-card: rgba(32, 18, 56, 0.90);
+      --p-border: rgba(249, 132, 180, 0.44);
+      --p-border-soft: rgba(196, 106, 184, 0.22);
+      --p-pri: #ff6fb5;
+      --p-sec: #ffb899;
+      --p-ok: #5eead4;
+      --p-warn: #ffd29d;
+      --p-err: #fb7185;
+      --p-txt: #fff5fa;
+      --p-mut: #c9b2df;
+      --p-grad: linear-gradient(135deg, #7c4dff 0%, #c85ab8 44%, #ff78b4 76%, #ffb899 100%);
+      --p-btn-txt: #ffffff;
+      --p-glow: 0 6px 26px rgba(255, 111, 181, 0.45), 0 0 18px rgba(124, 77, 255, 0.30);
+    }
+
+    body {
+      background: var(--p-bg0);
+      color: var(--p-txt);
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* ================= PER-THEME ANIMATED FX ================= */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    @keyframes oledScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    @keyframes spiderSense { 0%, 100% { opacity: 0.24; filter: drop-shadow(0 0 8px rgba(239,35,60,0.55)); } 50% { opacity: 0.44; filter: drop-shadow(0 0 18px rgba(255,255,255,0.7)); } }
+    @keyframes spiderLinePulse { 0%, 100% { filter: brightness(0.95); } 50% { filter: brightness(1.35); } }
+    @keyframes clawGlint { 0%, 100% { opacity: 0.22; filter: drop-shadow(0 0 10px rgba(250,204,21,0.45)); } 50% { opacity: 0.40; filter: drop-shadow(0 0 20px rgba(254,240,138,0.9)); } }
+    @keyframes doomSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes doomPulse { 0%, 100% { opacity: 0.24; filter: drop-shadow(0 0 10px rgba(34,197,94,0.55)); } 50% { opacity: 0.44; filter: drop-shadow(0 0 22px rgba(74,222,128,0.95)); } }
+    @keyframes doomArc { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    @keyframes viceGridMove { 0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 0 0, 0 0, 0 0, 0 28px, 28px 0; } }
+    @keyframes viceSunGlow { 0%, 100% { opacity: 0.34; filter: drop-shadow(0 0 14px rgba(255,120,180,0.55)); } 50% { opacity: 0.50; filter: drop-shadow(0 0 24px rgba(255,184,153,0.8)); } }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    .theme-topline { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40; pointer-events: none; }
+
+    /* OLED FX */
+    .skin-oled .fx-layer {
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(255,255,255,0.07), transparent 42%),
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.048) 1px, transparent 0);
+      background-size: 100% 100%, 14px 14px;
+    }
+    .skin-oled .theme-topline { background: rgba(255,255,255,0.08); overflow: hidden; }
+    .skin-oled .theme-topline::after {
+      content: ""; position: absolute; inset: 0; width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      animation: oledScan 3.4s ease-in-out infinite;
+    }
+
+    /* Spider-Man FX */
+    .skin-spiderman .fx-layer {
+      background:
+        radial-gradient(circle at 86% 6%, rgba(239,35,60,0.34), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(37,99,235,0.30), transparent 46%),
+        radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,0.055) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
+    }
+    .skin-spiderman .theme-topline {
+      height: 3px;
+      background: linear-gradient(90deg, #d90429 0%, #ef233c 35%, #ffffff 50%, #2563eb 65%, #1d4ed8 100%);
+      box-shadow: 0 0 14px rgba(239,35,60,0.8);
+      animation: spiderLinePulse 2.4s ease-in-out infinite;
+    }
+
+    /* Wolverine FX */
+    .skin-wolverine .fx-layer {
+      background:
+        radial-gradient(circle at 88% 4%, rgba(250,204,21,0.24), transparent 40%),
+        radial-gradient(circle at 12% 90%, rgba(29,78,216,0.22), transparent 44%),
+        repeating-linear-gradient(-45deg, rgba(250,204,21,0.032) 0 6px, transparent 6px 22px);
+    }
+    .skin-wolverine .theme-topline {
+      height: 4px;
+      background: repeating-linear-gradient(-45deg, #facc15 0 10px, #090a0d 10px 20px);
+    }
+
+    /* Dr. Doom FX */
+    .skin-doom .fx-layer {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(34,197,94,0.30), transparent 42%),
+        radial-gradient(circle at 14% 92%, rgba(148,163,184,0.20), transparent 44%),
+        linear-gradient(60deg, rgba(34,197,94,0.05) 1px, transparent 1px),
+        linear-gradient(-60deg, rgba(203,213,225,0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 42px, 24px 42px;
+    }
+    .skin-doom .theme-topline { height: 3px; background: linear-gradient(90deg, #1e293b, #475569, #1e293b); overflow: hidden; }
+    .skin-doom .theme-topline::after {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: linear-gradient(90deg, transparent, #22c55e, #86efac, #22c55e, transparent);
+      box-shadow: 0 0 14px #22c55e;
+      animation: doomArc 3s ease-in-out infinite;
+    }
+
+    /* Vice City FX */
+    .skin-vice .fx-layer {
+      background:
+        linear-gradient(180deg, rgba(59,42,107,0.58) 0%, rgba(147,87,176,0.28) 46%, rgba(249,132,180,0.24) 82%, rgba(255,184,153,0.18) 100%),
+        radial-gradient(circle at 86% 12%, rgba(255,158,181,0.34), transparent 44%),
+        radial-gradient(circle at 14% 8%, rgba(124,77,255,0.30), transparent 44%),
+        linear-gradient(rgba(255,184,153,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,111,181,0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      animation: viceGridMove 5.5s linear infinite;
+    }
+    .skin-vice .theme-topline {
+      height: 3px;
+      background: linear-gradient(90deg, #5c3d8f 0%, #c85ab8 35%, #ff78b4 68%, #ffb899 100%);
+      box-shadow: 0 0 16px rgba(255,120,180,0.80);
+    }
+
+    .fx-svg { display: none; position: absolute; pointer-events: none; }
+    .skin-wolverine .wolverine-claws { display: block; top: 54px; right: -16px; width: 240px; height: 240px; animation: clawGlint 3.2s ease-in-out infinite; }
+    .skin-spiderman .spider-web-fx { display: block; top: 46px; right: -14px; width: 260px; height: 260px; animation: spiderSense 3.4s ease-in-out infinite; }
+    .skin-doom .doom-sigil-fx { display: block; top: 44px; right: -26px; width: 245px; height: 245px; animation: doomPulse 3.6s ease-in-out infinite; }
+    .skin-doom .doom-ring-spin { transform-origin: 120px 120px; animation: doomSpin 26s linear infinite; }
+    .skin-vice .vice-sunset-fx { display: block; top: 46px; right: -6px; width: 240px; height: 220px; animation: viceSunGlow 4.2s ease-in-out infinite; }
+
+    /* ================= LAYOUT & COMPONENTS ================= */
+    .shell { position: relative; z-index: 10; max-width: 1120px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      padding: 12px 16px;
+      background: rgba(8, 8, 12, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--p-border);
+    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .logo-box { width: 44px; height: 44px; border-radius: 13px; overflow: hidden; flex-shrink: 0; box-shadow: var(--p-glow); }
+    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.18; }
+    .brand-sub { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 3px; }
+    .credit-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--p-border-soft);
+    }
+    .credit-pill b { color: var(--p-pri); margin-left: 3px; }
+    .ip-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--p-sec); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--p-ok); box-shadow: 0 0 8px var(--p-ok); animation: pulseSoft 1.5s infinite; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill-btn {
+      height: 34px; padding: 0 11px; border-radius: 11px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--p-border-soft); color: var(--p-txt);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--p-pri); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.pri { background: rgba(255,255,255,0.09); border-color: var(--p-border); }
+    .pill-btn.icon-only { width: 34px; padding: 0; }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-top: 11px; padding: 4px; border-radius: 15px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--p-border-soft);
+    }
+    .tab-btn {
+      height: 36px; border-radius: 11px; font-size: 12px; font-weight: 800; color: var(--p-mut);
+      display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.18s ease;
+    }
+    .tab-btn.active { background: var(--p-grad); color: var(--p-btn-txt); box-shadow: var(--p-glow); }
+
+    .main { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--p-card); border: 1px solid var(--p-border); border-radius: 18px; padding: 16px;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .skin-oled .card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 28px rgba(0,0,0,0.8); }
+    .skin-doom .card { box-shadow: inset 0 1px 0 rgba(203,213,225,0.14), 0 8px 26px rgba(0,0,0,0.72); }
+
+    .btn-neon {
+      position: relative; overflow: hidden;
+      background: var(--p-grad); color: var(--p-btn-txt); box-shadow: var(--p-glow);
+      font-weight: 900; border-radius: 12px; height: 42px; padding: 0 16px; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-neon:hover { filter: brightness(1.08); }
+    .btn-neon:active { transform: scale(0.97); }
+    .skin-wolverine .btn-neon::after, .skin-wolverine .play-pill::after,
+    .skin-spiderman .btn-neon::after, .skin-spiderman .play-pill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 24%, rgba(255,255,255,0.42) 50%, transparent 74%);
+      transform: translateX(-125%); transition: transform 0.5s ease;
+    }
+    .skin-wolverine .btn-neon:hover::after, .skin-wolverine .play-pill:hover::after,
+    .skin-spiderman .btn-neon:hover::after, .skin-spiderman .play-pill:hover::after { transform: translateX(125%); }
+
+    .btn-soft {
+      height: 38px; padding: 0 12px; border-radius: 11px; font-size: 12px; font-weight: 800;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--p-border-soft); color: var(--p-txt);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-soft:hover { border-color: var(--p-pri); }
+    .btn-warn { background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.45); color: #fde68a; }
+    .btn-danger { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.48); color: #fecaca; }
+    .btn-accent { background: rgba(255,255,255,0.08); border: 1px solid var(--p-border); color: var(--p-txt); }
+
+    .inp {
+      width: 100%; height: 42px; padding: 0 12px; border-radius: 12px; font-size: 13px;
+      background: rgba(0,0,0,0.62); border: 1px solid var(--p-border-soft); color: var(--p-txt); outline: none;
+    }
+    .inp:focus { border-color: var(--p-pri); }
+
+    /* Filter & Search Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--p-border-soft); color: var(--p-mut);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .chip.active { background: var(--p-grad); border-color: transparent; color: var(--p-btn-txt); box-shadow: var(--p-glow); }
+    .search-wrap { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; min-width: 180px; }
+    .search-inp { height: 34px; padding: 0 12px; border-radius: 999px; font-size: 12px; width: 170px; max-width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--p-border-soft); color: var(--p-txt); outline: none; }
+    .search-inp:focus { border-color: var(--p-pri); }
+
+    /* Game Cover Grid */
+    .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (min-width: 640px) { .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 900px) { .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+
+    .game-tile { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .cover-box {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden;
+      background: var(--p-surface); border: 1.5px solid rgba(255,255,255,0.12);
+      cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cover-box.has-preset { border-color: var(--p-pri); box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(255,255,255,0.08); }
+    .game-tile:hover .cover-box { border-color: var(--p-pri); }
+    .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .game-tile:hover .cover-img { transform: scale(1.04); }
+    .cover-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; text-align: center; background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.09), transparent 70%), var(--p-surface);
+    }
+    .cover-fallback-badge { font-size: 30px; font-weight: 900; color: var(--p-pri); letter-spacing: 0.04em; }
+    .cover-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 32%, transparent 55%, rgba(0,0,0,0.85) 100%); }
+    .cover-top { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; pointer-events: none; }
+    .cover-bot { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tag-dark { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.76); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+    .tag-pri { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 900; background: var(--p-grad); color: var(--p-btn-txt); border: 1px solid rgba(255,255,255,0.2); }
+    .play-pill {
+      position: relative; overflow: hidden; height: 29px; padding: 0 12px; border-radius: 999px;
+      background: var(--p-grad); color: var(--p-btn-txt); font-size: 12px; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+    }
+    .tile-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; padding: 0 2px; min-width: 0; }
+    .tile-info { min-width: 0; flex: 1; }
+    .tile-name { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .tile-meta { font-size: 11px; color: var(--p-mut); margin-top: 2px; }
+    .tile-btns { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .mini-ico-btn { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: var(--p-mut); }
+    .mini-ico-btn:hover { background: rgba(255,255,255,0.10); color: var(--p-txt); }
+    .mini-ico-btn.pri { color: var(--p-pri); }
+
+    /* Floating Bottom-Right Runner Popup Dock */
+    .runner-dock {
+      position: fixed; right: 16px; bottom: 16px; z-index: 90;
+      width: min(410px, calc(100vw - 24px)); max-height: 82vh; overflow-y: auto;
+      background: var(--p-surface); border: 1.5px solid var(--p-pri); border-radius: 20px; padding: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.88), var(--p-glow);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: flex; flex-direction: column; gap: 10px;
+      animation: dockIn 0.22s ease-out;
+    }
+    @keyframes dockIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .runner-dock.minimized { width: min(320px, calc(100vw - 24px)); padding: 10px 12px; }
+    .runner-dock.minimized .runner-body { display: none !important; }
+    .runner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .runner-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .runner-thumb { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; background: var(--p-surface); }
+    .badge-status { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; background: rgba(255,255,255,0.1); border: 1px solid var(--p-border); color: var(--p-pri); }
+    .warn-box { padding: 8px 10px; border-radius: 11px; font-size: 11.5px; font-weight: 700; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.40); color: #fde68a; }
+    .cd-box { padding: 12px; border-radius: 14px; background: rgba(0,0,0,0.58); border: 1px solid var(--p-border); display: flex; flex-direction: column; gap: 9px; }
+    .cd-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+    .cd-digits { font-size: 30px; font-weight: 900; line-height: 1; color: var(--p-pri); font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .cd-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.10); overflow: hidden; }
+    .cd-fill { height: 100%; border-radius: 999px; background: var(--p-grad); transition: width 0.25s linear; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .step-list { display: flex; flex-direction: column; gap: 6px; }
+    .step-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 11px; background: rgba(255,255,255,0.04); border: 1px solid var(--p-border-soft);
+    }
+    .step-l { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .step-num { width: 24px; height: 24px; border-radius: 7px; background: var(--p-grad); color: var(--p-btn-txt); font-size: 10.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .resend-btn { height: 27px; padding: 0 9px; border-radius: 8px; font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.08); border: 1px solid var(--p-border); color: var(--p-txt); flex-shrink: 0; }
+    .resend-btn:hover { border-color: var(--p-pri); }
+    .close-x { width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,0.09); color: var(--p-txt); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .close-x:hover { background: rgba(255,255,255,0.18); }
+
+    /* Quick Send & Bookmarks */
+    .bm-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .bm-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--p-border-soft); color: var(--p-txt);
+    }
+    .bm-chip.active { background: var(--p-grad); border-color: transparent; color: var(--p-btn-txt); }
+    .bm-x { opacity: 0.7; font-size: 11px; padding: 0 2px; }
+    .bm-x:hover { opacity: 1; }
+    .qf-box { border-radius: 14px; padding: 8px; background: rgba(0,0,0,0.48); border: 1px solid var(--p-border-soft); max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .qf-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 11px; cursor: pointer;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--p-border-soft);
+    }
+    .qf-row:hover { border-color: var(--p-pri); }
+    .qf-row.selected { border-color: var(--p-pri); background: rgba(255,255,255,0.10); }
+
+    /* Logs */
+    .log-box { border-radius: 14px; padding: 12px; height: 340px; overflow-y: auto; background: #030305; border: 1px solid var(--p-border-soft); font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
+    .log-line { border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; word-break: break-word; }
+    .lvl-info { color: #fbbf24; font-weight: 800; }
+    .lvl-success { color: #34d399; font-weight: 800; }
+    .lvl-warn { color: #fb923c; font-weight: 800; }
+    .lvl-error { color: #fb7185; font-weight: 800; }
+
+    /* Settings */
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 700px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat-card { display: flex; align-items: center; gap: 10px; padding: 12px; }
+    .stat-ico { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; background: rgba(16,185,129,0.16); color: var(--p-ok); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .fld { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .fld > span { font-weight: 700; color: var(--p-mut); }
+
+    /* Modals (Top-level outside shell!) */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 0;
+    }
+    @media (min-width: 640px) { .modal-bg { align-items: center; padding: 16px; } }
+    .modal-bg.z2 { z-index: 110; }
+    .modal-bg.z3 { z-index: 120; }
+    .modal-card {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--p-surface); color: var(--p-txt); border: 1px solid var(--p-border);
+      border-radius: 24px 24px 0 0; padding: 18px; display: flex; flex-direction: column; gap: 13px;
+    }
+    @media (min-width: 640px) { .modal-card { border-radius: 24px; } }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .close-x { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    .theme-item {
+      width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px; border-radius: 15px; text-align: left;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--p-border-soft); transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .theme-item:hover { transform: translateY(-1px); border-color: var(--p-pri); }
+    .theme-item.active { border-color: var(--p-pri); background: rgba(255,255,255,0.09); }
+
+    /* Big PS5 "Press O to go to Game" Popup */
+    @keyframes psCirclePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,77,109,0.55), 0 0 32px rgba(255,77,109,0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(255,77,109,0), 0 0 46px rgba(255,77,109,0.65); }
+    }
+    .go-game-bg {
+      position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.86);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .go-game-card {
+      width: 100%; max-width: 580px; border-radius: 28px; padding: 30px 26px;
+      background: var(--p-surface); color: var(--p-txt);
+      border: 2px solid var(--p-pri);
+      box-shadow: 0 28px 84px rgba(0,0,0,0.92), 0 0 44px var(--p-glow);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;
+    }
+    .go-game-top {
+      display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 18px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--p-border-soft); max-width: 100%;
+    }
+    .go-game-cover { width: 54px; height: 54px; border-radius: 13px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); flex-shrink: 0; }
+    .ps-circle-badge {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2a2433 0%, #111018 75%);
+      border: 3px solid rgba(255,77,109,0.85);
+      display: flex; align-items: center; justify-content: center;
+      animation: psCirclePulse 1.7s ease-in-out infinite;
+    }
+    .go-game-title {
+      font-size: 34px; font-weight: 900; line-height: 1.18; letter-spacing: -0.01em;
+      color: #ffffff; text-shadow: 0 0 24px var(--p-glow);
+    }
+    .go-game-sub { font-size: 15px; color: var(--p-mut); line-height: 1.45; max-width: 440px; }
+    .go-game-pill {
+      padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--p-border); color: var(--p-pri);
+      font-variant-numeric: tabular-nums;
+    }
+    .swatch { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid rgba(255,255,255,0.22); }
+
+    .pre-edit-row { display: flex; align-items: center; gap: 6px; }
+    .pre-edit-row .inp-ms { width: 78px; text-align: center; padding: 0 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 200; padding: 10px 16px; border-radius: 13px;
+      font-size: 12.5px; font-weight: 800; background: rgba(10,12,18,0.96); color: #fff;
+      border: 1px solid var(--p-pri); box-shadow: 0 12px 32px rgba(0,0,0,0.75); max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .row-flex { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--p-txt); cursor: pointer; }
+    .chk-row input { width: 16px; height: 16px; accent-color: var(--p-pri); }
+    .empty-box { padding: 32px 16px; text-align: center; border-radius: 16px; border: 1px dashed var(--p-border-soft); color: var(--p-mut); font-size: 13px; }
+  </style>
+</head>
+<body class="skin-oled" id="rootBody">
+
+  <!-- Ambient Theme FX Layer -->
+  <div class="fx-layer">
+    <!-- Wolverine 3-Claw Adamantium Slash -->
+    <svg class="fx-svg wolverine-claws" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="clawGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#facc15" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#fef08a" stop-opacity="0.95"/>
+          <stop offset="65%" stop-color="#eab308" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M25 190 Q105 95 210 15 L196 36 Q105 112 38 198 Z" fill="url(#clawGrad)"/>
+      <path d="M52 212 Q132 115 232 38 L218 58 Q130 132 64 218 Z" fill="url(#clawGrad)"/>
+      <path d="M84 228 Q160 136 240 68 L228 88 Q158 152 96 232 Z" fill="url(#clawGrad)"/>
+    </svg>
+
+    <!-- Spider-Man Clean Corner Web -->
+    <svg class="fx-svg spider-web-fx" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="rgba(255,255,255,0.72)" stroke-width="1.35" stroke-linecap="round">
+        <line x1="252" y1="8" x2="10" y2="12"/>
+        <line x1="252" y1="8" x2="24" y2="86"/>
+        <line x1="252" y1="8" x2="62" y2="162"/>
+        <line x1="252" y1="8" x2="122" y2="218"/>
+        <line x1="252" y1="8" x2="192" y2="246"/>
+        <line x1="252" y1="8" x2="248" y2="254"/>
+        <path d="M210 9 Q214 26 220 38 Q228 48 238 54 Q244 58 251 60" stroke-opacity="0.88"/>
+        <path d="M162 10 Q170 40 182 66 Q198 86 218 98 Q234 106 250 110" stroke-opacity="0.76"/>
+        <path d="M110 11 Q124 56 142 96 Q168 126 198 144 Q224 156 249 162" stroke-opacity="0.62"/>
+        <path d="M56 12 Q78 72 104 126 Q138 166 178 190 Q212 206 248 214" stroke-opacity="0.46"/>
+        <path d="M18 12 Q46 84 78 148 Q120 198 168 228 Q206 244 247 250" stroke-opacity="0.30"/>
+      </g>
+    </svg>
+
+    <!-- Dr. Doom Rotating Arcane Spell Ring (No Mask) -->
+    <svg class="fx-svg doom-sigil-fx" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="doom-ring-spin">
+        <circle cx="120" cy="120" r="102" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="14 6 3 6" stroke-opacity="0.88"/>
+        <circle cx="120" cy="120" r="88" stroke="#86efac" stroke-width="1.1" stroke-opacity="0.65"/>
+        <circle cx="120" cy="120" r="70" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 5" stroke-opacity="0.55"/>
+        <circle cx="120" cy="120" r="46" stroke="#22c55e" stroke-width="1.3" stroke-opacity="0.72"/>
+        <polygon points="120,22 205,71 205,169 120,218 35,169 35,71" stroke="#22c55e" stroke-width="1.4" stroke-opacity="0.78"/>
+        <polygon points="120,34 194,162 46,162" stroke="#86efac" stroke-width="1.3" stroke-opacity="0.72"/>
+        <polygon points="120,206 194,78 46,78" stroke="#86efac" stroke-width="1.3" stroke-opacity="0.72"/>
+        <rect x="68" y="68" width="104" height="104" transform="rotate(45 120 120)" stroke="#4ade80" stroke-width="1.1" stroke-opacity="0.5"/>
+        <circle cx="120" cy="22" r="3.2" fill="#86efac"/>
+        <circle cx="205" cy="71" r="3.2" fill="#86efac"/>
+        <circle cx="205" cy="169" r="3.2" fill="#86efac"/>
+        <circle cx="120" cy="218" r="3.2" fill="#86efac"/>
+        <circle cx="35" cy="169" r="3.2" fill="#86efac"/>
+        <circle cx="35" cy="71" r="3.2" fill="#86efac"/>
+        <circle cx="120" cy="120" r="10" stroke="#4ade80" stroke-width="1.6"/>
+        <circle cx="120" cy="120" r="3.5" fill="#86efac"/>
+      </g>
+    </svg>
+
+    <!-- Vice City GTA VI Clean Sliced Sunset Sun -->
+    <svg class="fx-svg vice-sunset-fx" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="viceSunGrad" x1="142" y1="22" x2="142" y2="170" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffd29d"/>
+          <stop offset="40%" stop-color="#ff9eb5"/>
+          <stop offset="72%" stop-color="#e864b4"/>
+          <stop offset="100%" stop-color="#6d42a8"/>
+        </linearGradient>
+        <mask id="viceSunSlices">
+          <rect width="240" height="220" fill="white"/>
+          <rect x="40" y="102" width="190" height="4.5" fill="black"/>
+          <rect x="40" y="116" width="190" height="6.5" fill="black"/>
+          <rect x="40" y="132" width="190" height="8.5" fill="black"/>
+          <rect x="40" y="150" width="190" height="10.5" fill="black"/>
+        </mask>
+      </defs>
+      <circle cx="142" cy="96" r="72" fill="url(#viceSunGrad)" mask="url(#viceSunSlices)"/>
+    </svg>
+  </div>
+
+  <div class="theme-topline"></div>
+
+  <div class="shell">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <!-- User Custom Neon Plug-ing Payload App Icon -->
+          <div class="logo-box">
+            <img src="/icon0.png" alt="[PLUG]-ing - Payload" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div style="min-width:0;">
+            <div class="brand-title truncate">[PLUG]-ing - Payload</div>
+            <div class="brand-sub">
+              <span class="credit-pill">MAKE BY <b>PLUG</b></span>
+              <span class="ip-pill"><span class="dot-live"></span><span id="hdrAddr">127.0.0.1:1717</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" onclick="openThemeModal()" class="pill-btn pri">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6z"/></svg>
+            <span id="curThemeShort">Dark Black</span>
+          </button>
+          <button type="button" onclick="toggleLang()" class="pill-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="btnLangText">EN</span>
+          </button>
+          <button type="button" onclick="testConnections(true)" class="pill-btn icon-only" id="btnPing" title="เช็กการเชื่อมต่อ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button id="tabBtn-games" type="button" onclick="switchTab('games')" class="tab-btn active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+          <span data-t="tabGames">คลังเกม</span>
+        </button>
+        <button id="tabBtn-quick" type="button" onclick="switchTab('quick')" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-t="tabQuick">ส่งเดี่ยว</span>
+        </button>
+        <button id="tabBtn-logs" type="button" onclick="switchTab('logs')" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span data-t="tabLogs">บันทึก</span>
+        </button>
+        <button id="tabBtn-settings" type="button" onclick="switchTab('settings')" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-t="tabSettings">ตั้งค่า</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- ================= TAB 1: GAME LIBRARY ================= -->
+      <section id="tab-games" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- Filter & Search Bar (⚡ มีโปรไฟล์ FIRST!) -->
+        <div class="filter-bar">
+          <div class="chips">
+            <button id="flt-preset" type="button" onclick="setFilter('preset')" class="chip active">⚡ มีโปรไฟล์ (0)</button>
+            <button id="flt-all" type="button" onclick="setFilter('all')" class="chip">ทั้งหมด (0)</button>
+            <button id="flt-ps5" type="button" onclick="setFilter('ps5')" class="chip">PS5</button>
+            <button id="flt-ps4" type="button" onclick="setFilter('ps4')" class="chip">PS4</button>
+          </div>
+          <div class="search-wrap">
+            <input id="searchBox" oninput="renderLibrary()" type="text" placeholder="ค้นหาเกม..." class="search-inp" />
+            <button type="button" onclick="refreshAll(true)" class="pill-btn icon-only" title="รีเฟรชปกเกม">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" onclick="document.getElementById('importFile').click()" class="pill-btn icon-only" title="นำเข้า JSON">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" onclick="openPresetEditor(null)" class="pill-btn pri" style="padding:0 10px;" data-t="btnAddProfile">+ โปรไฟล์</button>
+            <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importPresetFile(event)" />
+          </div>
+        </div>
+
+        <!-- Game Cover Grid -->
+        <div id="gameGrid" class="game-grid"></div>
+      </section>
+
+      <!-- ================= TAB 2: QUICK SEND + BOOKMARKS ================= -->
+      <section id="tab-quick" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="row-between">
+            <div>
+              <div id="quickTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">⚡ ส่งไฟล์เดี่ยวไปที่ 127.0.0.1:9021</div>
+              <div data-t="quickSub" style="font-size:12px; color:var(--p-mut); margin-top:2px;">แตะโฟลเดอร์ที่ปักหมุด → เลือกไฟล์ด้านล่าง → กดส่ง .elf ปุ่มบน</div>
+            </div>
+            <div class="row-flex">
+              <button data-t="btnPin" type="button" onclick="openFsBrowser('bookmark')" class="btn-soft btn-accent" style="height:34px;">⭐+ ปักหมุด</button>
+              <button type="button" onclick="openFsBrowser('quick')" class="btn-soft" style="height:34px;">📂 /data</button>
+            </div>
+          </div>
+
+          <div id="bmBar" class="bm-bar"></div>
+
+          <div class="row-flex">
+            <input id="quickPath" type="text" placeholder="/data/OnionHEN/payloads/..." class="inp mono" style="flex:1; min-width:0;" />
+            <button data-t="btnSendElf" type="button" onclick="sendQuickElf()" class="btn-neon" style="flex-shrink:0;">⚡ ส่ง .elf</button>
+          </div>
+
+          <div id="quickList" class="qf-box"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: LIVE LOGS ================= -->
+      <section id="tab-logs" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="row-between">
+            <div>
+              <div data-t="logTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">📡 บันทึกสถานะสด</div>
+              <div class="mono" style="font-size:11px; color:var(--p-mut);">/data/plug_payloads/session.log</div>
+            </div>
+            <button data-t="btnClear" type="button" onclick="clearLogs()" class="btn-soft" style="height:32px;">ล้าง</button>
+          </div>
+          <div id="logBox" class="log-box mono"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: SETTINGS ================= -->
+      <section id="tab-settings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="stat-grid">
+          <div class="card stat-card">
+            <div class="stat-ico" id="stElfIco">•</div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:900;" id="stElfTitle">elfldr :9021</div>
+              <div style="font-size:11px; color:var(--p-ok);" id="stElfMsg" data-t="stChecking">กำลังตรวจ...</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-ico" id="stSmpIco">•</div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:900;" id="stSmpTitle">ShadowMount+ :10101</div>
+              <div style="font-size:11px; color:var(--p-ok);" id="stSmpMsg" data-t="stChecking">กำลังตรวจ...</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-ico">📺</div>
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:900;" data-t="stMediaTitle">แอปหน้าสื่อ PS5</div>
+              <div style="font-size:11px; color:var(--p-pri);" id="stMediaMsg">PLUG01717</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="row-between">
+            <div data-t="setTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">⚙️ ตั้งค่าบนเครื่อง PS5</div>
+            <div class="row-flex">
+              <button data-t="btnInstallMedia" type="button" onclick="reinstallMediaApp()" class="btn-soft btn-accent" style="height:34px;">📺 อัปเดตแอปหน้าสื่อ PS5</button>
+              <button data-t="btnThemeOpen" type="button" onclick="openThemeModal()" class="btn-soft btn-accent" style="height:34px;">🎨 เปลี่ยนชุดธีม</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label class="fld"><span data-t="lblWebPort">พอร์ตหน้าเว็บ (มีผลเมื่อรันใหม่)</span><input id="setHttpPort" type="number" class="inp" value="1717" /></label>
+            <label class="fld"><span data-t="lblElfPort">พอร์ตส่งไฟล์ elfldr (127.0.0.1)</span><input id="setElfPort" type="number" class="inp" value="9021" /></label>
+            <label class="fld"><span data-t="lblSmpPort">พอร์ตดึงปก ShadowMount+</span><input id="setSmpPort" type="number" class="inp" value="10101" /></label>
+            <label class="fld"><span data-t="lblTimeout">หมดเวลาเชื่อมต่อ (วินาที)</span><input id="setTimeout" type="number" class="inp" value="8" /></label>
+            <label class="fld" style="grid-column: 1 / -1;"><span data-t="lblScanDir">โฟลเดอร์ไฟล์เริ่มต้น</span><input id="setScanDir" type="text" class="inp mono" value="/data/plug_payloads" /></label>
+          </div>
+          <button data-t="btnSaveSet" type="button" onclick="saveSettings()" class="btn-neon" style="width:100%;">💾 บันทึกการตั้งค่า</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= FLOATING BOTTOM-RIGHT COUNTDOWN POPUP DOCK ================= -->
+  <div id="runnerPanel" class="hidden runner-dock">
+    <div class="runner-head">
+      <div class="runner-left" onclick="if(document.getElementById('runnerPanel').classList.contains('minimized')) toggleRunnerMin();" style="cursor:pointer;">
+        <img id="runnerCover" src="" alt="" class="runner-thumb hidden" />
+        <div style="min-width:0; flex:1;">
+          <div class="row-flex" style="flex-wrap:wrap; gap:5px;">
+            <span id="runnerTitle" class="truncate" style="font-size:13.5px; font-weight:900;">-</span>
+            <span id="runnerBadge" class="badge-status">กำลังทำงาน</span>
+            <span id="runnerMiniCd" class="hidden badge-status" style="background:var(--p-grad); color:var(--p-btn-txt); border-color:transparent;">45 วิ</span>
+          </div>
+          <div id="runnerSub" class="truncate" style="font-size:11px; color:var(--p-mut); margin-top:2px;">-</div>
+        </div>
+      </div>
+      <div class="row-flex" style="gap:4px;">
+        <button id="btnRunnerMin" type="button" onclick="toggleRunnerMin()" class="close-x" title="ย่อ / ขยาย">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button type="button" onclick="hideRunner()" class="close-x" title="ซ่อน">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="runner-body" style="display:flex; flex-direction:column; gap:10px;">
+      <div id="runnerWarn" class="hidden warn-box" data-t="restartWarn">คำเตือน: ควรรีสตาร์ทเครื่อง PS5 ก่อนสลับใช้ชุดเพิ่มเฟรม (Frame Gen / FPS) ตัวอื่น</div>
+
+      <div id="cdBox" class="hidden cd-box">
+        <div class="cd-top">
+          <div>
+            <div data-t="cdLabel" style="font-size:11px; font-weight:800; color:var(--p-pri);">กำลังนับถอยหลังส่ง #4</div>
+            <div id="cdDigits" class="cd-digits">45 วิ</div>
+          </div>
+          <div style="text-align:right; min-width:0;">
+            <div data-t="postTag" style="font-size:11px; color:var(--p-mut);">ไฟล์หลังเข้าเกม #4</div>
+            <div id="cdPostName" class="truncate" style="font-size:11.5px; font-weight:800; max-width:170px;">-</div>
+          </div>
+        </div>
+        <div class="cd-track"><div id="cdBar" class="cd-fill" style="width:100%;"></div></div>
+        <div class="cd-grid">
+          <button id="btnPause" type="button" onclick="seqTogglePause()" class="btn-soft btn-warn" style="height:34px; font-size:11.5px;">หยุด</button>
+          <button id="btnAdd10" type="button" onclick="seqAdd10()" class="btn-soft" style="height:34px; font-size:11.5px;">+10 วิ</button>
+          <button id="btnSend4" type="button" onclick="seqSendPostNow()" class="btn-neon" style="height:34px; font-size:11.5px; padding:0 6px;">ส่ง #4</button>
+          <button id="btnCancel" type="button" onclick="seqCancel()" class="btn-soft btn-danger" style="height:34px; font-size:11.5px;">ยกเลิก</button>
+        </div>
+      </div>
+
+      <div id="runnerSteps" class="step-list"></div>
+
+      <div id="runnerFoot" class="hidden row-between">
+        <button id="btnRetry4" type="button" onclick="seqRetryPost()" class="btn-neon" style="height:34px; font-size:12px; margin-left:auto;">ส่งหลังเข้าเกมซ้ำ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODALS (TOP-LEVEL OUTSIDE SHELL) ================= -->
+
+  <!-- 1. Theme Picker Modal -->
+  <div id="themeModal" class="hidden modal-bg" onclick="if(event.target===this) closeModal('themeModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div data-t="themeModalTitle" style="font-size:16px; font-weight:900;">🎨 เลือกชุดธีม</div>
+          <div data-t="themeModalSub" style="font-size:12px; color:var(--p-mut);">แต่ละธีมมีสีสันและเอฟเฟกต์พื้นหลังเฉพาะตัว</div>
+        </div>
+        <button type="button" onclick="closeModal('themeModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="themeList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 2. Game Action Sheet Modal (•••) -->
+  <div id="gameSheet" class="hidden modal-bg" onclick="if(event.target===this) closeModal('gameSheet')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="row-flex" style="min-width:0; flex:1;">
+          <img id="sheetCover" src="" alt="" class="runner-thumb hidden" style="width:52px; height:52px;" />
+          <div style="min-width:0;">
+            <div id="sheetName" class="truncate" style="font-size:15px; font-weight:900;">-</div>
+            <div id="sheetMeta" style="font-size:11.5px; color:var(--p-mut);">-</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('gameSheet')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="sheetInfo" style="padding:12px; border-radius:13px; background:rgba(0,0,0,0.45); border:1px solid var(--p-border-soft); font-size:12px; display:flex; flex-direction:column; gap:5px;"></div>
+      <div id="sheetActs" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. Full Interactive Profile Editor Modal -->
+  <div id="editorModal" class="hidden modal-bg z2" onclick="if(event.target===this) closeModal('editorModal')">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <div class="row-flex" style="min-width:0; flex:1;">
+          <img id="edCover" src="" alt="" class="runner-thumb hidden" style="width:40px; height:40px;" />
+          <div style="min-width:0;">
+            <div id="edTitle" class="truncate" style="font-size:15px; font-weight:900;">✏️ แก้ไขโปรไฟล์เกม</div>
+            <div id="edSub" class="truncate" style="font-size:11px; color:var(--p-mut);">-</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('editorModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+
+      <input type="hidden" id="edOrigId" />
+
+      <div class="form-grid">
+        <label class="fld"><span data-t="edLblName">ชื่อเกม / โปรไฟล์ *</span><input id="edName" type="text" class="inp" /></label>
+        <label class="fld"><span data-t="edLblTid">รหัสเกม</span><input id="edTid" type="text" class="inp mono" placeholder="PPSA38500" /></label>
+        <label class="fld" style="grid-column: 1 / -1;"><span data-t="edLblSub">คำอธิบายสั้น</span><input id="edSubtitle" type="text" class="inp" placeholder="Mod + Frame Gen" /></label>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--p-border-soft);">
+        <div class="row-between">
+          <span data-t="edLblPre" style="font-size:12px; font-weight:900; color:var(--p-pri);">1. ไฟล์ก่อนเข้าเกม (1 → 2 → 3)</span>
+          <button data-t="edBtnAdd" type="button" onclick="addPreRow('', 2000)" class="btn-soft btn-accent" style="height:28px; font-size:11px;">+ เพิ่มแถว</button>
+        </div>
+        <div id="edPreRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; padding:11px 12px; border-radius:14px; background:rgba(255,255,255,0.05); border:1px solid var(--p-border);">
+        <div style="font-size:12px; font-weight:900; color:#fff;" data-t="edStepLaunch">2. 🎮 เปิดเกมบน PS5 & หน่วงเวลาก่อนส่งชุดหลังเข้าเกม</div>
+        <div class="row-flex" style="flex-wrap:wrap; gap:12px;">
+          <label class="chk-row"><input id="edAutoLaunch" type="checkbox" checked /><span data-t="edChkLaunch">เปิดเกมบน PS5 อัตโนมัติ</span></label>
+          <label class="chk-row"><input id="edSmpMount" type="checkbox" checked /><span data-t="edChkSmp">ให้ ShadowMount+ เตรียมเกมก่อน</span></label>
+        </div>
+        <label class="fld"><span data-t="edLblDelay">⏱ หน่วงหลังเปิดเกม (วิ)</span><input id="edDelay" type="number" min="0" max="600" value="45" class="inp" /></label>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--p-border-soft);">
+        <div class="row-between">
+          <span data-t="edLblPost" style="font-size:12px; font-weight:900; color:var(--p-sec);">3. ไฟล์หลังเข้าเกม (ส่งหลังนับถอยหลัง)</span>
+          <button data-t="edBtnAdd" type="button" onclick="addPostRow('', 2000)" class="btn-soft btn-accent" style="height:28px; font-size:11px;">+ เพิ่มแถว</button>
+        </div>
+        <div id="edPostRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+
+      <div class="row-between" style="gap:12px;">
+        <label class="chk-row"><input id="edWarn" type="checkbox" /><span data-t="edChkWarn">แสดงเตือนรีบูต</span></label>
+      </div>
+
+      <div class="row-between" style="padding-top:4px;">
+        <button id="btnEdDel" data-t="edBtnDel" type="button" onclick="deleteProfile()" class="btn-soft btn-danger">🗑 ลบโปรไฟล์</button>
+        <div class="row-flex" style="margin-left:auto;">
+          <button data-t="edBtnCancel" type="button" onclick="closeModal('editorModal')" class="btn-soft">ยกเลิก</button>
+          <button data-t="edBtnSave" type="button" onclick="saveProfile()" class="btn-neon" style="height:38px;">💾 บันทึกโปรไฟล์</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Real /data Folder & ELF Browser Modal -->
+  <div id="fsModal" class="hidden modal-bg z3" onclick="if(event.target===this) closeModal('fsModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <div id="fsTitle" style="font-size:14px; font-weight:900;">📂 เลือกไฟล์จาก /data</div>
+          <div id="fsPath" class="mono truncate" style="font-size:11px; color:var(--p-mut);">/data</div>
+        </div>
+        <button type="button" onclick="closeModal('fsModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="row-flex">
+        <button type="button" onclick="fsGoParent()" class="btn-soft" style="height:32px; font-size:11px;" data-t="fsUp">⬆ ขึ้น 1 ชั้น</button>
+        <button id="btnFsPickDir" type="button" onclick="fsConfirmDir()" class="btn-neon hidden" style="height:32px; font-size:11px; margin-left:auto;" data-t="fsPinThis">⭐ ปักหมุดโฟลเดอร์นี้</button>
+      </div>
+      <div id="fsList" class="qf-box" style="max-height:320px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. Big PS5 "Press O to Go to Game" Overlay Popup -->
+  <div id="goGameModal" class="hidden go-game-bg" onclick="if(event.target===this) closeModal('goGameModal')">
+    <div class="go-game-card">
+      <div class="go-game-top">
+        <img id="goGameCover" src="" alt="" class="go-game-cover hidden" />
+        <div style="text-align:left; min-width:0;">
+          <div style="font-size:12px; font-weight:900; color:var(--p-ok);" id="goGameBadge">✅ เกมเปิดบน PS5 แล้ว!</div>
+          <div id="goGameName" class="truncate" style="font-size:18px; font-weight:900; color:#fff; margin-top:2px;">-</div>
+        </div>
+      </div>
+
+      <div class="ps-circle-badge" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="21" stroke="#ff4d6d" stroke-width="6.5" />
+        </svg>
+      </div>
+
+      <div id="goGameHeadline" class="go-game-title">กด O เพื่อไปที่เกม</div>
+      <div id="goGameDesc" class="go-game-sub">กดปุ่มวงกลม (O) บนจอย PS5 เพื่อปิดหน้าต่างนี้เข้าสู่เกมได้เลย • ระบบจะส่งไฟล์ #4 ในเบื้องหลังให้อัตโนมัติ</div>
+      <div id="goGameStatus" class="go-game-pill hidden">-</div>
+
+      <button id="btnGoGameDismiss" type="button" onclick="closeModal('goGameModal')" class="btn-soft" style="height:40px; padding:0 22px; font-size:13px;">ซ่อนหน้าต่างแจ้งเตือนนี้</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const THEMES = [
+      { id: "oled", name: "Dark Black (OLED)", icon: "🖤", meta: "#000000", descTh: "ธีมเริ่มต้น • ดำสนิท Pure Black + ลาย Carbon Stealth + เส้นเลเซอร์ Scan สีเงิน", descEn: "Default • Pure OLED black + Carbon Stealth weave + silver radar scan", swatch: "linear-gradient(135deg, #000000 0%, #27272a 65%, #71717a 100%)" },
+      { id: "spiderman", name: "Spider-Man", icon: "🕸️", meta: "#09060c", descTh: "แดง-น้ำเงิน-ขาว สไปเดอร์แมน • ลายใยแมงมุมมุมขวา + Spider-Sense Pulse", descEn: "Crimson & royal blue • Corner spider-web + Spider-Sense pulse", swatch: "linear-gradient(135deg, #d90429 0%, #ef233c 55%, #2563eb 100%)" },
+      { id: "wolverine", name: "Wolverine", icon: "🐺", meta: "#090a0d", descTh: "เหลือง-ดำ X-Men • รอยกรงเล็บ Adamantium 3 แฉก + แถบ Hazard + แสงเงาโลหะ", descEn: "X-Men yellow/black • Adamantium 3-claw slash + hazard bar + metallic sheen", swatch: "linear-gradient(135deg, #facc15 0%, #eab308 55%, #111827 100%)" },
+      { id: "doom", name: "Dr. Doom", icon: "🛡️", meta: "#030a07", descTh: "เขียวมรกต-เงินไทเทเนียม Latveria • วงแหวนคาถา Arcane หมุนเรืองแสง", descEn: "Latveria emerald & titanium • Rotating arcane spell ring + energy pulse", swatch: "linear-gradient(135deg, #059669 0%, #22c55e 52%, #94a3b8 100%)" },
+      { id: "vice", name: "Vice City Neon (GTA VI)", icon: "🌅", meta: "#130b24", descTh: "โทนท้องฟ้า GTA VI ม่วงพาสเทล-ชมพู-พีชอาทิตย์ตก + ดวงอาทิตย์เรโทร & Grid", descEn: "GTA VI twilight violet-pink-peach sky + retro sliced sun & synthwave grid", swatch: "linear-gradient(135deg, #5c3d8f 0%, #c85ab8 45%, #ff78b4 76%, #ffb899 100%)" }
+    ];
+
+    const I18N = {
+      th: {
+        tabGames: "คลังเกม", tabQuick: "ส่งเดี่ยว", tabLogs: "บันทึก", tabSettings: "ตั้งค่า",
+        cdLabel: "กำลังนับถอยหลังส่ง #4", postTag: "ไฟล์หลังเข้าเกม #4",
+        restartWarn: "⚠️ คำเตือน: ควรรีสตาร์ทเครื่อง PS5 ก่อนสลับใช้ชุดเพิ่มเฟรม (Frame Gen / FPS) ตัวอื่น",
+        btnAddProfile: "+ โปรไฟล์",
+        quickSub: "แตะโฟลเดอร์ที่ปักหมุด → เลือกไฟล์ด้านล่าง → กดส่ง .elf ปุ่มบน",
+        btnPin: "⭐+ ปักหมุด", btnSendElf: "⚡ ส่ง .elf",
+        logTitle: "📡 บันทึกสถานะสด", btnClear: "ล้าง",
+        stChecking: "กำลังตรวจ...", stReady: "พร้อมใช้งาน", stOffline: "ไม่พบการเชื่อมต่อ",
+        stMediaTitle: "แอปหน้าสื่อ PS5",
+        setTitle: "⚙️ ตั้งค่าบนเครื่อง PS5", btnInstallMedia: "📺 อัปเดตแอปหน้าสื่อ PS5", btnThemeOpen: "🎨 เปลี่ยนชุดธีม",
+        lblWebPort: "พอร์ตหน้าเว็บ (มีผลเมื่อรันใหม่)", lblElfPort: "พอร์ตส่งไฟล์ elfldr (127.0.0.1)",
+        lblSmpPort: "พอร์ตดึงปก ShadowMount+", lblTimeout: "หมดเวลาเชื่อมต่อ (วินาที)",
+        lblScanDir: "โฟลเดอร์ไฟล์เริ่มต้น", btnSaveSet: "💾 บันทึกการตั้งค่า",
+        themeModalTitle: "🎨 เลือกชุดธีม", themeModalSub: "แต่ละธีมมีสีสันและเอฟเฟกต์พื้นหลังเฉพาะตัว", activeTag: "ใช้งานอยู่",
+        edLblName: "ชื่อเกม / โปรไฟล์ *", edLblTid: "รหัสเกม", edLblSub: "คำอธิบายสั้น",
+        edLblPre: "1. ไฟล์ก่อนเข้าเกม (1 → 2 → 3)", edBtnAdd: "+ เพิ่มแถว",
+        edStepLaunch: "2. 🎮 เปิดเกมบน PS5 & หน่วงเวลาก่อนส่งชุดหลังเข้าเกม",
+        edLblDelay: "⏱ หน่วงหลังเปิดเกม (วิ)", edLblPost: "3. ไฟล์หลังเข้าเกม (ส่งหลังนับถอยหลัง)",
+        edChkLaunch: "เปิดเกมบน PS5 อัตโนมัติ", edChkSmp: "ให้ ShadowMount+ เตรียมเกมก่อน", edChkWarn: "แสดงเตือนรีบูต",
+        edBtnDel: "🗑 ลบโปรไฟล์", edBtnCancel: "ยกเลิก", edBtnSave: "💾 บันทึกโปรไฟล์",
+        fsUp: "⬆ ขึ้น 1 ชั้น", fsPinThis: "⭐ ปักหมุดโฟลเดอร์นี้",
+        searchPh: "🔍 ค้นหาเกม...", fltPreset: "มีโปรไฟล์", fltAll: "ทั้งหมด",
+        play: "เล่น", installed: "ติดตั้งแล้ว", filesUnit: "ไฟล์", secUnit: "วิ", delayWord: "หน่วง",
+        st_idle: "พร้อมทำงาน", st_running: "กำลังส่งชุด", st_running_pre: "กำลังส่งก่อนเข้าเกม", st_sending_pre: "กำลังส่งก่อนเข้าเกม",
+        st_launching: "กำลังเปิดเกม", st_countdown: "นับถอยหลัง", st_paused: "หยุดชั่วคราว",
+        st_running_post: "กำลังส่งหลังเข้าเกม", st_sending_post: "กำลังส่งหลังเข้าเกม", st_completed: "เสร็จสิ้น", st_cancelled: "ยกเลิกแล้ว", st_failed: "ผิดพลาด", st_error: "ผิดพลาด",
+        btnPause: "⏸ หยุด", btnResume: "▶ นับต่อ", btnAdd10: "+10 วิ", btnSend4: "⚡ ส่งเลย", btnCancel: "× ยกเลิก", btnRetry4: "🔁 ส่งหลังเข้าเกมซ้ำ",
+        btnResend: "🔁 ส่งซ้ำ", stepLaunch: "เปิดเกมบน PS5",
+        stepPending: "รอคิว", stepSending: "กำลังส่ง...", stepDone: "✓ ส่งแล้ว", stepSkipped: "ข้าม", stepFailed: "ล้มเหลว",
+        noGames: "ไม่พบเกมที่ตรงเงื่อนไข — กด + โปรไฟล์ เพื่อสร้างใหม่ หรือกดแท็บ ทั้งหมด",
+        noElfs: "ไม่พบไฟล์ .elf ในโฟลเดอร์นี้"
+      },
+      en: {
+        tabGames: "Games", tabQuick: "Quick Send", tabLogs: "Logs", tabSettings: "Settings",
+        cdLabel: "Countdown to #4", postTag: "Post-Launch #4",
+        restartWarn: "⚠️ Warning: Reboot PS5 before switching Frame Gen / FPS payloads",
+        btnAddProfile: "+ Profile",
+        quickSub: "Tap a pinned folder → Pick a file below → Tap Send .elf",
+        btnPin: "⭐+ Pin Folder", btnSendElf: "⚡ Send .elf",
+        logTitle: "📡 Live Log", btnClear: "Clear",
+        stChecking: "Checking...", stReady: "Ready", stOffline: "Offline",
+        stMediaTitle: "PS5 Media App",
+        setTitle: "⚙️ On-PS5 Settings", btnInstallMedia: "📺 Refresh PS5 Media App", btnThemeOpen: "🎨 Theme Studio",
+        lblWebPort: "Web UI Port (re-run ELF to apply)", lblElfPort: "elfldr Loopback Port (127.0.0.1)",
+        lblSmpPort: "ShadowMount+ Port", lblTimeout: "TCP Timeout (sec)",
+        lblScanDir: "Default Payload Folder", btnSaveSet: "💾 Save Settings",
+        themeModalTitle: "🎨 Theme Studio", themeModalSub: "Each theme has its own palette & visual effect", activeTag: "Active",
+        edLblName: "Game / Profile Name *", edLblTid: "Title ID", edLblSub: "Subtitle",
+        edLblPre: "1. Pre-Launch Payloads (1 → 2 → 3)", edBtnAdd: "+ Add Row",
+        edStepLaunch: "2. 🎮 Launch Game on PS5 & Post-Launch Delay",
+        edLblDelay: "⏱ Post-Launch Delay (s)", edLblPost: "3. Post-Launch Payloads (After Countdown)",
+        edChkLaunch: "Auto-Launch Game on PS5", edChkSmp: "ShadowMount+ Pre-Mount", edChkWarn: "Show Reboot Warning",
+        edBtnDel: "🗑 Delete Profile", edBtnCancel: "Cancel", edBtnSave: "💾 Save Profile",
+        fsUp: "⬆ Parent Dir", fsPinThis: "⭐ Pin This Folder",
+        searchPh: "🔍 Search games...", fltPreset: "With Profile", fltAll: "All",
+        play: "Play", installed: "Installed", filesUnit: "files", secUnit: "s", delayWord: "delay",
+        st_idle: "IDLE", st_running: "RUNNING", st_running_pre: "SENDING", st_sending_pre: "SENDING",
+        st_launching: "LAUNCHING", st_countdown: "COUNTDOWN", st_paused: "PAUSED",
+        st_running_post: "SENDING POST", st_sending_post: "SENDING POST", st_completed: "COMPLETED", st_cancelled: "CANCELLED", st_failed: "FAILED", st_error: "ERROR",
+        btnPause: "⏸ Pause", btnResume: "▶ Resume", btnAdd10: "+10s", btnSend4: "⚡ Send Now", btnCancel: "× Cancel", btnRetry4: "🔁 Retry Post",
+        btnResend: "🔁 Resend", stepLaunch: "Launch on PS5",
+        stepPending: "Pending", stepSending: "Sending...", stepDone: "✓ Sent", stepSkipped: "Skipped", stepFailed: "Failed",
+        noGames: "No matching games — tap + Profile or switch filter to All",
+        noElfs: "No .elf files found in this folder"
+      }
+    };
+
+    let lang = localStorage.getItem("plug_lang") || "th";
+    let curTheme = localStorage.getItem("plug_theme") || "oled";
+    let curFilter = "preset";
+    let gConfig = { settings: { http_port: 1717, elfldr_port: 9021, smp_port: 10101, tcp_timeout_sec: 8, default_scan_dir: "/data/plug_payloads" }, ps5_ip: "127.0.0.1", presets: [] };
+    let gSmpGames = [];
+    let gSmpOnline = false;
+    let gSeq = null;
+    let gRunnerHidden = false;
+    let gLastLogId = 0;
+    let gLogRows = [];
+    let gBookmarks = [];
+    let gActiveBm = "";
+    let gQuickFiles = [];
+    let gFsMode = "quick";
+    let gFsTargetInput = null;
+    let gFsCurDir = "/data";
+    let gFsParent = "/data";
+    let gPollTimer = null;
+    let gWebViewAutoCloseArmed = false;
+
+    const isPs5WebView = () => location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    function showGoGamePopup(gameName, titleId) {
+      if (!isPs5WebView()) return;
+      document.getElementById("goGameBadge").textContent = lang === "th" ? "✅ เกมเปิดบน PS5 แล้ว!" : "✅ Game Launched on PS5!";
+      document.getElementById("goGameName").textContent = gameName || titleId || "PS5 Game";
+      document.getElementById("goGameHeadline").textContent = lang === "th" ? "กด O เพื่อไปที่เกม" : "Press O to Go to the Game";
+      document.getElementById("goGameDesc").textContent = lang === "th"
+        ? "กดปุ่มวงกลม (O) บนจอย PS5 เพื่อปิดหน้าต่างนี้เข้าสู่เกมได้เลย • ระบบจะส่งไฟล์หลังเข้าเกมในเบื้องหลังให้อัตโนมัติ"
+        : "Press Circle (O) on your DualSense controller to enter the game • Post-launch payloads will run automatically in background";
+      document.getElementById("btnGoGameDismiss").textContent = lang === "th" ? "ซ่อนหน้าต่างแจ้งเตือนนี้" : "Hide this notice";
+      const cov = document.getElementById("goGameCover");
+      if (titleId && gSmpOnline) {
+        cov.src = `/api/smp/icon?title_id=${encodeURIComponent(titleId)}&hd=1`;
+        cov.classList.remove("hidden");
+      } else {
+        cov.classList.add("hidden");
+      }
+      updateGoGamePopupStatus();
+      openModal("goGameModal");
+    }
+
+    function updateGoGamePopupStatus() {
+      const modal = document.getElementById("goGameModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+      const pill = document.getElementById("goGameStatus");
+      const s = gSeq;
+      if (!s || (!s.active && (!s.status || s.status === "idle"))) {
+        pill.classList.add("hidden");
+        return;
+      }
+      pill.classList.remove("hidden");
+      if (s.active && (s.status === "countdown" || s.paused)) {
+        const rem = Math.max(0, Math.ceil(Number(s.countdown_remaining_sec) || 0));
+        const pCount = (s.post_steps && s.post_steps.length) || (s.post_step && s.post_step.path ? 1 : 0);
+        const pInfo = pCount > 1
+          ? (lang === "th" ? ` (${pCount} ไฟล์)` : ` (${pCount} files)`)
+          : ((s.post_step && s.post_step.file) ? ` (${s.post_step.file})` : "");
+        pill.textContent = lang === "th"
+          ? `⏱ กำลังนับถอยหลังส่งหลังเข้าเกม : ${rem} วิ${pInfo}`
+          : `⏱ Sending post-launch in ${rem}s${pInfo}`;
+      } else if (s.active && (s.status === "running_post" || s.status === "sending_post")) {
+        pill.textContent = lang === "th" ? "⚡ กำลังส่งไฟล์หลังเข้าเกม..." : "⚡ Sending post-launch payloads...";
+      } else if (!s.active && s.status === "completed") {
+        pill.textContent = lang === "th" ? "✅ ส่งไฟล์ครบทั้งหมดแล้ว • แอปยังทำงานเบื้องหลังพร้อมใช้ซ้ำ" : "✅ All payloads sent • App stays active in background";
+      } else {
+        pill.textContent = s.current_step_label || "";
+      }
+    }
+
+    const getPreList = (p) => (p && (p.pre_launch_payloads || p.pre_payloads)) || [];
+    const getPostList = (p) => {
+      if (!p) return [];
+      const arr = p.post_launch_payloads || p.post_payloads;
+      if (Array.isArray(arr) && arr.length > 0) return arr;
+      if (p.post_launch_payload) return [{ path: p.post_launch_payload, delay_after_ms: 2000 }];
+      return [];
+    };
+
+    const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.th[k] || k;
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    const basename = (p) => String(p || "").split("/").filter(Boolean).pop() || String(p || "");
+    const fmtBytes = (b) => {
+      b = Number(b) || 0;
+      if (b >= 1048576) return (b / 1048576).toFixed(2) + " MB";
+      if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
+      return b + " B";
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2700);
+    }
+
+    async function api(url, opts) {
+      const r = await fetch(url, opts);
+      const txt = await r.text();
+      let data = {};
+      try { data = JSON.parse(txt); } catch (e) { data = { ok: false, detail: txt }; }
+      if (!r.ok) throw new Error(data.detail || data.error || ("HTTP " + r.status));
+      return data;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    /* ================= THEMES ================= */
+    function applyTheme(id, silent) {
+      if (!THEMES.some((x) => x.id === id)) id = "oled";
+      curTheme = id;
+      localStorage.setItem("plug_theme", id);
+      const body = document.getElementById("rootBody");
+      THEMES.forEach((th) => body.classList.remove("skin-" + th.id));
+      body.classList.add("skin-" + id);
+      const found = THEMES.find((x) => x.id === id);
+      document.getElementById("curThemeShort").textContent = found ? found.name.replace(" (OLED)", "").replace(" (GTA VI)", "") : id;
+      const meta = document.getElementById("metaTheme");
+      if (meta && found) meta.setAttribute("content", found.meta);
+      renderThemeList();
+      if (!silent) showToast((lang === "th" ? "เปลี่ยนเป็นธีม " : "Theme: ") + (found ? found.icon + " " + found.name : id));
+    }
+
+    function openThemeModal() { renderThemeList(); openModal("themeModal"); }
+    function renderThemeList() {
+      document.getElementById("themeList").innerHTML = THEMES.map((th) => {
+        const act = th.id === curTheme;
+        const desc = lang === "th" ? th.descTh : th.descEn;
+        return `<button type="button" onclick="applyTheme('${th.id}'); closeModal('themeModal');" class="theme-item ${act ? "active" : ""}">
+          <div class="swatch" style="background:${th.swatch};">${th.icon}</div>
+          <div style="min-width:0; flex:1;">
+            <div class="row-flex" style="gap:6px;">
+              <span style="font-size:13.5px; font-weight:900;">${esc(th.name)}</span>
+              ${act ? `<span class="tag-pri">${esc(t("activeTag"))}</span>` : ""}
+            </div>
+            <div style="font-size:11px; color:var(--p-mut); margin-top:2px; line-height:1.35;">${esc(desc)}</div>
+          </div>
+        </button>`;
+      }).join("");
+    }
+
+    /* ================= I18N ================= */
+    function applyLang() {
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        const k = el.getAttribute("data-t");
+        if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+      });
+      document.getElementById("searchBox").placeholder = t("searchPh");
+      document.getElementById("btnLangText").textContent = lang === "th" ? "EN" : "ไทย";
+      const ep = (gConfig.settings && gConfig.settings.elfldr_port) || 9021;
+      document.getElementById("quickTitle").textContent = lang === "th"
+        ? `⚡ ส่งไฟล์เดี่ยวไปที่ 127.0.0.1:${ep}`
+        : `⚡ Quick Send to 127.0.0.1:${ep}`;
+      document.getElementById("btnAdd10").textContent = t("btnAdd10");
+      document.getElementById("btnSend4").textContent = t("btnSend4");
+      document.getElementById("btnCancel").textContent = t("btnCancel");
+      document.getElementById("btnRetry4").textContent = t("btnRetry4");
+      renderThemeList();
+      renderLibrary();
+      renderRunner();
+    }
+
+    function toggleLang() {
+      lang = lang === "th" ? "en" : "th";
+      localStorage.setItem("plug_lang", lang);
+      applyLang();
+      showToast(lang === "th" ? "เปลี่ยนเป็นภาษาไทยแล้ว" : "Switched to English");
+    }
+
+    function switchTab(name) {
+      ["games", "quick", "logs", "settings"].forEach((k) => {
+        document.getElementById("tab-" + k).classList.toggle("hidden", k !== name);
+        document.getElementById("tabBtn-" + k).classList.toggle("active", k === name);
+      });
+      if (name === "quick" && gActiveBm && gQuickFiles.length === 0) loadBookmarkFiles(gActiveBm);
+      if (name === "logs") pollLogs();
+      if (name === "settings") testConnections(false);
+    }
+
+    /* ================= LIBRARY (SMP + PRESETS MERGED) ================= */
+    function setFilter(f) {
+      curFilter = f;
+      ["preset", "all", "ps5", "ps4"].forEach((k) => {
+        document.getElementById("flt-" + k).classList.toggle("active", k === f);
+      });
+      renderLibrary();
+    }
+
+    function buildMergedGames() {
+      const presets = gConfig.presets || [];
+      const presetByTid = {};
+      presets.forEach((p) => {
+        const tid = (p.title_id || "").trim().toUpperCase();
+        if (tid && !presetByTid[tid]) presetByTid[tid] = p;
+      });
+
+      const items = [];
+      const usedPresetIds = new Set();
+
+      gSmpGames.forEach((g) => {
+        const tid = (g.title_id || "").trim().toUpperCase();
+        const preset = presetByTid[tid] || null;
+        if (preset) usedPresetIds.add(preset.id);
+        items.push({
+          key: tid || g.title_name,
+          title_id: tid,
+          title_name: g.title_name || tid,
+          platform: (g.platform || (tid.startsWith("CUSA") ? "PS4" : "PS5")).toUpperCase(),
+          hasIcon: !!tid,
+          preset
+        });
+      });
+
+      /* Always include presets even if SMP isn't running or title isn't in SMP */
+      presets.forEach((p) => {
+        if (usedPresetIds.has(p.id)) return;
+        const tid = (p.title_id || "").trim().toUpperCase();
+        items.push({
+          key: "preset:" + p.id,
+          title_id: tid,
+          title_name: p.name || tid || p.id,
+          platform: tid.startsWith("CUSA") ? "PS4" : "PS5",
+          hasIcon: !!(gSmpOnline && tid),
+          preset: p
+        });
+      });
+
+      return items;
+    }
+
+    function renderLibrary() {
+      const all = buildMergedGames();
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const withPresetCount = all.filter((x) => !!x.preset).length;
+
+      document.getElementById("flt-preset").textContent = `⚡ ${t("fltPreset")} (${withPresetCount})`;
+      document.getElementById("flt-all").textContent = `${t("fltAll")} (${all.length})`;
+
+      const list = all.filter((g) => {
+        if (curFilter === "preset" && !g.preset) return false;
+        if (curFilter === "ps5" && g.platform !== "PS5") return false;
+        if (curFilter === "ps4" && g.platform !== "PS4") return false;
+        if (q && !g.title_name.toLowerCase().includes(q) && !g.title_id.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => {
+        const pa = a.preset ? 1 : 0;
+        const pb = b.preset ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return a.title_name.localeCompare(b.title_name);
+      });
+
+      const grid = document.getElementById("gameGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1 / -1;">${esc(t("noGames"))}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((g) => {
+        const p = g.preset;
+        const totalFiles = p ? (getPreList(p).length + getPostList(p).length) : 0;
+        const pBadge = p ? `<span class="tag-pri">⚡ ${totalFiles} ${esc(t("filesUnit"))}</span>` : "";
+        const sub = p
+          ? `<span style="color:var(--p-pri);">⚡ ${totalFiles} ${esc(t("filesUnit"))} • ${esc(t("delayWord"))} ${p.post_launch_delay_sec || 0} ${esc(t("secUnit"))}</span>`
+          : esc(g.title_id || g.platform);
+        const iconUrl = g.hasIcon ? `/api/smp/icon?title_id=${encodeURIComponent(g.title_id)}&hd=1` : "";
+        const fallbackBadge = esc((p && p.badge) || g.platform || "PS5");
+        const keyEnc = encodeURIComponent(g.key);
+
+        return `<div class="game-tile">
+          <div class="cover-box ${p ? "has-preset" : ""}" onclick="onTapGame(decodeURIComponent('${keyEnc}'))">
+            ${iconUrl
+              ? `<img src="${iconUrl}" alt="" class="cover-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                 <div class="cover-fallback hidden"><div class="cover-fallback-badge">${fallbackBadge}</div><div style="font-size:11px; color:var(--p-mut); margin-top:6px;">${esc(g.title_id)}</div></div>`
+              : `<div class="cover-fallback"><div class="cover-fallback-badge">${fallbackBadge}</div><div style="font-size:11px; color:var(--p-mut); margin-top:6px;">${esc(g.title_id || g.title_name)}</div></div>`}
+            <div class="cover-vignette"></div>
+            <div class="cover-top">
+              <span class="tag-dark">${esc(g.platform)}</span>
+              ${pBadge}
+            </div>
+            <div class="cover-bot">
+              <span class="tag-dark">${esc(t("installed"))}</span>
+              <button type="button" onclick="event.stopPropagation(); onTapGame(decodeURIComponent('${keyEnc}'))" class="play-pill">▶ ${esc(t("play"))}</button>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-info">
+              <div class="tile-name truncate">${esc(g.title_name)}</div>
+              <div class="tile-meta truncate">${sub}</div>
+            </div>
+            <div class="tile-btns">
+              <button type="button" onclick="openPresetEditor(decodeURIComponent('${keyEnc}'), '${esc(p ? p.id : "")}')" class="mini-ico-btn pri" title="แก้ไขโปรไฟล์">✏️</button>
+              <button type="button" onclick="openGameSheet(decodeURIComponent('${keyEnc}'))" class="mini-ico-btn" title="ตัวเลือก">•••</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function findItemByKey(key) {
+      return buildMergedGames().find((x) => x.key === key) || null;
+    }
+
+    async function onTapGame(key) {
+      const g = findItemByKey(key);
+      if (!g) return;
+      if (g.preset) {
+        await startPresetSequence(g.preset.id, g.title_name);
+      } else if (g.title_id) {
+        await launchTitleOnly(g.title_id, g.title_name);
+      }
+    }
+
+    async function startPresetSequence(presetId, titleName) {
+      try {
+        gRunnerHidden = false;
+        gWebViewAutoCloseArmed = true;
+        gSeq = await api("/api/sequence/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ preset_id: presetId })
+        });
+        renderRunner();
+        showToast((lang === "th" ? "🚀 เริ่มชุด " : "🚀 Starting ") + (titleName || presetId));
+        schedulePoll(450);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function launchTitleOnly(tid, titleName) {
+      try {
+        showToast((lang === "th" ? "🎮 กำลังเปิด " : "🎮 Launching ") + (titleName || tid) + "...");
+        const res = await api("/api/ps5/launch-title", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title_id: tid, smp_premount: true })
+        });
+        showToast(res.ok ? ("✅ " + (res.message || tid)) : ("❌ " + (res.message || "Launch failed")));
+        if (res.ok) showGoGamePopup(titleName || tid, tid);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    /* ================= GAME ACTION SHEET (•••) ================= */
+    function openGameSheet(key) {
+      const g = findItemByKey(key);
+      if (!g) return;
+      const cov = document.getElementById("sheetCover");
+      if (g.hasIcon) {
+        cov.src = `/api/smp/icon?title_id=${encodeURIComponent(g.title_id)}&hd=1`;
+        cov.classList.remove("hidden");
+      } else {
+        cov.classList.add("hidden");
+      }
+      document.getElementById("sheetName").textContent = g.title_name;
+      document.getElementById("sheetMeta").textContent = `${g.title_id || "-"} • ${g.platform}`;
+
+      const info = document.getElementById("sheetInfo");
+      const acts = document.getElementById("sheetActs");
+      const keyEnc = encodeURIComponent(g.key);
+      const p = g.preset;
+
+      if (p) {
+        const pre = getPreList(p);
+        const post = getPostList(p);
+        const total = pre.length + post.length;
+        info.innerHTML =
+          `<div style="font-weight:800; color:var(--p-pri);">⚡ ${lang === "th" ? "โปรไฟล์ที่ผูกไว้" : "Linked Profile"} (${total} ${esc(t("filesUnit"))} • ${esc(t("delayWord"))} ${p.post_launch_delay_sec || 0} ${esc(t("secUnit"))})</div>` +
+          pre.map((x, i) => `<div class="truncate">${i + 1}. ${esc(basename(x.path))} <span style="color:var(--p-ok);">(${x.delay_after_ms || 0} ms)</span></div>`).join("") +
+          (post.length ? `<div style="padding-top:4px; border-top:1px solid rgba(255,255,255,0.1); color:var(--p-sec); display:flex; flex-direction:column; gap:2px;">` +
+            post.map((x, i) => `<div class="truncate">⏱ ${i === 0 ? `${p.post_launch_delay_sec || 0} ${esc(t("secUnit"))}` : `${x.delay_after_ms || 0} ms`} → #${pre.length + i + 1} ${esc(basename(x.path))}</div>`).join("") +
+          `</div>` : "");
+        const pidEnc = encodeURIComponent(p.id);
+        acts.innerHTML = `
+          <button type="button" onclick="closeModal('gameSheet'); onTapGame(decodeURIComponent('${keyEnc}'))" class="btn-neon" style="width:100%;">🚀 ${lang === "th" ? "เริ่มส่งชุดไฟล์ + เปิดเกม" : "Run Payloads + Launch"}</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            ${g.title_id ? `<button type="button" onclick="closeModal('gameSheet'); launchTitleOnly('${esc(g.title_id)}', '${esc(g.title_name)}')" class="btn-soft">🎮 ${lang === "th" ? "เปิดเกมอย่างเดียว" : "Launch Only"}</button>` : ""}
+            <button type="button" onclick="closeModal('gameSheet'); openPresetEditor(decodeURIComponent('${keyEnc}'), '${esc(p.id)}')" class="btn-soft btn-accent">✏️ ${lang === "th" ? "แก้ไขโปรไฟล์" : "Edit Profile"}</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            ${post.length ? `<button type="button" onclick="closeModal('gameSheet'); resendSinglePath(decodeURIComponent('${encodeURIComponent(post[0].path)}'))" class="btn-soft">⚡ ${lang === "th" ? "ส่งไฟล์หลังเข้าเกมแรก" : "Send 1st Post"}</button>` : ""}
+            <a href="/api/presets/${pidEnc}/export" class="btn-soft" style="text-decoration:none;">📤 ${lang === "th" ? "ส่งออก JSON" : "Export JSON"}</a>
+          </div>`;
+      } else {
+        info.innerHTML = `<div style="color:var(--p-mut);">${lang === "th" ? "เกมนี้ยังไม่ได้ผูกโปรไฟล์ — กดปุ่มด้านล่างเพื่อผูกชุดไฟล์ได้เลย" : "No profile linked yet — tap below to link payloads"}</div>`;
+        acts.innerHTML = `
+          <button type="button" onclick="closeModal('gameSheet'); onTapGame(decodeURIComponent('${keyEnc}'))" class="btn-neon" style="width:100%;">▶ ${lang === "th" ? "เปิดเกมบน PS5 ทันที" : "Launch Game Now"}</button>
+          <button type="button" onclick="closeModal('gameSheet'); openPresetEditor(decodeURIComponent('${keyEnc}'))" class="btn-soft btn-accent" style="width:100%;">⚡+ ${lang === "th" ? "ผูกชุดไฟล์ให้เกมนี้" : "Link Payloads"}</button>`;
+      }
+      openModal("gameSheet");
+    }
+
+    /* ================= PROFILE EDITOR ================= */
+    function addPayloadEditRow(boxId, mode, path, ms) {
+      const box = document.getElementById(boxId);
+      const row = document.createElement("div");
+      row.className = "pre-edit-row";
+      row.innerHTML = `
+        <input type="text" class="inp mono ed-row-path" placeholder="/data/OnionHEN/payloads/..." style="height:38px; flex:1; min-width:0; font-size:12px;" />
+        <button type="button" class="btn-soft ed-pick" style="height:38px; padding:0 10px;">📂</button>
+        <input type="number" class="inp inp-ms ed-row-ms" min="0" step="250" style="height:38px; font-size:12px;" />
+        <button type="button" class="btn-soft btn-danger ed-del" style="height:38px; padding:0 10px;">×</button>`;
+      const pathInp = row.querySelector(".ed-row-path");
+      const msInp = row.querySelector(".ed-row-ms");
+      pathInp.value = path || "";
+      msInp.value = (ms !== undefined && ms !== null && ms !== "") ? Number(ms) : 2000;
+      row.querySelector(".ed-pick").onclick = () => openFsBrowser(mode, pathInp);
+      row.querySelector(".ed-del").onclick = () => row.remove();
+      box.appendChild(row);
+    }
+    function addPreRow(path, ms) { addPayloadEditRow("edPreRows", "pre", path, ms); }
+    function addPostRow(path, ms) { addPayloadEditRow("edPostRows", "post", path, ms); }
+
+    async function openPresetEditor(key, presetId) {
+      /* Always pull latest saved presets from PS5 disk before opening editor */
+      try {
+        const fresh = await api("/api/config?_t=" + Date.now());
+        if (fresh && fresh.presets) gConfig = fresh;
+      } catch (e) { /* keep cached gConfig */ }
+
+      const g = key ? findItemByKey(key) : null;
+      const presets = gConfig.presets || [];
+      let p = null;
+      if (presetId) p = presets.find((x) => x.id === presetId) || null;
+      if (!p && g && g.preset) p = g.preset;
+      if (!p && g && g.title_id) {
+        const tidUp = g.title_id.trim().toUpperCase();
+        p = presets.find((x) => (x.title_id || "").trim().toUpperCase() === tidUp) || null;
+      }
+      if (!p && key && String(key).startsWith("preset:")) {
+        const pid = String(key).slice(7);
+        p = presets.find((x) => x.id === pid) || null;
+      }
+
+      const cov = document.getElementById("edCover");
+      const covTid = (g && g.title_id) || (p && p.title_id) || "";
+      if (covTid && gSmpOnline) {
+        cov.src = `/api/smp/icon?title_id=${encodeURIComponent(covTid)}&hd=1`;
+        cov.classList.remove("hidden");
+      } else {
+        cov.classList.add("hidden");
+      }
+      document.getElementById("edTitle").textContent = p
+        ? (lang === "th" ? "✏️ แก้ไขโปรไฟล์เกม" : "✏️ Edit Game Profile")
+        : (lang === "th" ? "⚡+ สร้าง / ผูกโปรไฟล์เกม" : "⚡+ Create / Link Profile");
+      document.getElementById("edSub").textContent = g ? `${g.title_name} (${g.title_id || g.platform})` : (lang === "th" ? "บันทึกเป็นไฟล์ JSON ใน /data/plug_payloads/presets" : "Saved under /data/plug_payloads/presets");
+      document.getElementById("edOrigId").value = p ? p.id : "";
+      document.getElementById("edName").value = (p && p.name) || (g ? g.title_name : "");
+      document.getElementById("edTid").value = (p && p.title_id) || (g ? g.title_id : "");
+      document.getElementById("edSubtitle").value = (p && p.subtitle) || "";
+      document.getElementById("edDelay").value = (p && p.post_launch_delay_sec != null) ? p.post_launch_delay_sec : 45;
+      document.getElementById("edAutoLaunch").checked = p ? (p.launch_mode !== "manual") : true;
+      document.getElementById("edSmpMount").checked = p ? !!p.smp_premount : true;
+      document.getElementById("edWarn").checked = p ? !!p.restart_warning : false;
+
+      const preBox = document.getElementById("edPreRows");
+      preBox.innerHTML = "";
+      const preList = getPreList(p);
+      if (preList.length) {
+        preList.forEach((x) => addPreRow(x.path, x.delay_after_ms));
+      } else {
+        addPreRow("", 2000);
+      }
+
+      const postBox = document.getElementById("edPostRows");
+      postBox.innerHTML = "";
+      const postList = getPostList(p);
+      if (postList.length) {
+        postList.forEach((x) => addPostRow(x.path, x.delay_after_ms));
+      } else {
+        addPostRow("", 2000);
+      }
+
+      document.getElementById("btnEdDel").classList.toggle("hidden", !p);
+      openModal("editorModal");
+    }
+
+    async function saveProfile() {
+      const origId = document.getElementById("edOrigId").value.trim();
+      const name = document.getElementById("edName").value.trim();
+      const tid = document.getElementById("edTid").value.trim().toUpperCase();
+      if (!name) { showToast(lang === "th" ? "กรุณากรอกชื่อเกม / โปรไฟล์" : "Please enter a name"); return; }
+
+      const readRows = (sel) => [...document.querySelectorAll(sel)].map((row) => ({
+        path: row.querySelector(".ed-row-path").value.trim(),
+        delay_after_ms: Math.max(0, parseInt(row.querySelector(".ed-row-ms").value, 10) || 0)
+      })).filter((x) => x.path);
+
+      const pre_launch_payloads = readRows("#edPreRows .pre-edit-row");
+      const post_launch_payloads = readRows("#edPostRows .pre-edit-row");
+
+      const payload = {
+        name,
+        subtitle: document.getElementById("edSubtitle").value.trim(),
+        title_id: tid,
+        badge: tid.startsWith("CUSA") ? "PS4" : "PS5",
+        launch_mode: document.getElementById("edAutoLaunch").checked ? "native" : "manual",
+        smp_premount: document.getElementById("edSmpMount").checked,
+        pre_launch_payloads,
+        post_launch_delay_sec: Math.max(0, parseInt(document.getElementById("edDelay").value, 10) || 0),
+        post_launch_payloads,
+        post_launch_payload: post_launch_payloads.length ? post_launch_payloads[0].path : "",
+        restart_warning: document.getElementById("edWarn").checked
+      };
+
+      try {
+        if (origId) {
+          await api("/api/presets/" + encodeURIComponent(origId), {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+          });
+        } else {
+          await api("/api/presets", {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+          });
+        }
+        closeModal("editorModal");
+        await loadConfig();
+        showToast(lang === "th" ? `💾 บันทึกโปรไฟล์ ${name} แล้ว` : `💾 Saved ${name}`);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function deleteProfile() {
+      const origId = document.getElementById("edOrigId").value.trim();
+      if (!origId) return;
+      try {
+        await api("/api/presets/" + encodeURIComponent(origId), { method: "DELETE" });
+        closeModal("editorModal");
+        await loadConfig();
+        showToast(lang === "th" ? "🗑 ลบโปรไฟล์แล้ว" : "🗑 Profile deleted");
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function importPresetFile(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (!f) return;
+      try {
+        const text = await f.text();
+        await api("/api/presets/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: text });
+        await loadConfig();
+        showToast(lang === "th" ? "📥 นำเข้าโปรไฟล์เรียบร้อย!" : "📥 Profile imported!");
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    /* ================= LIVE SEQUENCE RUNNER (FLOATING BOTTOM-RIGHT DOCK) ================= */
+    function hideRunner() {
+      gRunnerHidden = true;
+      document.getElementById("runnerPanel").classList.add("hidden");
+    }
+
+    function toggleRunnerMin() {
+      const p = document.getElementById("runnerPanel");
+      const min = p.classList.toggle("minimized");
+      document.getElementById("btnRunnerMin").innerHTML = min
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+    }
+
+    function stepStatusLabel(st) {
+      if (st.status === "done" || st.status === "sent") {
+        const sz = st.bytes_sent ? fmtBytes(st.bytes_sent) : "";
+        const ms = st.elapsed_ms ? ` (${st.elapsed_ms} ms)` : "";
+        return `${t("stepDone")}${sz ? " " + sz : ""}${ms}`;
+      }
+      if (st.status === "sending") return t("stepSending");
+      if (st.status === "failed" || st.status === "error") return `${t("stepFailed")}: ${st.error || ""}`;
+      if (st.status === "skipped") return t("stepSkipped");
+      return t("stepPending");
+    }
+
+    function renderRunner() {
+      const panel = document.getElementById("runnerPanel");
+      const s = gSeq;
+      if (!s || (!s.active && (!s.status || s.status === "idle")) || gRunnerHidden) {
+        panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+
+      const cov = document.getElementById("runnerCover");
+      if (s.title_id && gSmpOnline) {
+        cov.src = `/api/smp/icon?title_id=${encodeURIComponent(s.title_id)}&hd=1`;
+        cov.classList.remove("hidden");
+      } else {
+        cov.classList.add("hidden");
+      }
+
+      document.getElementById("runnerTitle").textContent = s.preset_name || s.preset_id || "-";
+      const stKey = "st_" + (s.paused ? "paused" : (s.status || "idle"));
+      document.getElementById("runnerBadge").textContent = t(stKey) || s.status;
+      document.getElementById("runnerSub").textContent = s.error || s.current_step_label || "";
+      document.getElementById("runnerWarn").classList.toggle("hidden", !s.restart_warning);
+
+      const inCd = s.active && (s.status === "countdown" || s.paused);
+      document.getElementById("cdBox").classList.toggle("hidden", !inCd);
+      const miniCd = document.getElementById("runnerMiniCd");
+      miniCd.classList.toggle("hidden", !inCd);
+      const postSteps = (Array.isArray(s.post_steps) && s.post_steps.length)
+        ? s.post_steps
+        : ((s.post_step && s.post_step.path) ? [s.post_step] : []);
+
+      if (inCd) {
+        const rem = Math.max(0, Math.ceil(Number(s.countdown_remaining_sec) || 0));
+        const tot = Math.max(1, Number(s.countdown_total_sec) || 1);
+        const cdTxt = lang === "th" ? `${rem} วิ` : `${rem}s`;
+        document.getElementById("cdDigits").textContent = cdTxt;
+        miniCd.textContent = cdTxt;
+        document.getElementById("cdBar").style.width = `${Math.min(100, (rem / tot) * 100)}%`;
+        document.getElementById("cdPostName").textContent = postSteps.length > 1
+          ? `${postSteps[0].file || basename(postSteps[0].path)} (+${postSteps.length - 1})`
+          : ((postSteps[0] && (postSteps[0].file || basename(postSteps[0].path))) || "-");
+        document.getElementById("btnPause").textContent = s.paused ? t("btnResume") : t("btnPause");
+      }
+
+      const rows = [];
+      const preLen = (s.pre_steps || []).length;
+      (s.pre_steps || []).forEach((st, i) => {
+        rows.push({ num: `#${i + 1}`, name: st.file || basename(st.path), meta: stepStatusLabel(st), path: st.path });
+      });
+      if (s.launch_step && (s.launch_step.status || s.launch_step.message)) {
+        rows.push({ num: "🎮", name: t("stepLaunch"), meta: s.launch_step.message || s.launch_step.status, path: "" });
+      }
+      postSteps.forEach((st, i) => {
+        if (!st || !st.path) return;
+        rows.push({ num: `#${preLen + i + 1}`, name: st.file || basename(st.path), meta: stepStatusLabel(st), path: st.path });
+      });
+
+      document.getElementById("runnerSteps").innerHTML = rows.map((r) => {
+        const resendBtn = r.path
+          ? `<button type="button" onclick="resendSinglePath(decodeURIComponent('${encodeURIComponent(r.path)}'))" class="resend-btn">${esc(t("btnResend"))}</button>`
+          : "";
+        return `<div class="step-row">
+          <div class="step-l">
+            <span class="step-num">${esc(r.num)}</span>
+            <div style="min-width:0; flex:1;">
+              <div class="truncate" style="font-size:12.5px; font-weight:800;">${esc(r.name)}</div>
+              <div class="truncate" style="font-size:11px; color:var(--p-mut);">${esc(r.meta)}</div>
+            </div>
+          </div>
+          ${resendBtn}
+        </div>`;
+      }).join("");
+
+      const showRetry = !s.active && !!s.can_retry_post;
+      document.getElementById("btnRetry4").classList.toggle("hidden", !showRetry);
+      document.getElementById("runnerFoot").classList.toggle("hidden", !showRetry);
+      updateGoGamePopupStatus();
+    }
+
+    async function resendSinglePath(path) {
+      if (!path) return;
+      try {
+        showToast((lang === "th" ? "⚡ กำลังส่ง " : "⚡ Sending ") + basename(path) + "...");
+        const res = await api("/api/payload/send", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path })
+        });
+        if (res.ok) {
+          showToast(`✅ ${basename(path)} (${fmtBytes(res.bytes_sent)} • ${res.elapsed_ms} ms)`);
+        } else {
+          showToast("❌ " + (res.error || "Send failed"));
+        }
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function seqTogglePause() {
+      const ep = (gSeq && gSeq.paused) ? "/api/sequence/resume" : "/api/sequence/pause";
+      try { gSeq = await api(ep, { method: "POST" }); renderRunner(); } catch (e) { showToast("❌ " + e.message); }
+    }
+    async function seqAdd10() {
+      try {
+        gSeq = await api("/api/sequence/add-time", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seconds: 10 }) });
+        renderRunner();
+        showToast(lang === "th" ? "เพิ่มเวลา +10 วิ" : "Added +10s");
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+    async function seqSendPostNow() {
+      try { gSeq = await api("/api/sequence/send-post-now", { method: "POST" }); renderRunner(); } catch (e) { showToast("❌ " + e.message); }
+    }
+    async function seqCancel() {
+      try { gSeq = await api("/api/sequence/cancel", { method: "POST" }); renderRunner(); } catch (e) { showToast("❌ " + e.message); }
+    }
+    async function seqRetryPost() {
+      try {
+        const r = await api("/api/sequence/retry-post", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preset_id: gSeq ? gSeq.preset_id : "" }) });
+        if (r.state) gSeq = r.state;
+        renderRunner();
+        showToast(r.result && r.result.ok ? (lang === "th" ? "✅ ส่ง #4 ซ้ำสำเร็จ!" : "✅ Retried #4 OK!") : ("❌ " + ((r.result && r.result.error) || "Failed")));
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    /* ================= QUICK SEND + BOOKMARKS ================= */
+    function loadBookmarks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("plug_bookmarks") || "null");
+        if (Array.isArray(saved) && saved.length) {
+          gBookmarks = saved;
+        } else {
+          gBookmarks = ["/data/OnionHEN/payloads", "/data/plug_payloads"];
+        }
+      } catch (e) {
+        gBookmarks = ["/data/OnionHEN/payloads", "/data/plug_payloads"];
+      }
+      gActiveBm = gBookmarks[0] || "/data/plug_payloads";
+      renderBookmarkBar();
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem("plug_bookmarks", JSON.stringify(gBookmarks));
+      renderBookmarkBar();
+    }
+
+    function renderBookmarkBar() {
+      document.getElementById("bmBar").innerHTML = gBookmarks.map((dir) => {
+        const act = dir === gActiveBm;
+        const lbl = dir.split("/").filter(Boolean).slice(-2).join("/") || dir;
+        const enc = encodeURIComponent(dir);
+        return `<span class="bm-chip ${act ? "active" : ""}" onclick="selectBookmark(decodeURIComponent('${enc}'))">
+          <span>⭐ ${esc(lbl)}</span>
+          <span class="bm-x" onclick="event.stopPropagation(); removeBookmark(decodeURIComponent('${enc}'))">×</span>
+        </span>`;
+      }).join("");
+    }
+
+    function selectBookmark(dir) {
+      gActiveBm = dir;
+      renderBookmarkBar();
+      loadBookmarkFiles(dir);
+    }
+
+    function removeBookmark(dir) {
+      gBookmarks = gBookmarks.filter((x) => x !== dir);
+      if (gActiveBm === dir) gActiveBm = gBookmarks[0] || "";
+      saveBookmarks();
+      if (gActiveBm) loadBookmarkFiles(gActiveBm);
+      else { gQuickFiles = []; renderQuickList(); }
+    }
+
+    async function loadBookmarkFiles(dir) {
+      if (!dir) return;
+      try {
+        const data = await api("/api/payloads?dir=" + encodeURIComponent(dir));
+        gQuickFiles = data.files || data.payloads || [];
+        renderQuickList();
+      } catch (e) {
+        gQuickFiles = [];
+        renderQuickList();
+      }
+    }
+
+    function renderQuickList() {
+      const box = document.getElementById("quickList");
+      const cur = document.getElementById("quickPath").value.trim();
+      if (!gQuickFiles.length) {
+        box.innerHTML = `<div style="padding:18px; text-align:center; font-size:12px; color:var(--p-mut);">${esc(t("noElfs"))} (${esc(gActiveBm || "/data")})</div>`;
+        return;
+      }
+      box.innerHTML =
+        `<div class="mono" style="font-size:11px; color:var(--p-mut); padding:2px 4px;">📁 ${esc(gActiveBm)} (${gQuickFiles.length})</div>` +
+        gQuickFiles.map((f) => {
+          const full = f.path || (gActiveBm + "/" + f.name);
+          const enc = encodeURIComponent(full);
+          return `<div onclick="document.getElementById('quickPath').value=decodeURIComponent('${enc}'); renderQuickList();" class="qf-row ${cur === full ? "selected" : ""}">
+            <span class="truncate" style="font-size:12.5px; font-weight:700;">⚡ ${esc(f.name || basename(full))}</span>
+            <span style="font-size:11px; color:var(--p-mut); flex-shrink:0;">${esc(fmtBytes(f.size_bytes != null ? f.size_bytes : f.size))}</span>
+          </div>`;
+        }).join("");
+    }
+
+    async function sendQuickElf() {
+      const p = document.getElementById("quickPath").value.trim();
+      if (!p) { showToast(lang === "th" ? "กรุณาเลือกไฟล์ .elf ก่อน" : "Please pick an .elf file first"); return; }
+      await resendSinglePath(p);
+    }
+
+    /* ================= /data BROWSER MODAL ================= */
+    async function openFsBrowser(mode, targetInput) {
+      gFsMode = mode;
+      gFsTargetInput = targetInput || null;
+      document.getElementById("fsTitle").textContent = mode === "bookmark"
+        ? (lang === "th" ? "⭐ เลือกโฟลเดอร์เพื่อปักหมุด" : "⭐ Pick Folder to Pin")
+        : (lang === "th" ? "📂 เลือกไฟล์จาก /data" : "📂 Pick .elf from /data");
+      document.getElementById("btnFsPickDir").classList.toggle("hidden", mode !== "bookmark");
+      openModal("fsModal");
+      await browseFs(gActiveBm || (gConfig.settings && gConfig.settings.default_scan_dir) || "/data");
+    }
+
+    async function browseFs(dir) {
+      try {
+        const d = await api("/api/fs/browse?dir=" + encodeURIComponent(dir || "/data"));
+        gFsCurDir = d.path || d.current_dir || d.dir || dir || "/data";
+        gFsParent = d.parent || d.parent_dir || "/data";
+        document.getElementById("fsPath").textContent = gFsCurDir;
+
+        const dirs = d.dirs || d.directories || [];
+        const files = (d.files || []).filter((f) => (f.name || "").toLowerCase().endsWith(".elf") || (f.name || "").toLowerCase().endsWith(".bin"));
+        const rows = [];
+        dirs.forEach((sub) => {
+          const full = sub.path || (gFsCurDir.replace(/\/$/, "") + "/" + sub.name);
+          const enc = encodeURIComponent(full);
+          rows.push(`<div onclick="browseFs(decodeURIComponent('${enc}'))" class="qf-row">
+            <span class="truncate" style="font-size:12.5px; font-weight:800;">📁 ${esc(sub.name)}</span>
+            <span style="font-size:11px; color:var(--p-mut);">›</span>
+          </div>`);
+        });
+        if (gFsMode !== "bookmark") {
+          files.forEach((f) => {
+            const full = f.path || (gFsCurDir.replace(/\/$/, "") + "/" + f.name);
+            const enc = encodeURIComponent(full);
+            rows.push(`<div onclick="pickFsFile(decodeURIComponent('${enc}'))" class="qf-row">
+              <span class="truncate" style="font-size:12.5px; font-weight:700; color:var(--p-pri);">⚡ ${esc(f.name)}</span>
+              <span style="font-size:11px; color:var(--p-ok); flex-shrink:0;">${esc(fmtBytes(f.size_bytes != null ? f.size_bytes : f.size))}</span>
+            </div>`);
+          });
+        }
+        document.getElementById("fsList").innerHTML = rows.length ? rows.join("") : `<div style="padding:16px; text-align:center; font-size:12px; color:var(--p-mut);">${esc(t("noElfs"))}</div>`;
+      } catch (e) {
+        if (dir !== "/data") await browseFs("/data");
+        else showToast("❌ " + e.message);
+      }
+    }
+
+    function fsGoParent() { browseFs(gFsParent || "/data"); }
+    function fsConfirmDir() {
+      if (gFsCurDir && !gBookmarks.includes(gFsCurDir)) {
+        gBookmarks.unshift(gFsCurDir);
+      }
+      gActiveBm = gFsCurDir;
+      saveBookmarks();
+      closeModal("fsModal");
+      loadBookmarkFiles(gFsCurDir);
+      showToast((lang === "th" ? "⭐ ปักหมุด " : "⭐ Pinned ") + gFsCurDir);
+    }
+    function pickFsFile(path) {
+      closeModal("fsModal");
+      if ((gFsMode === "pre" || gFsMode === "post") && gFsTargetInput) gFsTargetInput.value = path;
+      else if (gFsMode === "quick") {
+        document.getElementById("quickPath").value = path;
+        renderQuickList();
+      }
+    }
+
+    /* ================= LOGS & SETTINGS & DIAGNOSTICS ================= */
+    async function pollLogs() {
+      try {
+        const d = await api("/api/logs?since_id=" + gLastLogId);
+        const entries = d.logs || d.entries || [];
+        if (entries.length) {
+          entries.forEach((e) => {
+            gLogRows.push(e);
+            if (Number(e.id) > gLastLogId) gLastLogId = Number(e.id);
+          });
+          if (gLogRows.length > 250) gLogRows = gLogRows.slice(-250);
+          renderLogs();
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("logBox");
+      box.innerHTML = gLogRows.map((l) => {
+        const lv = String(l.level || "info").toLowerCase();
+        return `<div class="log-line"><span style="opacity:0.5; margin-right:6px;">[${esc(l.ts || l.time || "")}]</span><span class="lvl-${lv}" style="margin-right:6px;">${esc(lv.toUpperCase())}</span><span>${esc(l.message || "")}</span></div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function clearLogs() {
+      try {
+        await api("/api/logs", { method: "DELETE" });
+        gLogRows = [];
+        gLastLogId = 0;
+        renderLogs();
+        showToast(lang === "th" ? "ล้างหน้าจอบันทึกแล้ว" : "Log cleared");
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function testConnections(toastOnDone) {
+      try {
+        const r = await api("/api/ps5/test", { method: "POST" });
+        const elfOk = !!r.ok;
+        const smpOk = !!(r.smp && r.smp.ok);
+        document.getElementById("stElfIco").textContent = elfOk ? "OK" : "!";
+        document.getElementById("stElfMsg").textContent = elfOk ? `${t("stReady")} (${r.elapsed_ms || 0} ms)` : t("stOffline");
+        document.getElementById("stSmpIco").textContent = smpOk ? "OK" : "!";
+        document.getElementById("stSmpMsg").textContent = smpOk
+          ? (gSmpGames.length ? `${gSmpGames.length} ${lang === "th" ? "เกมพร้อมปก" : "games synced"}` : t("stReady"))
+          : t("stOffline");
+        if (toastOnDone) {
+          showToast(`${elfOk ? "✅" : "⚠️"} elfldr: ${elfOk ? "OK" : "OFF"} | ShadowMount+: ${smpOk ? "OK" : "OFF"}`);
+        }
+      } catch (e) {
+        if (toastOnDone) showToast("❌ " + e.message);
+      }
+    }
+
+    async function saveSettings() {
+      const payload = {
+        http_port: parseInt(document.getElementById("setHttpPort").value, 10) || 1717,
+        elfldr_port: parseInt(document.getElementById("setElfPort").value, 10) || 9021,
+        smp_port: parseInt(document.getElementById("setSmpPort").value, 10) || 10101,
+        tcp_timeout_sec: parseInt(document.getElementById("setTimeout").value, 10) || 8,
+        default_scan_dir: document.getElementById("setScanDir").value.trim() || "/data/plug_payloads"
+      };
+      try {
+        await api("/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        await loadConfig();
+        showToast(lang === "th" ? "💾 บันทึกการตั้งค่าเรียบร้อย!" : "💾 Settings saved!");
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function reinstallMediaApp() {
+      try {
+        const r = await api("/api/ps5/install-shortcut", { method: "POST" });
+        document.getElementById("stMediaMsg").textContent = r.title_id || "PLUG01717";
+        showToast((r.ok ? "✅ " : "⚠️ ") + (r.message || "Done"));
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    /* ================= BOOT & POLLING ================= */
+    async function loadConfig() {
+      const d = await api("/api/config?_t=" + Date.now());
+      gConfig = d;
+      const s = d.settings || {};
+      document.getElementById("hdrAddr").textContent = `${d.ps5_ip || "127.0.0.1"}:${s.http_port || 1717}`;
+      document.getElementById("setHttpPort").value = s.http_port || 1717;
+      document.getElementById("setElfPort").value = s.elfldr_port || 9021;
+      document.getElementById("setSmpPort").value = s.smp_port || 10101;
+      document.getElementById("setTimeout").value = s.tcp_timeout_sec || 8;
+      document.getElementById("setScanDir").value = s.default_scan_dir || "/data/plug_payloads";
+      document.getElementById("stElfTitle").textContent = `elfldr :${s.elfldr_port || 9021}`;
+      document.getElementById("stSmpTitle").textContent = `ShadowMount+ :${s.smp_port || 10101}`;
+      if (d.sequence) gSeq = d.sequence;
+      applyLang();
+    }
+
+    async function loadSmpGames() {
+      try {
+        const d = await api("/api/smp/games");
+        if (d && Array.isArray(d.games) && !d.offline) {
+          gSmpGames = d.games;
+          gSmpOnline = true;
+        } else {
+          gSmpGames = [];
+          gSmpOnline = false;
+        }
+      } catch (e) {
+        gSmpGames = [];
+        gSmpOnline = false;
+      }
+      renderLibrary();
+      renderRunner();
+    }
+
+    async function refreshAll(notify) {
+      await Promise.all([loadConfig(), loadSmpGames()]);
+      if (notify) showToast(lang === "th" ? `↻ อัปเดตแล้ว (${gSmpGames.length} เกม)` : `↻ Synced (${gSmpGames.length} games)`);
+    }
+
+    function schedulePoll(ms) {
+      clearTimeout(gPollTimer);
+      gPollTimer = setTimeout(pollTick, ms);
+    }
+
+    async function pollTick() {
+      try {
+        const s = await api("/api/sequence/status");
+        if (s.active) gRunnerHidden = false;
+        gSeq = s;
+        renderRunner();
+        /* Show big "Press O to go to Game" popup on PS5 WebView as soon as Step "เปิดเกมบน PS5" succeeds */
+        if (gWebViewAutoCloseArmed && s.launch_step && s.launch_step.status === "auto_launched") {
+          gWebViewAutoCloseArmed = false;
+          showGoGamePopup(s.preset_name || s.title_id, s.title_id);
+        }
+        if (!document.getElementById("tab-logs").classList.contains("hidden")) {
+          await pollLogs();
+        }
+        schedulePoll(s.active ? 500 : 2800);
+      } catch (e) {
+        schedulePoll(3500);
+      }
+    }
+
+    (async function boot() {
+      applyTheme(curTheme, true);
+      loadBookmarks();
+      applyLang();
+      try {
+        await refreshAll(false);
+        await pollLogs();
+        testConnections(false);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+      schedulePoll(800);
+    })();
+  </script>
+</body>
+</html>

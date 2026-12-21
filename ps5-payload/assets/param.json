@@ -1,0 +1,14 @@
+{
+  "applicationCategoryType": 65536,
+  "titleId": "PLUG01717",
+  "deeplinkUri": "http://127.0.0.1:1717/",
+  "localizedParameters": {
+    "defaultLanguage": "en-US",
+    "en-US": {
+      "titleName": "[PLUG]-ing - Payload"
+    },
+    "th-TH": {
+      "titleName": "[PLUG]-ing - Payload"
+    }
+  }
+}
