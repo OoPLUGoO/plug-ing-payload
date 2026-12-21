@@ -13,6 +13,8 @@
 ![Language](https://img.shields.io/badge/Language-Thai%20%2F%20English-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)
 
+[![Download Latest Release](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20%5BPLUG%5D--ing%20-%20Payload.elf-v1.0.0-ff2a85?style=for-the-badge&logo=github)](https://github.com/OoPLUGoO/plug-ing-payload/releases/latest)
+
 **[🇹🇭 ภาษาไทย](#-ภาษาไทย) • [🇺🇸 English](#-english) • [📸 ภาพตัวอย่าง](#-screenshots--ภาพตัวอย่าง) • [🚀 วิธีติดตั้ง](#-วิธีติดตั้งและใช้งาน-quick-start) • [🛠️ วิธีคอมไพล์](#-build-from-source)**
 
 </div>
@@ -76,7 +78,7 @@ flowchart LR
 ## 🚀 วิธีติดตั้งและใช้งาน (Quick Start)
 
 ### 1. ติดตั้งบนเครื่อง PS5
-1. ดาวน์โหลดไฟล์ **`[PLUG]-ing - Payload.elf`** จากหน้า **[Releases](../../releases)**
+1. ดาวน์โหลดไฟล์ **`[PLUG]-ing - Payload.elf`** จากหน้า **[Releases (ดาวน์โหลดที่นี่)](https://github.com/OoPLUGoO/plug-ing-payload/releases/latest)**
 2. ก๊อปไฟล์ไปไว้ในโฟลเดอร์ payload บน PS5 ของคุณ (เช่น `/data/OnionHEN/payloads/` หรือ `/data/payloads/`)
 3. รัน `[PLUG]-ing - Payload.elf` ผ่าน **Payload Manager** (ทำแค่ครั้งเดียวหลังเปิดเครื่อง — แอปจะทำงานค้างไว้เบื้องหลังเหมือน `ShadowMountPlus`)
 4. เมื่อมีแจ้งเตือน `[PLUG]-ing - Payload Ready!` ขึ้นที่มุมจอ:
