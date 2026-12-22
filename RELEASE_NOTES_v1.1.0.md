@@ -59,6 +59,5 @@
 ---
 
 ## 📦 Installation / วิธีติดตั้งและอัปเดต
-- **Exact Filename for Lite JB (`[PLUG]-ing - Payload.elf`):** Download **`plug-ing-payload-v1.1.0.zip`** and extract it to get the exact **`[PLUG]-ing - Payload.elf`** filename (GitHub strips `[ ]` and spaces from raw `.elf` uploads, so the `.zip` preserves the exact name!).
-- **Direct `.elf` (No Unzip Needed):** Download **`plug-ing-payload.elf`** directly — if you link Lite JB from the **🚀 Auto** tab, it automatically copies/normalizes it to `/data/ps5_autoloader/[PLUG]-ing - Payload.elf` for you!
-- **Upgrading / อัปเดตจากเวอร์ชันก่อน:** Open `http://<PS5_IP>:1717` on your PC or phone → **🚀 Auto** → **⚙️ Link Lite JB** → **📤 Upload from PC / Phone** → pick the `.elf` with **Auto-Update** checked!
+- **Fresh Install / ติดตั้งใหม่:** Download **`plug-ing-payload-v1.1.0.zip`** below and extract it to get **`[PLUG]-ing - Payload.elf`** (exact filename ready for `/data/ps5_autoloader/`), copy to your PS5 payloads folder, and run it once.
+- **Upgrading / อัปเดตจากเวอร์ชันก่อน:** Extract `[PLUG]-ing - Payload.elf` from the ZIP, then open `http://<PS5_IP>:1717` on your PC or phone → **🚀 Auto** → **⚙️ Link Lite JB** → **📤 Upload from PC / Phone** → pick `[PLUG]-ing - Payload.elf` with **Auto-Update** checked!
