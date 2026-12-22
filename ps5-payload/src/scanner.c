@@ -162,6 +162,59 @@ bool scanner_browse_dir_json(const char *dir_path, strbuf_t *sb) {
     return true;
 }
 
+static bool skip_scan_subdir(const char *name) {
+    if (!name || name[0] == '.') return true;
+    if (strcasecmp(name, "games") == 0 || strcasecmp(name, "pkg") == 0 ||
+        strcasecmp(name, "pfs") == 0 || strcasecmp(name, "savedata") == 0 ||
+        strcasecmp(name, "sce_sys") == 0 || strcasecmp(name, "cache") == 0 ||
+        strcasecmp(name, "logs") == 0 || strcasecmp(name, "icons") == 0 ||
+        strcasecmp(name, "images") == 0 || strcasecmp(name, "assets") == 0 ||
+        strncasecmp(name, "PPSA", 4) == 0 || strncasecmp(name, "CUSA", 4) == 0 ||
+        strncasecmp(name, "NPXS", 4) == 0) {
+        return true;
+    }
+    return false;
+}
+
+static void collect_payloads_rec(const char *dir, int depth, int max_depth,
+                                 scan_entry_t *items, size_t *cnt, size_t cap, int *dirs_visited) {
+    if (!dir || !dir[0] || depth > max_depth || *cnt >= cap || *dirs_visited >= 256) return;
+    DIR *d = opendir(dir);
+    if (!d) return;
+    (*dirs_visited)++;
+
+    char (*subdirs)[MAX_PATH_LEN] = (depth < max_depth) ? (char (*)[MAX_PATH_LEN])malloc(32 * MAX_PATH_LEN) : NULL;
+    int sub_cnt = 0;
+
+    struct dirent *ent;
+    while ((ent = readdir(d)) != NULL && *cnt < cap) {
+        if (ent->d_name[0] == '.') continue;
+        char full[MAX_PATH_LEN];
+        snprintf(full, sizeof(full), "%s/%s", dir, ent->d_name);
+        struct stat st;
+        if (stat(full, &st) != 0) continue;
+        if (S_ISREG(st.st_mode)) {
+            if (!is_payload_ext(ent->d_name)) continue;
+            strlcpy_s(items[*cnt].name, ent->d_name, MAX_STR_LEN);
+            strlcpy_s(items[*cnt].path, full, MAX_PATH_LEN);
+            items[*cnt].size_bytes = (uint64_t)st.st_size;
+            (*cnt)++;
+        } else if (S_ISDIR(st.st_mode) && subdirs && sub_cnt < 32) {
+            if (!skip_scan_subdir(ent->d_name)) {
+                strlcpy_s(subdirs[sub_cnt++], full, MAX_PATH_LEN);
+            }
+        }
+    }
+    closedir(d);
+
+    if (subdirs) {
+        for (int i = 0; i < sub_cnt && *cnt < cap && *dirs_visited < 256; ++i) {
+            collect_payloads_rec(subdirs[i], depth + 1, max_depth, items, cnt, cap, dirs_visited);
+        }
+        free(subdirs);
+    }
+}
+
 void scanner_list_payloads_json(const char *root_dir, strbuf_t *sb) {
     char safe_dir[MAX_PATH_LEN];
     char def_dir[MAX_PATH_LEN];
@@ -178,22 +231,11 @@ void scanner_list_payloads_json(const char *root_dir, strbuf_t *sb) {
     const size_t CAP = 128;
     scan_entry_t *items = (scan_entry_t *)calloc(CAP, sizeof(scan_entry_t));
     size_t cnt = 0;
-    DIR *d = opendir(safe_dir);
-    if (d && items) {
-        struct dirent *ent;
-        while ((ent = readdir(d)) != NULL && cnt < CAP) {
-            if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0) continue;
-            if (!is_payload_ext(ent->d_name)) continue;
-            char full[MAX_PATH_LEN];
-            snprintf(full, sizeof(full), "%s/%s", safe_dir, ent->d_name);
-            struct stat st;
-            if (lstat(full, &st) != 0 || !S_ISREG(st.st_mode)) continue;
-            strlcpy_s(items[cnt].name, ent->d_name, MAX_STR_LEN);
-            strlcpy_s(items[cnt].path, full, MAX_PATH_LEN);
-            items[cnt].size_bytes = (uint64_t)st.st_size;
-            cnt++;
-        }
-        closedir(d);
+    int dirs_visited = 0;
+    if (items) {
+        /* Scan nested subfolders (up to depth 4) so /data/pldmgr/payloads/{local,repo}/... lists all .elf files */
+        int max_d = (strcmp(safe_dir, plug_data_root()) == 0) ? 2 : 4;
+        collect_payloads_rec(safe_dir, 0, max_d, items, &cnt, CAP, &dirs_visited);
         if (cnt > 1) qsort(items, cnt, sizeof(scan_entry_t), cmp_entry_path);
     }
 

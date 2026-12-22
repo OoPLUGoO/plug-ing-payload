@@ -8,7 +8,7 @@
 #include <string.h>
 
 #define APP_NAME            "[PLUG]-ing - Payload"
-#define APP_VERSION         "1.0.0-ps5"
+#define APP_VERSION         "1.1.0-ps5"
 
 #define MAX_PATH_LEN        512
 #define MAX_STR_LEN         160
@@ -40,6 +40,10 @@ static inline void plug_config_path(char *out, size_t cap) {
 
 static inline void plug_log_path(char *out, size_t cap) {
     snprintf(out, cap, "%s/plug_payloads/session.log", plug_data_root());
+}
+
+static inline void plug_autoload_path(char *out, size_t cap) {
+    snprintf(out, cap, "%s/plug_payloads/autoload.json", plug_data_root());
 }
 
 static inline void strlcpy_s(char *dst, const char *src, size_t cap) {

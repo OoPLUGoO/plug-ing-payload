@@ -17,6 +17,7 @@ static void set_defaults(app_config_t *c) {
     c->smp_port = 10101;
     c->tcp_timeout_sec = 8;
     c->http_timeout_sec = 5;
+    c->auto_restore_after_rest = true;
     plug_base_dir(c->default_scan_dir, sizeof(c->default_scan_dir));
 }
 
@@ -44,8 +45,10 @@ static char *read_file_text(const char *path) {
 void config_to_json(const app_config_t *cfg, strbuf_t *sb) {
     char num[256];
     sb_append(sb, "{");
-    snprintf(num, sizeof(num), "\"http_port\":%d,\"elfldr_port\":%d,\"smp_port\":%d,\"tcp_timeout_sec\":%d,\"http_timeout_sec\":%d,\"default_scan_dir\":",
-             cfg->http_port, cfg->elfldr_port, cfg->smp_port, cfg->tcp_timeout_sec, cfg->http_timeout_sec);
+    snprintf(num, sizeof(num),
+             "\"http_port\":%d,\"elfldr_port\":%d,\"smp_port\":%d,\"tcp_timeout_sec\":%d,\"http_timeout_sec\":%d,\"auto_restore_after_rest\":%s,\"default_scan_dir\":",
+             cfg->http_port, cfg->elfldr_port, cfg->smp_port, cfg->tcp_timeout_sec, cfg->http_timeout_sec,
+             cfg->auto_restore_after_rest ? "true" : "false");
     sb_append(sb, num);
     sb_append_json_str(sb, cfg->default_scan_dir);
     sb_append(sb, "}");
@@ -91,6 +94,7 @@ void config_load(app_config_t *out) {
             int sp = (int)jval_int(jval_get(root, "smp_port"), g_cfg.smp_port);
             int tt = (int)jval_int(jval_get(root, "tcp_timeout_sec"), g_cfg.tcp_timeout_sec);
             int ht = (int)jval_int(jval_get(root, "http_timeout_sec"), g_cfg.http_timeout_sec);
+            g_cfg.auto_restore_after_rest = jval_bool(jval_get(root, "auto_restore_after_rest"), g_cfg.auto_restore_after_rest);
             const char *sd = jval_str(jval_get(root, "default_scan_dir"), g_cfg.default_scan_dir);
             if (hp >= 1 && hp <= 65535) g_cfg.http_port = hp;
             /* Migrate old conflicting/drifted ports (8090, 8787, 1718..1725) back to 1717 */
@@ -134,6 +138,16 @@ void config_set_http_port(int port) {
     pthread_mutex_unlock(&g_cfg_mu);
 }
 
+void config_set_auto_restore(bool enabled) {
+    pthread_mutex_lock(&g_cfg_mu);
+    if (!g_cfg_loaded) set_defaults(&g_cfg);
+    g_cfg.auto_restore_after_rest = enabled;
+    g_cfg_loaded = true;
+    config_save(&g_cfg);
+    pthread_mutex_unlock(&g_cfg_mu);
+    logger_log("info", "settings", "Auto-restore after Rest Mode set to %s", enabled ? "ON" : "OFF");
+}
+
 bool config_update_from_json(const char *json_str, app_config_t *out_cfg) {
     jval_t *root = jval_parse(json_str);
     if (!root || root->type != JVAL_OBJECT) {
@@ -148,6 +162,8 @@ bool config_update_from_json(const char *json_str, app_config_t *out_cfg) {
     int sp = (int)jval_int(jval_get(root, "smp_port"), g_cfg.smp_port);
     int tt = (int)jval_int(jval_get(root, "tcp_timeout_sec"), g_cfg.tcp_timeout_sec);
     int ht = (int)jval_int(jval_get(root, "http_timeout_sec"), g_cfg.http_timeout_sec);
+    const jval_t *ar = jval_get(root, "auto_restore_after_rest");
+    if (ar && ar->type == JVAL_BOOL) g_cfg.auto_restore_after_rest = ar->u.b;
     const char *sd = jval_str(jval_get(root, "default_scan_dir"), g_cfg.default_scan_dir);
 
     if (hp >= 1 && hp <= 65535) g_cfg.http_port = hp;

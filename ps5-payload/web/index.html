@@ -267,17 +267,19 @@
     .pill-btn.icon-only { width: 34px; padding: 0; }
 
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      margin-top: 11px; padding: 4px; border-radius: 15px;
+      display: grid; grid-template-columns: repeat(6, minmax(96px, 1fr)); gap: 5px;
+      margin-top: 11px; padding: 4px; border-radius: 15px; overflow-x: auto;
       background: rgba(255,255,255,0.04); border: 1px solid var(--p-border-soft);
     }
     .tab-btn {
-      height: 36px; border-radius: 11px; font-size: 12px; font-weight: 800; color: var(--p-mut);
-      display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.18s ease;
+      height: 36px; padding: 0 8px; border-radius: 11px; font-size: 11.5px; font-weight: 800; color: var(--p-mut);
+      display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.18s ease; white-space: nowrap;
     }
     .tab-btn.active { background: var(--p-grad); color: var(--p-btn-txt); box-shadow: var(--p-glow); }
+    .tab-cnt { font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; background: rgba(16,185,129,0.22); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+    .tab-btn.active .tab-cnt { background: rgba(0,0,0,0.32); color: #fff; border-color: rgba(255,255,255,0.35); }
 
-    .main { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .main { padding: 14px 16px 104px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
 
     .card {
       background: var(--p-card); border: 1px solid var(--p-border); border-radius: 18px; padding: 16px;
@@ -374,7 +376,7 @@
 
     /* Floating Bottom-Right Runner Popup Dock */
     .runner-dock {
-      position: fixed; right: 16px; bottom: 16px; z-index: 90;
+      position: fixed; right: 16px; bottom: 86px; z-index: 90;
       width: min(410px, calc(100vw - 24px)); max-height: 82vh; overflow-y: auto;
       background: var(--p-surface); border: 1.5px solid var(--p-pri); border-radius: 20px; padding: 14px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.88), var(--p-glow);
@@ -508,6 +510,73 @@
       background: rgba(255,255,255,0.08); border: 1px solid var(--p-border); color: var(--p-pri);
       font-variant-numeric: tabular-nums;
     }
+
+    /* Auto-Boot Manager & Process RAM Monitor */
+    .sw-wrap { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+    .sw-wrap input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .sw-track { position: absolute; inset: 0; border-radius: 999px; cursor: pointer; background: rgba(255,255,255,0.15); border: 1px solid var(--p-border-soft); transition: 0.2s; }
+    .sw-track::before { content: ""; position: absolute; left: 3px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .sw-wrap input:checked + .sw-track { background: var(--p-ok); border-color: var(--p-ok); box-shadow: 0 0 10px rgba(16,185,129,0.45); }
+    .sw-wrap input:checked + .sw-track::before { transform: translateX(17px); }
+    .auto-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 11px 13px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--p-border-soft);
+    }
+    .auto-row.off-item { opacity: 0.58; }
+    .st-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+    .st-pill.on { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.42); }
+    .st-pill.off { background: rgba(255,255,255,0.06); color: var(--p-mut); border: 1px solid var(--p-border-soft); }
+    .proc-row {
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(165px, 1fr) auto;
+      align-items: center; gap: 12px; padding: 12px 14px; border-radius: 15px;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--p-border-soft);
+    }
+    @media (max-width: 720px) { .proc-row { grid-template-columns: 1fr; } }
+    .ram-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; margin-top: 5px; }
+    .ram-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .ram-low { background: linear-gradient(90deg, #10b981, #34d399); }
+    .ram-med { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .ram-hi  { background: linear-gradient(90deg, #ef4444, #fb7185); }
+    .code-pre { padding: 11px 13px; border-radius: 11px; background: #030306; border: 1px solid var(--p-border-soft); font-size: 12px; color: #6ee7b7; white-space: pre-wrap; word-break: break-all; }
+    .rest-card {
+      background: linear-gradient(135deg, rgba(245,158,11,0.14) 0%, rgba(99,102,241,0.16) 100%);
+      border: 1.5px solid rgba(251,191,36,0.52);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 22px rgba(245,158,11,0.14);
+      border-radius: 20px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .rest-chk-pill {
+      display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+      padding: 8px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 900;
+      background: rgba(0,0,0,0.42); border: 1.5px solid rgba(251,191,36,0.45); color: #fef3c7;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .rest-chk-pill:hover { border-color: #fbbf24; background: rgba(245,158,11,0.18); }
+    .rest-chk-pill input { width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer; margin: 0; }
+    .rest-chk-pill.restore { border-color: rgba(52,211,153,0.48); color: #d1fae5; }
+    .rest-chk-pill.restore:hover { border-color: #34d399; background: rgba(16,185,129,0.18); }
+    .rest-chk-pill.restore input { accent-color: #10b981; }
+    .rest-saved-strip {
+      width: 100%; margin-top: 2px; padding: 9px 12px; border-radius: 13px;
+      background: rgba(0,0,0,0.42); border: 1px solid rgba(52,211,153,0.32);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .rest-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0;
+    }
+    .rest-chip.ok { border-color: rgba(52,211,153,0.42); color: #6ee7b7; background: rgba(16,185,129,0.14); }
+    .rest-chip.miss { border-color: rgba(251,191,36,0.42); color: #fde68a; background: rgba(245,158,11,0.12); }
+    .btn-rest-main {
+      height: 44px; padding: 0 18px; border-radius: 13px; font-size: 13px; font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #7c3aed 100%);
+      color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 6px 22px rgba(245,158,11,0.38);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-rest-main:hover { filter: brightness(1.08); }
+    .btn-rest-main:active { transform: scale(0.97); }
     .swatch { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid rgba(255,255,255,0.22); }
 
     .pre-edit-row { display: flex; align-items: center; gap: 6px; }
@@ -515,12 +584,110 @@
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      position: fixed; left: 50%; bottom: 86px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
       transition: all 0.2s ease; z-index: 200; padding: 10px 16px; border-radius: 13px;
       font-size: 12.5px; font-weight: 800; background: rgba(10,12,18,0.96); color: #fff;
       border: 1px solid var(--p-pri); box-shadow: 0 12px 32px rgba(0,0,0,0.75); max-width: 92vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ================= LAYOUT 2: SPOTLIGHT HERO + FLOATING DOCK + COLLAPSIBLE SYSTEM HUB ================= */
+    .pill-btn.amber { background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a; }
+    .pill-btn.amber:hover { background: rgba(245,158,11,0.28); border-color: #fbbf24; }
+    .hero-card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1.5px solid var(--p-border); background: var(--p-surface);
+      box-shadow: 0 16px 44px rgba(0,0,0,0.62), var(--p-glow);
+      min-height: 186px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px;
+    }
+    .hero-bg-img {
+      position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px);
+      object-fit: cover; filter: blur(18px) brightness(0.42) saturate(1.25); pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(95deg, rgba(6,7,11,0.92) 0%, rgba(6,7,11,0.68) 54%, rgba(6,7,11,0.28) 100%);
+    }
+    .hero-left { position: relative; z-index: 2; min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      background: rgba(0,0,0,0.58); border: 1px solid var(--p-border); color: var(--p-pri);
+    }
+    .hero-title { font-size: 22px; font-weight: 900; line-height: 1.18; color: #ffffff; letter-spacing: -0.01em; }
+    .hero-sub { font-size: 12.5px; color: rgba(255,255,255,0.78); line-height: 1.4; }
+    .hero-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .hero-cover {
+      position: relative; z-index: 2; width: 128px; height: 128px; border-radius: 16px;
+      object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.26);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.68); display: none;
+    }
+    @media (min-width: 560px) { .hero-cover { display: block; } .hero-title { font-size: 25px; } }
+
+    .floating-dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 80;
+      display: flex; align-items: center; gap: 4px; padding: 5px;
+      max-width: calc(100vw - 16px);
+      border-radius: 999px; background: rgba(10, 11, 16, 0.92);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--p-border);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.82), 0 0 20px rgba(0,0,0,0.45);
+    }
+    .dock-btn {
+      position: relative; height: 40px; padding: 0 13px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 12px; font-weight: 800; color: var(--p-mut); white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .dock-btn:hover { color: var(--p-txt); background: rgba(255,255,255,0.06); }
+    .dock-btn.active { background: var(--p-grad); color: var(--p-btn-txt); font-weight: 900; box-shadow: var(--p-glow); }
+    .dock-btn.rest-pill { color: #fde68a; }
+    .dock-btn.rest-pill.active { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #7c3aed 100%); color: #ffffff; }
+    .dock-btn .tab-cnt { margin-left: 1px; }
+    .dock-btn.active .tab-cnt { background: rgba(0,0,0,0.32); color: #fff; border-color: rgba(255,255,255,0.35); }
+    @media (max-width: 619px) {
+      .floating-dock { width: calc(100vw - 16px); justify-content: space-between; border-radius: 22px; padding: 5px 6px; gap: 2px; }
+      .dock-btn { flex: 1; flex-direction: column; height: 48px; padding: 4px 2px; gap: 2px; font-size: 10px; border-radius: 16px; }
+      .dock-btn .tab-cnt { position: absolute; top: 3px; right: 4px; font-size: 9px; padding: 0 4px; min-width: 15px; }
+    }
+
+    /* Collapsible Show/Hide Accordion Cards inside System Hub */
+    .sys-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px; }
+    .acc-card {
+      background: var(--p-card); border: 1px solid var(--p-border-soft); border-radius: 18px;
+      overflow: hidden; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .acc-card.open { border-color: var(--p-border); box-shadow: 0 10px 28px rgba(0,0,0,0.55); }
+    .acc-card.rest-accent { border-color: rgba(251,191,36,0.34); }
+    .acc-card.rest-accent.open { border-color: rgba(251,191,36,0.62); }
+    .acc-head {
+      width: 100%; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+    }
+    .acc-head:hover { background: rgba(255,255,255,0.03); }
+    .acc-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .acc-ico {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--p-border-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .acc-title { font-size: 14px; font-weight: 900; color: var(--p-txt); }
+    .acc-desc { font-size: 11.5px; color: var(--p-mut); margin-top: 2px; }
+    .acc-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .acc-chip {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--p-border-soft); color: var(--p-mut);
+    }
+    .acc-chip.ok { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.38); color: #6ee7b7; }
+    .acc-chip.amber { background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.42); color: #fde68a; }
+    .acc-chev {
+      width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center; color: var(--p-mut);
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+    .acc-card.open .acc-chev { transform: rotate(180deg); color: var(--p-pri); background: rgba(255,255,255,0.12); }
+    .acc-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--p-border-soft); }
+    .acc-card.open .acc-body { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
     .row-flex { display: flex; align-items: center; gap: 8px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .chk-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--p-txt); cursor: pointer; }
@@ -610,8 +777,8 @@
   <div class="theme-topline"></div>
 
   <div class="shell">
-    <!-- Sticky Header -->
-    <header class="topbar">
+    <!-- Minimal Slim Header (No 6-Tab Clutter!) -->
+    <header class="topbar" style="padding-bottom:10px;">
       <div class="topbar-row">
         <div class="brand">
           <!-- User Custom Neon Plug-ing Payload App Icon -->
@@ -636,37 +803,18 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="btnLangText">EN</span>
           </button>
-          <button type="button" onclick="testConnections(true)" class="pill-btn icon-only" id="btnPing" title="เช็กการเชื่อมต่อ">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
-          </button>
         </div>
       </div>
-
-      <nav class="tabs">
-        <button id="tabBtn-games" type="button" onclick="switchTab('games')" class="tab-btn active">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-          <span data-t="tabGames">คลังเกม</span>
-        </button>
-        <button id="tabBtn-quick" type="button" onclick="switchTab('quick')" class="tab-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span data-t="tabQuick">ส่งเดี่ยว</span>
-        </button>
-        <button id="tabBtn-logs" type="button" onclick="switchTab('logs')" class="tab-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span data-t="tabLogs">บันทึก</span>
-        </button>
-        <button id="tabBtn-settings" type="button" onclick="switchTab('settings')" class="tab-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span data-t="tabSettings">ตั้งค่า</span>
-        </button>
-      </nav>
     </header>
 
     <main class="main">
-      <!-- ================= TAB 1: GAME LIBRARY ================= -->
-      <section id="tab-games" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- ================= TAB 1: SPOTLIGHT HERO + CLEAN GAME LIBRARY ================= -->
+      <section id="tab-games" style="display:flex; flex-direction:column; gap:16px;">
 
-        <!-- Filter & Search Bar (⚡ มีโปรไฟล์ FIRST!) -->
+        <!-- Dynamic Featured Spotlight Game Hero -->
+        <div id="heroSpotlight"></div>
+
+        <!-- Clean Filter & Search Bar -->
         <div class="filter-bar">
           <div class="chips">
             <button id="flt-preset" type="button" onclick="setFilter('preset')" class="chip active">⚡ มีโปรไฟล์ (0)</button>
@@ -682,7 +830,7 @@
             <button type="button" onclick="document.getElementById('importFile').click()" class="pill-btn icon-only" title="นำเข้า JSON">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </button>
-            <button type="button" onclick="openPresetEditor(null)" class="pill-btn pri" style="padding:0 10px;" data-t="btnAddProfile">+ โปรไฟล์</button>
+            <button type="button" onclick="openPresetEditor(null)" class="pill-btn pri" style="padding:0 11px;" data-t="btnAddProfile">+ โปรไฟล์</button>
             <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importPresetFile(event)" />
           </div>
         </div>
@@ -696,7 +844,7 @@
         <div class="card" style="display:flex; flex-direction:column; gap:12px;">
           <div class="row-between">
             <div>
-              <div id="quickTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">⚡ ส่งไฟล์เดี่ยวไปที่ 127.0.0.1:9021</div>
+              <div id="quickTitle" style="font-size:14.5px; font-weight:900; color:var(--p-pri);">⚡ ส่งไฟล์เดี่ยวไปที่ 127.0.0.1:9021</div>
               <div data-t="quickSub" style="font-size:12px; color:var(--p-mut); margin-top:2px;">แตะโฟลเดอร์ที่ปักหมุด → เลือกไฟล์ด้านล่าง → กดส่ง .elf ปุ่มบน</div>
             </div>
             <div class="row-flex">
@@ -716,65 +864,275 @@
         </div>
       </section>
 
-      <!-- ================= TAB 3: LIVE LOGS ================= -->
-      <section id="tab-logs" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- ================= TAB 3: AUTO-BOOT / LITE JB PAYLOAD MANAGER ================= -->
+      <section id="tab-autoboot" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; flex-direction:column; gap:14px; border-color:var(--p-border);">
+          <div class="row-between">
+            <div>
+              <div data-t="abTitle" style="font-size:15px; font-weight:900; color:var(--p-pri);">🚀 ออโต้บูตหลัง Lite JB (Payload Manager)</div>
+              <div data-t="abSub" style="font-size:12px; color:var(--p-mut); margin-top:2px;">ตั้งค่าให้หลังเปิด Lite JB เด้งเข้า [PLUG]-ing - Payload และรันชุด Payload ที่เปิด Auto ไว้เรียงตามลำดับอัตโนมัติ</div>
+            </div>
+            <div class="row-flex" style="flex-wrap:wrap;">
+              <button type="button" onclick="launchPayloadManager()" class="btn-soft" style="height:36px;">📦 <span data-t="btnOpenPldmgr">เปิด Payload Manager</span></button>
+              <button type="button" onclick="openModal('liteJbModal')" class="btn-soft btn-accent" style="height:36px;">⚙️ <span data-t="btnLiteJb">ผูกกับ Lite JB</span> <span id="liteJbBadge" class="st-pill off" style="margin-left:3px;">-</span></button>
+              <button id="btnRunAutoNow" type="button" onclick="runAutoloadNow()" class="btn-neon" style="height:36px;">▶ <span data-t="btnRunAuto">รันชุด Auto ตอนนี้</span></button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="card stat-card" style="justify-content:space-between; background:rgba(255,255,255,0.035);">
+              <div style="min-width:0;">
+                <div data-t="abOptRun" style="font-size:12.5px; font-weight:800;">รันชุด Auto-Start ทันทีหลัง Lite JB</div>
+                <div data-t="abOptRunSub" style="font-size:11px; color:var(--p-mut); margin-top:2px;">ข้ามตัวที่กำลังทำงานอยู่แล้วอัตโนมัติ (ไม่ยิงซ้ำ)</div>
+              </div>
+              <label class="sw-wrap"><input id="alAutoRun" type="checkbox" onchange="saveAutoload()" /><span class="sw-track"></span></label>
+            </div>
+            <div class="card stat-card" style="justify-content:space-between; background:rgba(255,255,255,0.035);">
+              <div style="min-width:0;">
+                <div data-t="abOptUi" style="font-size:12.5px; font-weight:800;">📺 เด้งเปิดหน้า [PLUG]-ing บนจอ PS5</div>
+                <div data-t="abOptUiSub" style="font-size:11px; color:var(--p-mut); margin-top:2px;">เปิด WebView 127.0.0.1:1717 อัตโนมัติหลังรันชุด Auto เสร็จ</div>
+              </div>
+              <label class="sw-wrap"><input id="alOpenUi" type="checkbox" onchange="saveAutoload()" /><span class="sw-track"></span></label>
+            </div>
+          </div>
+        </div>
+
         <div class="card" style="display:flex; flex-direction:column; gap:12px;">
           <div class="row-between">
             <div>
-              <div data-t="logTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">📡 บันทึกสถานะสด</div>
-              <div class="mono" style="font-size:11px; color:var(--p-mut);">/data/plug_payloads/session.log</div>
+              <div style="font-size:14px; font-weight:900;"><span data-t="abQueueTitle">⚡ ลำดับ Payload ที่จะรันอัตโนมัติ</span> (<span id="alEnabledCnt">0</span>)</div>
+              <div id="alStatusLine" style="font-size:11.5px; color:var(--p-mut); margin-top:2px;">/data/plug_payloads/autoload.json</div>
             </div>
-            <button data-t="btnClear" type="button" onclick="clearLogs()" class="btn-soft" style="height:32px;">ล้าง</button>
+            <div class="row-flex" style="flex-wrap:wrap;">
+              <button data-t="btnPin" type="button" onclick="openFsBrowser('bookmark')" class="btn-soft btn-accent" style="height:34px;">⭐+ ปักหมุด</button>
+              <button type="button" onclick="loadAutoload(true)" class="btn-soft" style="height:34px;" title="รีเฟรช">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button data-t="abBtnAdd" type="button" onclick="openFsBrowser('autoload')" class="btn-neon" style="height:34px;">+ เพิ่ม .elf เข้าชุด Auto</button>
+            </div>
           </div>
-          <div id="logBox" class="log-box mono"></div>
+          <div id="alBmBar" class="bm-bar"></div>
+          <div id="alList" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </section>
 
-      <!-- ================= TAB 4: SETTINGS ================= -->
-      <section id="tab-settings" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- ================= TAB 4: RUNNING PAYLOADS & RAM MONITOR ================= -->
+      <section id="tab-procs" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
         <div class="stat-grid">
           <div class="card stat-card">
-            <div class="stat-ico" id="stElfIco">•</div>
+            <div class="stat-ico">⚡</div>
             <div style="min-width:0;">
-              <div style="font-size:12px; font-weight:900;" id="stElfTitle">elfldr :9021</div>
-              <div style="font-size:11px; color:var(--p-ok);" id="stElfMsg" data-t="stChecking">กำลังตรวจ...</div>
+              <div id="prCount" style="font-size:18px; font-weight:900;">0</div>
+              <div data-t="prLblCnt" style="font-size:11px; color:var(--p-mut);">Payload .elf ที่กำลังทำงาน</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-ico" id="stSmpIco">•</div>
+            <div class="stat-ico">🧠</div>
             <div style="min-width:0;">
-              <div style="font-size:12px; font-weight:900;" id="stSmpTitle">ShadowMount+ :10101</div>
-              <div style="font-size:11px; color:var(--p-ok);" id="stSmpMsg" data-t="stChecking">กำลังตรวจ...</div>
+              <div id="prTotalRam" style="font-size:18px; font-weight:900; color:var(--p-pri);">0 MB</div>
+              <div data-t="prLblRam" style="font-size:11px; color:var(--p-mut);">แรมจริง (RSS) ที่ Payload ใช้รวม</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-ico">📺</div>
+            <div class="stat-ico">🛡️</div>
             <div style="min-width:0;">
-              <div style="font-size:12px; font-weight:900;" data-t="stMediaTitle">แอปหน้าสื่อ PS5</div>
-              <div style="font-size:11px; color:var(--p-pri);" id="stMediaMsg">PLUG01717</div>
+              <div data-t="prSafeTitle" style="font-size:13px; font-weight:900; color:var(--p-ok);">โหมดป้องกันระบบ</div>
+              <div data-t="prSafeSub" style="font-size:11px; color:var(--p-mut);">ซ่อนโปรเซสระบบ PS5 กันกดปิดพลาด</div>
             </div>
           </div>
         </div>
 
-        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
           <div class="row-between">
-            <div data-t="setTitle" style="font-size:14px; font-weight:900; color:var(--p-pri);">⚙️ ตั้งค่าบนเครื่อง PS5</div>
-            <div class="row-flex">
+            <div class="row-flex" style="flex-wrap:wrap;">
+              <input id="prSearch" type="text" class="inp" oninput="renderProcs()" placeholder="🔍 ค้นหาชื่อ .elf หรือ PID..." style="width:200px; height:36px;" />
+              <label class="chk-row" style="padding:6px 10px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid var(--p-border-soft);">
+                <input id="prShowSys" type="checkbox" onchange="loadProcs(false)" />
+                <span data-t="prShowSys">แสดงโปรเซสทั้งหมด</span>
+              </label>
+            </div>
+            <button type="button" onclick="loadProcs(true)" class="btn-soft" style="height:34px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span data-t="prBtnRef">รีเฟรช</span>
+            </button>
+          </div>
+          <div id="prList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: REST MODE (โหมดพัก) ================= -->
+      <section id="tab-rest" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="rest-card" style="padding:18px;">
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:0; flex:1;">
+            <div>
+              <div data-t="restCardTitle" style="font-size:16px; font-weight:900; color:#fde68a;">🌙 โหมดพักเครื่อง PS5 (Rest Mode)</div>
+              <div data-t="restCardSub" style="font-size:12px; color:var(--p-mut); margin-top:3px;">ปิดตัวเสริมที่เสี่ยงค้าง (ShadowMount+, ps5upload ฯลฯ) โดยคง kstuff, Payload Manager และ [PLUG]-ing ไว้</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <label class="rest-chk-pill">
+                <input id="chkEnterRestNow" type="checkbox" onchange="onToggleEnterRestNow(this.checked)" />
+                <span data-t="restChkNow">⚡ เข้า Rest Mode ทันทีหลังปิดตัวเสริม</span>
+              </label>
+              <label class="rest-chk-pill restore">
+                <input id="chkAutoRestoreRest" type="checkbox" onchange="onToggleAutoRestoreRest(this.checked)" />
+                <span data-t="restChkRestore">🔄 เปิดตัวเสริมที่ปิดไว้กลับอัตโนมัติ (รอ 15 วิหลังตื่น)</span>
+              </label>
+            </div>
+          </div>
+          <button id="btnRestMain" type="button" onclick="killRestMode()" class="btn-rest-main" style="height:48px; padding:0 22px;">
+            <span>🌙</span>
+            <span id="btnRestMainText">ปิดตัวเสริมก่อน Rest Mode</span>
+          </button>
+          <div id="restSavedStrip" class="rest-saved-strip hidden">
+            <div style="display:flex; flex-direction:column; gap:5px; min-width:0; flex:1;">
+              <div id="restSavedTitle" style="font-size:11.5px; font-weight:800; color:#6ee7b7;"></div>
+              <div id="restSavedChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+            <button id="btnRestoreNow" type="button" onclick="restoreSavedProcsNow()" class="btn-soft btn-ok" style="height:34px; flex-shrink:0;" data-t="btnRestoreNow">🔄 เปิดกลับตอนนี้</button>
+          </div>
+        </div>
+
+        <!-- Quick Tip Card -->
+        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="row-between">
+            <div style="font-size:13.5px; font-weight:900; color:var(--p-pri);" data-t="restSummaryTitle">🛡️ ตัวเสริมที่ถูกคงไว้หลัง Rest Mode</div>
+            <button type="button" onclick="switchTab('procs')" class="btn-soft" style="height:32px;" data-t="restSeeProcs">ดูโปรเซสทั้งหมด ›</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="rest-chip ok">✓ [PLUG]-ing - Payload</span>
+            <span class="rest-chip ok">✓ pldmgr.elf (Payload Manager)</span>
+            <span class="rest-chip ok">✓ kstuff.elf</span>
+            <span class="rest-chip ok">✓ elfldr</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--p-mut); line-height:1.45;" data-t="restTipText">
+            แนะนำให้ปิดเกมที่เปิดค้างอยู่ก่อนเข้า Rest Mode ทุกครั้งเพื่อป้องกัน kstuff ค้าง • เมื่อตื่นจาก Rest Mode ระบบจะรอ 15 วิให้เครื่องนิ่งก่อนเปิดตัวเสริมกลับอัตโนมัติ
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: SYSTEM HUB (ซ่อน/แสดง: บันทึกสด + ตั้งค่า) ================= -->
+      <section id="tab-sys" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sys-head">
+          <div>
+            <div data-t="sysHubTitle" style="font-size:16px; font-weight:900;">⚙️ ระบบ & ตั้งค่าเพิ่มเติม</div>
+            <div data-t="sysHubSub" style="font-size:12px; color:var(--p-mut); margin-top:2px;">ซ่อนฟังก์ชันที่ไม่ค่อยได้ใช้ไว้ — แตะแต่ละหัวข้อเพื่อเปิดดูหรือซ่อน</div>
+          </div>
+          <button type="button" onclick="testConnections(true)" class="pill-btn" id="btnPing" title="เช็กการเชื่อมต่อ">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            <span data-t="btnCheckConn">เช็กสถานะ</span>
+          </button>
+        </div>
+
+        <!-- 1. Collapsible Live Logs -->
+        <div id="acc-logs" class="acc-card">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc-logs')">
+            <div class="acc-left">
+              <div class="acc-ico">📡</div>
+              <div style="min-width:0;">
+                <div class="acc-title" data-t="logTitle">📡 บันทึกสถานะสด</div>
+                <div class="acc-desc truncate mono">/data/plug_payloads/session.log</div>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span class="acc-chip" data-t="accLogChip">ดู Log</span>
+              <span class="acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <div class="row-between">
+              <span class="mono" style="font-size:11px; color:var(--p-mut);">/data/plug_payloads/session.log</span>
+              <button data-t="btnClear" type="button" onclick="clearLogs()" class="btn-soft" style="height:32px;">ล้าง</button>
+            </div>
+            <div id="logBox" class="log-box mono"></div>
+          </div>
+        </div>
+
+        <!-- 2. Collapsible PS5 Settings, Diagnostics & Theme -->
+        <div id="acc-settings" class="acc-card">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc-settings')">
+            <div class="acc-left">
+              <div class="acc-ico">⚙️</div>
+              <div style="min-width:0;">
+                <div class="acc-title" data-t="setTitle">⚙️ ตั้งค่าบนเครื่อง PS5</div>
+                <div class="acc-desc truncate" data-t="accSetDesc">พอร์ตเว็บ & elfldr • อัปเดตแอปหน้าสื่อ PS5 • เปลี่ยนชุดธีม</div>
+              </div>
+            </div>
+            <div class="acc-right">
+              <span id="accSetPort" class="acc-chip mono">:1717</span>
+              <span class="acc-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </button>
+          <div class="acc-body">
+            <div class="stat-grid">
+              <div class="card stat-card" style="background:rgba(255,255,255,0.03);">
+                <div class="stat-ico" id="stElfIco">•</div>
+                <div style="min-width:0;">
+                  <div style="font-size:12px; font-weight:900;" id="stElfTitle">elfldr :9021</div>
+                  <div style="font-size:11px; color:var(--p-ok);" id="stElfMsg" data-t="stChecking">กำลังตรวจ...</div>
+                </div>
+              </div>
+              <div class="card stat-card" style="background:rgba(255,255,255,0.03);">
+                <div class="stat-ico" id="stSmpIco">•</div>
+                <div style="min-width:0;">
+                  <div style="font-size:12px; font-weight:900;" id="stSmpTitle">ShadowMount+ :10101</div>
+                  <div style="font-size:11px; color:var(--p-ok);" id="stSmpMsg" data-t="stChecking">กำลังตรวจ...</div>
+                </div>
+              </div>
+              <div class="card stat-card" style="background:rgba(255,255,255,0.03);">
+                <div class="stat-ico">📺</div>
+                <div style="min-width:0;">
+                  <div style="font-size:12px; font-weight:900;" data-t="stMediaTitle">แอปหน้าสื่อ PS5</div>
+                  <div style="font-size:11px; color:var(--p-pri);" id="stMediaMsg">PLUG01717</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row-flex" style="flex-wrap:wrap;">
               <button data-t="btnInstallMedia" type="button" onclick="reinstallMediaApp()" class="btn-soft btn-accent" style="height:34px;">📺 อัปเดตแอปหน้าสื่อ PS5</button>
               <button data-t="btnThemeOpen" type="button" onclick="openThemeModal()" class="btn-soft btn-accent" style="height:34px;">🎨 เปลี่ยนชุดธีม</button>
             </div>
+
+            <div class="form-grid">
+              <label class="fld"><span data-t="lblWebPort">พอร์ตหน้าเว็บ (มีผลเมื่อรันใหม่)</span><input id="setHttpPort" type="number" class="inp" value="1717" /></label>
+              <label class="fld"><span data-t="lblElfPort">พอร์ตส่งไฟล์ elfldr (127.0.0.1)</span><input id="setElfPort" type="number" class="inp" value="9021" /></label>
+              <label class="fld"><span data-t="lblSmpPort">พอร์ตดึงปก ShadowMount+</span><input id="setSmpPort" type="number" class="inp" value="10101" /></label>
+              <label class="fld"><span data-t="lblTimeout">หมดเวลาเชื่อมต่อ (วินาที)</span><input id="setTimeout" type="number" class="inp" value="8" /></label>
+              <label class="fld" style="grid-column: 1 / -1;"><span data-t="lblScanDir">โฟลเดอร์ไฟล์เริ่มต้น</span><input id="setScanDir" type="text" class="inp mono" value="/data/plug_payloads" /></label>
+            </div>
+            <button data-t="btnSaveSet" type="button" onclick="saveSettings()" class="btn-neon" style="width:100%;">💾 บันทึกการตั้งค่า</button>
           </div>
-          <div class="form-grid">
-            <label class="fld"><span data-t="lblWebPort">พอร์ตหน้าเว็บ (มีผลเมื่อรันใหม่)</span><input id="setHttpPort" type="number" class="inp" value="1717" /></label>
-            <label class="fld"><span data-t="lblElfPort">พอร์ตส่งไฟล์ elfldr (127.0.0.1)</span><input id="setElfPort" type="number" class="inp" value="9021" /></label>
-            <label class="fld"><span data-t="lblSmpPort">พอร์ตดึงปก ShadowMount+</span><input id="setSmpPort" type="number" class="inp" value="10101" /></label>
-            <label class="fld"><span data-t="lblTimeout">หมดเวลาเชื่อมต่อ (วินาที)</span><input id="setTimeout" type="number" class="inp" value="8" /></label>
-            <label class="fld" style="grid-column: 1 / -1;"><span data-t="lblScanDir">โฟลเดอร์ไฟล์เริ่มต้น</span><input id="setScanDir" type="text" class="inp mono" value="/data/plug_payloads" /></label>
-          </div>
-          <button data-t="btnSaveSet" type="button" onclick="saveSettings()" class="btn-neon" style="width:100%;">💾 บันทึกการตั้งค่า</button>
         </div>
       </section>
     </main>
+
+    <!-- Floating Bottom Glass Dock (เกม • ส่ง .elf • Auto • โปรเซส • โหมดพัก • ระบบ) -->
+    <nav class="floating-dock" aria-label="Primary Navigation">
+      <button id="tabBtn-games" type="button" onclick="switchTab('games')" class="dock-btn active">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+        <span data-t="dockGames">เกม</span>
+      </button>
+      <button id="tabBtn-quick" type="button" onclick="switchTab('quick')" class="dock-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span data-t="dockQuick">ส่ง .elf</span>
+      </button>
+      <button id="tabBtn-autoboot" type="button" onclick="switchTab('autoboot')" class="dock-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+        <span data-t="dockAuto">Auto</span>
+      </button>
+      <button id="tabBtn-procs" type="button" onclick="switchTab('procs')" class="dock-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+        <span data-t="dockProcs">โปรเซส</span>
+        <span id="procTabCnt" class="tab-cnt hidden">0</span>
+      </button>
+      <button id="tabBtn-rest" type="button" onclick="switchTab('rest')" class="dock-btn rest-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span data-t="dockRest">โหมดพัก</span>
+      </button>
+      <button id="tabBtn-sys" type="button" onclick="switchTab('sys')" class="dock-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span data-t="dockSys">ระบบ</span>
+      </button>
+    </nav>
   </div>
 
   <!-- ================= FLOATING BOTTOM-RIGHT COUNTDOWN POPUP DOCK ================= -->
@@ -937,9 +1295,11 @@
         </div>
         <button type="button" onclick="closeModal('fsModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <div class="row-flex">
+      <div id="fsBmBar" class="bm-bar"></div>
+      <div class="row-flex" style="flex-wrap:wrap;">
         <button type="button" onclick="fsGoParent()" class="btn-soft" style="height:32px; font-size:11px;" data-t="fsUp">⬆ ขึ้น 1 ชั้น</button>
-        <button id="btnFsPickDir" type="button" onclick="fsConfirmDir()" class="btn-neon hidden" style="height:32px; font-size:11px; margin-left:auto;" data-t="fsPinThis">⭐ ปักหมุดโฟลเดอร์นี้</button>
+        <button id="btnFsFlat" type="button" onclick="browseFsFlat(gFsCurDir)" class="btn-soft btn-accent" style="height:32px; font-size:11px;" data-t="fsShowAllElf">⚡ แสดง .elf ทุกชั้น</button>
+        <button id="btnFsPickDir" type="button" onclick="fsConfirmDir()" class="btn-neon" style="height:32px; font-size:11px; margin-left:auto;" data-t="fsPinThis">⭐ ปักหมุดโฟลเดอร์นี้</button>
       </div>
       <div id="fsList" class="qf-box" style="max-height:320px;"></div>
     </div>
@@ -970,6 +1330,71 @@
     </div>
   </div>
 
+  <!-- 6. Lite JB autoload.txt Helper Modal -->
+  <div id="liteJbModal" class="hidden modal-bg z2" onclick="if(event.target===this) closeModal('liteJbModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div data-t="ljbTitle" style="font-size:15px; font-weight:900; color:var(--p-pri);">⚙️ ผูกกับ Lite JB อัตโนมัติ</div>
+        <button type="button" onclick="closeModal('liteJbModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div data-t="ljbDesc" style="font-size:12.5px; color:var(--p-mut); line-height:1.5;">
+        จัดการไฟล์ /data/ps5_autoloader/autoload.txt สำหรับ Lite JB — เลือกตั้งเป็นตัวหลัก, ผูกคู่กับ Payload Manager เดิม หรือกดย้อนกลับไปใช้ Payload Manager ได้ตลอดเวลา (ระบบสำรองไฟล์เดิมเป็น autoload.txt.bak อัตโนมัติ)
+      </div>
+
+      <!-- Direct ELF Upload / Self-Update Box -->
+      <div style="padding:11px 12px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid var(--p-border); display:flex; flex-direction:column; gap:8px;">
+        <div class="row-between">
+          <div style="font-size:12px; font-weight:900; color:var(--p-pri);" data-t="ljbElfBoxTitle">📦 ไฟล์ใน /data/ps5_autoloader/</div>
+          <div class="row-flex" style="gap:5px; flex-wrap:wrap;">
+            <span id="ljbElfStatus" class="st-pill off">-</span>
+            <span id="ljbElfldrStatus" class="st-pill off">-</span>
+          </div>
+        </div>
+        <div class="mono truncate" style="font-size:10.5px; color:var(--p-mut);">/data/ps5_autoloader/[PLUG]-ing - Payload.elf</div>
+        <label class="chk-row" style="font-size:11.5px;">
+          <input id="chkUploadReload" type="checkbox" checked />
+          <span data-t="ljbUploadReload">🚀 รันเวอร์ชันใหม่ทันทีหลังอัปโหลด (Auto-Update)</span>
+        </label>
+        <input id="ljbElfFile" type="file" accept=".elf" class="hidden" onchange="uploadLiteJbElf(event)" />
+        <div class="row-flex" style="flex-wrap:wrap;">
+          <button id="btnCopyFromData" type="button" onclick="openFsBrowser('litejb_elf')" class="btn-soft btn-accent" style="flex:1; min-width:160px; height:38px;" data-t="ljbBtnPickData">📂 เลือก .elf จาก /data ใน PS5</button>
+          <button id="btnUploadElf" type="button" onclick="triggerUploadLiteJbElf()" class="btn-soft" style="flex:1; min-width:160px; height:38px;" data-t="ljbBtnUpload">📤 อัปโหลดจากคอม / มือถือ</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px; font-weight:800; color:var(--p-mut); margin-bottom:4px;" data-t="ljbCurLabel">📄 ค่าใน /data/ps5_autoloader/autoload.txt ปัจจุบัน:</div>
+        <div id="ljbCurContent" class="code-pre mono">-</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button data-t="ljbApply" type="button" onclick="installLiteJbAutoload('replace')" class="btn-neon" style="width:100%; height:40px;">💾 ตั้ง [PLUG]-ing เป็นตัวเปิดหลักหลัง Lite JB</button>
+        <button data-t="ljbAppend" type="button" onclick="installLiteJbAutoload('append')" class="btn-soft btn-accent" style="width:100%; height:38px;">➕ ผูกคู่กับตัวเดิม (รันทั้ง Payload Manager + [PLUG]-ing)</button>
+        <button id="btnLjbRestore" data-t="ljbRestore" type="button" onclick="restoreLiteJbAutoload()" class="btn-soft btn-warn" style="width:100%; height:38px;">↩️ ย้อนกลับไปผูก Payload Manager / ค่าเดิม</button>
+      </div>
+      <div class="row-flex" style="justify-content:flex-end;">
+        <button data-t="edBtnCancel" type="button" onclick="closeModal('liteJbModal')" class="btn-soft">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Confirm Kill Process Modal -->
+  <div id="killModal" class="hidden modal-bg z2" onclick="if(event.target===this) closeModal('killModal')">
+    <div class="modal-card" style="max-width:420px; border-color:rgba(239,68,68,0.5);">
+      <div class="modal-head">
+        <div data-t="killTitle" style="font-size:15px; font-weight:900; color:#fca5a5;">⛔ ยืนยันการปิด Payload?</div>
+        <button type="button" onclick="closeModal('killModal')" class="close-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="killDesc" style="font-size:13px; color:var(--p-mut); line-height:1.5;">-</div>
+      <div data-t="killNote" style="font-size:11.5px; padding:9px 11px; border-radius:10px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fecaca;">
+        ระบบจะส่งสัญญาณ SIGTERM ให้ปิดสะอาดก่อน หากไม่ปิดภายใน 0.8 วิ จะส่ง SIGKILL เพื่อคืนแรมทันที
+      </div>
+      <div class="row-flex" style="justify-content:flex-end;">
+        <button data-t="edBtnCancel" type="button" onclick="closeModal('killModal')" class="btn-soft">ยกเลิก</button>
+        <button data-t="killConfirm" type="button" onclick="confirmKillProc()" class="btn-soft btn-danger" style="height:38px; padding:0 16px;">⛔ ปิด Payload นี้</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -983,7 +1408,40 @@
 
     const I18N = {
       th: {
-        tabGames: "คลังเกม", tabQuick: "ส่งเดี่ยว", tabLogs: "บันทึก", tabSettings: "ตั้งค่า",
+        tabGames: "คลังเกม", tabAuto: "ออโต้บูต", tabProcs: "โปรเซส & แรม", tabQuick: "ส่งเดี่ยว", tabLogs: "บันทึก", tabSettings: "ตั้งค่า",
+        dockGames: "เกม", dockQuick: "ส่ง .elf", dockAuto: "Auto", dockProcs: "โปรเซส", dockRest: "โหมดพัก", dockSys: "ระบบ", hdrRest: "Rest",
+        restSummaryTitle: "🛡️ ตัวเสริมที่ถูกคงไว้หลัง Rest Mode", restSeeProcs: "ดูโปรเซสทั้งหมด ›",
+        restTipText: "แนะนำให้ปิดเกมที่เปิดค้างอยู่ก่อนเข้า Rest Mode ทุกครั้งเพื่อป้องกัน kstuff ค้าง • เมื่อตื่นจาก Rest Mode ระบบจะรอ 15 วิให้เครื่องนิ่งก่อนเปิดตัวเสริมกลับอัตโนมัติ",
+        sysHubTitle: "⚙️ ระบบ & ตั้งค่าเพิ่มเติม", sysHubSub: "ซ่อนฟังก์ชันที่ไม่ค่อยได้ใช้ไว้ — แตะแต่ละหัวข้อเพื่อเปิดดูหรือซ่อน", btnCheckConn: "เช็กสถานะ",
+        accRestDesc: "ปิดตัวเสริมก่อนพักเครื่อง • เข้า Rest Mode ทันที • เปิดกลับอัตโนมัติ",
+        accProcsDesc: "ดู Payload .elf ที่กำลังทำงาน แรมจริง RSS และกดปิดเฉพาะตัว",
+        accAutoDesc: "ตั้งค่าครั้งเดียว — รันชุด Payload อัตโนมัติหลังเจลเบรค",
+        accLogChip: "ดู Log",
+        accSetDesc: "พอร์ตเว็บ & elfldr • อัปเดตแอปหน้าสื่อ PS5 • เปลี่ยนชุดธีม",
+        heroPlayNow: "เล่นทันที", heroEdit: "แก้ไขโปรไฟล์", heroTagLast: "เล่นล่าสุด", heroTagReady: "พร้อมเล่น",
+        abTitle: "🚀 ออโต้บูตหลัง Lite JB (Payload Manager)", abSub: "ตั้งค่าให้หลังเปิด Lite JB เด้งเข้า [PLUG]-ing - Payload และรันชุด Payload ที่เปิด Auto ไว้เรียงตามลำดับอัตโนมัติ",
+        btnLiteJb: "ผูกกับ Lite JB", btnOpenPldmgr: "เปิด Payload Manager", btnRunAuto: "รันชุด Auto ตอนนี้",
+        abOptRun: "รันชุด Auto-Start ทันทีหลัง Lite JB", abOptRunSub: "ข้ามตัวที่กำลังทำงานอยู่แล้วอัตโนมัติ (ไม่ยิงซ้ำ)",
+        abOptUi: "📺 เด้งเปิดหน้า [PLUG]-ing บนจอ PS5", abOptUiSub: "เปิด WebView 127.0.0.1:1717 อัตโนมัติหลังรันชุด Auto เสร็จ",
+        abQueueTitle: "⚡ ลำดับ Payload ที่จะรันอัตโนมัติ", abBtnAdd: "+ เพิ่ม .elf เข้าชุด Auto",
+        prLblCnt: "Payload .elf ที่กำลังทำงาน", prLblRam: "แรมจริง (RSS) ที่ Payload ใช้รวม",
+        prSafeTitle: "โหมดป้องกันระบบ", prSafeSub: "ซ่อนโปรเซสระบบ PS5 กันกดปิดพลาด",
+        prShowSys: "แสดงโปรเซสทั้งหมด", prBtnRest: "ปิดตัวเสริมก่อน Rest Mode", prBtnRestNow: "ปิดตัวเสริม + เข้า Rest Mode ทันที", prBtnRef: "รีเฟรช",
+        restCardTitle: "🌙 โหมดพักเครื่อง PS5 (Rest Mode)", restCardSub: "ปิดตัวเสริมที่เสี่ยงค้าง (ShadowMount+, ps5upload ฯลฯ) โดยคง kstuff, Payload Manager และ [PLUG]-ing ไว้",
+        restChkNow: "⚡ เข้า Rest Mode ทันทีหลังปิดตัวเสริม",
+        restChkRestore: "🔄 เปิดตัวเสริมที่ปิดไว้กลับอัตโนมัติ (รอ 15 วิหลังตื่น)",
+        btnRestoreNow: "🔄 เปิดกลับตอนนี้",
+        ljbTitle: "⚙️ ผูกกับ Lite JB อัตโนมัติ", ljbDesc: "จัดการไฟล์ /data/ps5_autoloader/autoload.txt สำหรับ Lite JB — เลือกตั้งเป็นตัวหลัก, ผูกคู่กับ Payload Manager เดิม หรือกดย้อนกลับไปใช้ Payload Manager ได้ตลอดเวลา (สำรองไฟล์เดิมเป็น autoload.txt.bak อัตโนมัติ)",
+        ljbCurLabel: "📄 ค่าใน /data/ps5_autoloader/autoload.txt ปัจจุบัน:",
+        ljbElfBoxTitle: "📦 ไฟล์ใน /data/ps5_autoloader/",
+        ljbUploadReload: "🚀 รันเวอร์ชันใหม่ทันทีหลังอัปโหลด (Auto-Update)",
+        ljbBtnPickData: "📂 เลือก .elf จาก /data ใน PS5",
+        ljbBtnUpload: "📤 อัปโหลดจากคอม / มือถือ",
+        ljbApply: "💾 แทนที่เฉพาะ Payload Manager (เก็บ elfldr & ตัวอื่นไว้ครบ)",
+        ljbAppend: "➕ ผูกคู่กับตัวเดิม (รันทั้ง Payload Manager + [PLUG]-ing)",
+        ljbRestore: "↩️ ย้อนกลับไปผูก Payload Manager / ค่าเดิม",
+        fsShowAllElf: "⚡ แสดง .elf ทุกชั้น",
+        killTitle: "⛔ ยืนยันการปิด Payload?", killNote: "ระบบจะส่งสัญญาณ SIGTERM ให้ปิดสะอาดก่อน หากไม่ปิดภายใน 0.8 วิ จะส่ง SIGKILL เพื่อคืนแรมทันที", killConfirm: "⛔ ปิด Payload นี้",
         cdLabel: "กำลังนับถอยหลังส่ง #4", postTag: "ไฟล์หลังเข้าเกม #4",
         restartWarn: "⚠️ คำเตือน: ควรรีสตาร์ทเครื่อง PS5 ก่อนสลับใช้ชุดเพิ่มเฟรม (Frame Gen / FPS) ตัวอื่น",
         btnAddProfile: "+ โปรไฟล์",
@@ -1016,7 +1474,40 @@
         noElfs: "ไม่พบไฟล์ .elf ในโฟลเดอร์นี้"
       },
       en: {
-        tabGames: "Games", tabQuick: "Quick Send", tabLogs: "Logs", tabSettings: "Settings",
+        tabGames: "Games", tabAuto: "Auto-Boot", tabProcs: "Procs & RAM", tabQuick: "Quick Send", tabLogs: "Logs", tabSettings: "Settings",
+        dockGames: "Games", dockQuick: "Send .elf", dockAuto: "Auto", dockProcs: "Procs", dockRest: "Rest", dockSys: "System", hdrRest: "Rest",
+        restSummaryTitle: "🛡️ Add-ons Kept Alive Across Rest Mode", restSeeProcs: "View All Processes ›",
+        restTipText: "Tip: Close active games before Rest Mode to avoid kstuff panics • On wake, add-ons wait 15s for PS5 to stabilize before auto-restoring.",
+        sysHubTitle: "⚙️ System & Advanced Settings", sysHubSub: "Infrequent tools stay neatly tucked away — tap any section to show or hide", btnCheckConn: "Check Status",
+        accRestDesc: "Close add-ons safely • Enter Rest Mode • Auto-restore on wake",
+        accProcsDesc: "Inspect running .elf payloads, real RSS RAM & terminate individually",
+        accAutoDesc: "Set once — auto-run payloads in order after Lite JB",
+        accLogChip: "View Logs",
+        accSetDesc: "Ports & elfldr • Refresh PS5 Media App • Theme Studio",
+        heroPlayNow: "Play Now", heroEdit: "Edit Profile", heroTagLast: "Last Played", heroTagReady: "Featured",
+        abTitle: "🚀 Lite JB Auto-Boot (Payload Manager)", abSub: "Launch [PLUG]-ing - Payload automatically after Lite JB and run your enabled payloads in order",
+        btnLiteJb: "Link Lite JB", btnOpenPldmgr: "Launch Payload Manager", btnRunAuto: "Run Auto Queue Now",
+        abOptRun: "Run Auto-Start Queue on Boot", abOptRunSub: "Automatically skips payloads that are already running",
+        abOptUi: "📺 Auto-Open [PLUG]-ing UI on PS5", abOptUiSub: "Launches PS5 WebView (127.0.0.1:1717) right after boot queue",
+        abQueueTitle: "⚡ Auto-Start Payload Queue", abBtnAdd: "+ Add .elf to Auto",
+        prLblCnt: "Active .elf Payloads", prLblRam: "Total Payload RAM (RSS)",
+        prSafeTitle: "System Guard Active", prSafeSub: "PS5 system processes hidden to prevent crashes",
+        prShowSys: "Show All Processes", prBtnRest: "Close Add-ons Before Rest Mode", prBtnRestNow: "Close Add-ons + Enter Rest Mode Now", prBtnRef: "Refresh",
+        restCardTitle: "🌙 PS5 Rest Mode Prep", restCardSub: "Safely closes add-ons (ShadowMount+, ps5upload, etc.) while keeping kstuff, Payload Manager & [PLUG]-ing",
+        restChkNow: "⚡ Enter Rest Mode immediately after closing add-ons",
+        restChkRestore: "🔄 Auto re-launch closed add-ons (15s after wake)",
+        btnRestoreNow: "🔄 Restore Now",
+        ljbTitle: "⚙️ Configure Lite JB Autoloader", ljbDesc: "Manage /data/ps5_autoloader/autoload.txt for Lite JB — set as primary loader, run alongside Payload Manager, or revert back to Payload Manager anytime (auto-backs up original to autoload.txt.bak).",
+        ljbCurLabel: "📄 Current /data/ps5_autoloader/autoload.txt:",
+        ljbElfBoxTitle: "📦 Binary in /data/ps5_autoloader/",
+        ljbUploadReload: "🚀 Launch new version immediately after upload (Auto-Update)",
+        ljbBtnPickData: "📂 Pick .elf from PS5 /data",
+        ljbBtnUpload: "📤 Upload from PC / Phone",
+        ljbApply: "💾 Replace Payload Manager Only (Keep elfldr & Other Lines)",
+        ljbAppend: "➕ Run Alongside Existing (Payload Manager + [PLUG]-ing)",
+        ljbRestore: "↩️ Revert Back to Payload Manager / Original",
+        fsShowAllElf: "⚡ Show All Nested .elf",
+        killTitle: "⛔ Terminate Payload?", killNote: "Sends graceful SIGTERM first, then SIGKILL after 800ms if still alive to free RAM.", killConfirm: "⛔ Terminate Payload",
         cdLabel: "Countdown to #4", postTag: "Post-Launch #4",
         restartWarn: "⚠️ Warning: Reboot PS5 before switching Frame Gen / FPS payloads",
         btnAddProfile: "+ Profile",
@@ -1069,6 +1560,9 @@
     let gFsParent = "/data";
     let gPollTimer = null;
     let gWebViewAutoCloseArmed = false;
+    let gAutoload = { auto_run_on_boot: false, auto_open_ui: false, running: false, status: "idle", litejb_configured: false, items: [] };
+    let gProcs = { payload_count: 0, total_payload_rss_bytes: 0, processes: [] };
+    let gPendingKillPid = null;
 
     const isPs5WebView = () => location.hostname === "127.0.0.1" || location.hostname === "localhost";
     function showGoGamePopup(gameName, titleId) {
@@ -1150,7 +1644,12 @@
       const r = await fetch(url, opts);
       const txt = await r.text();
       let data = {};
-      try { data = JSON.parse(txt); } catch (e) { data = { ok: false, detail: txt }; }
+      try {
+        data = JSON.parse(txt);
+      } catch (e) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        throw new Error("Invalid JSON from server");
+      }
       if (!r.ok) throw new Error(data.detail || data.error || ("HTTP " + r.status));
       return data;
     }
@@ -1211,6 +1710,9 @@
       renderThemeList();
       renderLibrary();
       renderRunner();
+      renderAutoload();
+      renderProcs();
+      updateRestBtnLabel();
     }
 
     function toggleLang() {
@@ -1220,14 +1722,44 @@
       showToast(lang === "th" ? "เปลี่ยนเป็นภาษาไทยแล้ว" : "Switched to English");
     }
 
-    function switchTab(name) {
-      ["games", "quick", "logs", "settings"].forEach((k) => {
-        document.getElementById("tab-" + k).classList.toggle("hidden", k !== name);
-        document.getElementById("tabBtn-" + k).classList.toggle("active", k === name);
+    function switchTab(name, openAccId) {
+      let target = name;
+      let autoAcc = openAccId || "";
+      if (name === "logs" || name === "settings") {
+        target = "sys";
+        if (!autoAcc) autoAcc = "acc-" + name;
+      }
+      ["games", "quick", "autoboot", "procs", "rest", "sys"].forEach((k) => {
+        const sec = document.getElementById("tab-" + k);
+        const btn = document.getElementById("tabBtn-" + k);
+        if (sec) sec.classList.toggle("hidden", k !== target);
+        if (btn) btn.classList.toggle("active", k === target);
       });
-      if (name === "quick" && gActiveBm && gQuickFiles.length === 0) loadBookmarkFiles(gActiveBm);
-      if (name === "logs") pollLogs();
-      if (name === "settings") testConnections(false);
+      if (target === "quick" && gActiveBm && gQuickFiles.length === 0) loadBookmarkFiles(gActiveBm);
+      if (target === "autoboot") loadAutoload(false);
+      if (target === "procs" || target === "rest") loadProcs(false);
+      if (target === "sys" && autoAcc) {
+        const el = document.getElementById(autoAcc);
+        if (el) {
+          el.classList.add("open");
+          if (autoAcc === "acc-logs") pollLogs();
+          if (autoAcc === "acc-settings") testConnections(false);
+        }
+      }
+    }
+
+    function toggleAcc(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isOpen = el.classList.toggle("open");
+      if (isOpen) {
+        if (id === "acc-logs") pollLogs();
+        if (id === "acc-settings") testConnections(false);
+      }
+    }
+
+    function openRestQuick() {
+      switchTab("rest");
     }
 
     /* ================= LIBRARY (SMP + PRESETS MERGED) ================= */
@@ -1281,8 +1813,43 @@
       return items;
     }
 
+    function renderHeroSpotlight(all) {
+      const box = document.getElementById("heroSpotlight");
+      if (!box) return;
+      if (!all || !all.length) {
+        box.innerHTML = "";
+        return;
+      }
+      const lastKey = localStorage.getItem("plug_last_game_key") || "";
+      let feat = all.find((x) => x.key === lastKey) || all.find((x) => !!x.preset) || all[0];
+      const p = feat.preset;
+      const isLast = !!(lastKey && feat.key === lastKey);
+      const totalFiles = p ? (getPreList(p).length + getPostList(p).length) : 0;
+      const sub = p
+        ? `${p.subtitle ? esc(p.subtitle) + " • " : ""}${totalFiles} ${esc(t("filesUnit"))} • ${esc(t("delayWord"))} ${p.post_launch_delay_sec || 0} ${esc(t("secUnit"))}`
+        : `${esc(feat.platform)}${feat.title_id ? " • " + esc(feat.title_id) : ""}`;
+      const iconUrl = feat.hasIcon ? `/api/smp/icon?title_id=${encodeURIComponent(feat.title_id)}&hd=1` : "";
+      const keyEnc = encodeURIComponent(feat.key);
+
+      box.innerHTML = `<div class="hero-card">
+        ${iconUrl ? `<img src="${iconUrl}" alt="" class="hero-bg-img" onerror="this.style.display='none'" />` : ""}
+        <div class="hero-overlay"></div>
+        <div class="hero-left">
+          <span class="hero-eyebrow">⭐ ${esc(isLast ? t("heroTagLast") : t("heroTagReady"))}${feat.title_id ? " • " + esc(feat.title_id) : ""}</span>
+          <div class="hero-title truncate">${esc(feat.title_name)}</div>
+          <div class="hero-sub truncate">${sub}</div>
+          <div class="hero-acts">
+            <button type="button" onclick="onTapGame(decodeURIComponent('${keyEnc}'))" class="btn-neon" style="height:40px; padding:0 18px;">▶ ${esc(t("heroPlayNow"))}</button>
+            <button type="button" onclick="openPresetEditor(decodeURIComponent('${keyEnc}'), '${esc(p ? p.id : "")}')" class="btn-soft" style="height:40px; background:rgba(0,0,0,0.48);">✏️ ${esc(t("heroEdit"))}</button>
+          </div>
+        </div>
+        ${iconUrl ? `<img src="${iconUrl}" alt="" class="hero-cover" onerror="this.style.display='none'" />` : ""}
+      </div>`;
+    }
+
     function renderLibrary() {
       const all = buildMergedGames();
+      renderHeroSpotlight(all);
       const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
       const withPresetCount = all.filter((x) => !!x.preset).length;
 
@@ -1356,6 +1923,8 @@
     async function onTapGame(key) {
       const g = findItemByKey(key);
       if (!g) return;
+      localStorage.setItem("plug_last_game_key", g.key);
+      renderHeroSpotlight(buildMergedGames());
       if (g.preset) {
         await startPresetSequence(g.preset.id, g.title_name);
       } else if (g.title_id) {
@@ -1781,6 +2350,72 @@
           <span class="bm-x" onclick="event.stopPropagation(); removeBookmark(decodeURIComponent('${enc}'))">×</span>
         </span>`;
       }).join("");
+
+      const alBar = document.getElementById("alBmBar");
+      if (alBar) {
+        alBar.innerHTML = gBookmarks.map((dir) => {
+          const enc = encodeURIComponent(dir);
+          const lbl = dir.split("/").filter(Boolean).slice(-2).join("/") || dir;
+          return `<span class="bm-chip" onclick="openAutoFromBookmark(decodeURIComponent('${enc}'))" title="${esc(dir)}">
+            <span>⭐ ${esc(lbl)}</span>
+            <span class="bm-x" onclick="event.stopPropagation(); removeBookmark(decodeURIComponent('${enc}'))">×</span>
+          </span>`;
+        }).join("");
+      }
+
+      const fsBar = document.getElementById("fsBmBar");
+      if (fsBar) {
+        fsBar.innerHTML = gBookmarks.map((dir) => {
+          const enc = encodeURIComponent(dir);
+          const lbl = dir.split("/").filter(Boolean).slice(-2).join("/") || dir;
+          const act = gFsCurDir === dir;
+          return `<span class="bm-chip ${act ? "active" : ""}" onclick="onTapFsBookmark(decodeURIComponent('${enc}'))" title="${esc(dir)}">
+            <span>⭐ ${esc(lbl)}</span>
+          </span>`;
+        }).join("");
+      }
+    }
+
+    async function openAutoFromBookmark(dir) {
+      gFsMode = "autoload";
+      gFsTargetInput = null;
+      document.getElementById("fsTitle").textContent = lang === "th" ? "⭐ เลือก .elf เข้าชุด Auto" : "⭐ Pick .elf for Auto-Boot";
+      document.getElementById("btnFsFlat").classList.remove("hidden");
+      openModal("fsModal");
+      await browseFsFlat(dir);
+    }
+
+    async function onTapFsBookmark(dir) {
+      if (gFsMode === "bookmark") await browseFs(dir);
+      else await browseFsFlat(dir);
+    }
+
+    async function browseFsFlat(dir) {
+      try {
+        const d = await api("/api/payloads?dir=" + encodeURIComponent(dir || "/data"));
+        gFsCurDir = d.root || dir || "/data";
+        const parts = gFsCurDir.split("/").filter(Boolean);
+        gFsParent = parts.length > 1 ? "/" + parts.slice(0, -1).join("/") : "/data";
+        document.getElementById("fsPath").textContent = gFsCurDir + (lang === "th" ? " (ทุกโฟลเดอร์ย่อย)" : " (all subfolders)");
+        renderBookmarkBar();
+        const files = d.files || d.payloads || [];
+        const base = gFsCurDir.replace(/\/$/, "") + "/";
+        document.getElementById("fsList").innerHTML = files.length ? files.map((f) => {
+          const full = f.path || (base + f.name);
+          const enc = encodeURIComponent(full);
+          const rel = full.startsWith(base) ? full.slice(base.length) : "";
+          const subDir = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : "";
+          return `<div onclick="pickFsFile(decodeURIComponent('${enc}'))" class="qf-row">
+            <div style="min-width:0; flex:1;">
+              <div class="truncate" style="font-size:12.5px; font-weight:700; color:var(--p-pri);">⚡ ${esc(f.name || basename(full))}</div>
+              ${subDir ? `<div class="mono truncate" style="font-size:10.5px; color:var(--p-mut); margin-top:1px;">📁 ${esc(subDir)}</div>` : ""}
+            </div>
+            <span style="font-size:11px; color:var(--p-ok); flex-shrink:0;">${esc(fmtBytes(f.size_bytes != null ? f.size_bytes : f.size))}</span>
+          </div>`;
+        }).join("") : `<div style="padding:16px; text-align:center; font-size:12px; color:var(--p-mut);">${esc(t("noElfs"))}</div>`;
+      } catch (e) {
+        await browseFs(dir || "/data");
+      }
     }
 
     function selectBookmark(dir) {
@@ -1821,8 +2456,14 @@
         gQuickFiles.map((f) => {
           const full = f.path || (gActiveBm + "/" + f.name);
           const enc = encodeURIComponent(full);
+          const base = gActiveBm ? gActiveBm.replace(/\/$/, "") + "/" : "";
+          const rel = (base && full.startsWith(base)) ? full.slice(base.length) : "";
+          const subDir = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : "";
           return `<div onclick="document.getElementById('quickPath').value=decodeURIComponent('${enc}'); renderQuickList();" class="qf-row ${cur === full ? "selected" : ""}">
-            <span class="truncate" style="font-size:12.5px; font-weight:700;">⚡ ${esc(f.name || basename(full))}</span>
+            <div style="min-width:0; flex:1;">
+              <div class="truncate" style="font-size:12.5px; font-weight:700;">⚡ ${esc(f.name || basename(full))}</div>
+              ${subDir ? `<div class="mono truncate" style="font-size:10.5px; color:var(--p-mut); margin-top:1px;">📁 ${esc(subDir)}</div>` : ""}
+            </div>
             <span style="font-size:11px; color:var(--p-mut); flex-shrink:0;">${esc(fmtBytes(f.size_bytes != null ? f.size_bytes : f.size))}</span>
           </div>`;
         }).join("");
@@ -1840,9 +2481,12 @@
       gFsTargetInput = targetInput || null;
       document.getElementById("fsTitle").textContent = mode === "bookmark"
         ? (lang === "th" ? "⭐ เลือกโฟลเดอร์เพื่อปักหมุด" : "⭐ Pick Folder to Pin")
-        : (lang === "th" ? "📂 เลือกไฟล์จาก /data" : "📂 Pick .elf from /data");
-      document.getElementById("btnFsPickDir").classList.toggle("hidden", mode !== "bookmark");
+        : (mode === "litejb_elf"
+          ? (lang === "th" ? "📦 เลือกไฟล์ [PLUG]-ing .elf เพื่อติดตั้งลง Lite JB" : "📦 Pick .elf to Copy into /data/ps5_autoloader/")
+          : (lang === "th" ? "📂 เลือกไฟล์จาก /data" : "📂 Pick .elf from /data"));
+      document.getElementById("btnFsFlat").classList.toggle("hidden", mode === "bookmark");
       openModal("fsModal");
+      renderBookmarkBar();
       await browseFs(gActiveBm || (gConfig.settings && gConfig.settings.default_scan_dir) || "/data");
     }
 
@@ -1852,6 +2496,7 @@
         gFsCurDir = d.path || d.current_dir || d.dir || dir || "/data";
         gFsParent = d.parent || d.parent_dir || "/data";
         document.getElementById("fsPath").textContent = gFsCurDir;
+        renderBookmarkBar();
 
         const dirs = d.dirs || d.directories || [];
         const files = (d.files || []).filter((f) => (f.name || "").toLowerCase().endsWith(".elf") || (f.name || "").toLowerCase().endsWith(".bin"));
@@ -1888,17 +2533,480 @@
       }
       gActiveBm = gFsCurDir;
       saveBookmarks();
-      closeModal("fsModal");
       loadBookmarkFiles(gFsCurDir);
       showToast((lang === "th" ? "⭐ ปักหมุด " : "⭐ Pinned ") + gFsCurDir);
+      if (gFsMode === "bookmark") {
+        closeModal("fsModal");
+      }
     }
     function pickFsFile(path) {
       closeModal("fsModal");
       if ((gFsMode === "pre" || gFsMode === "post") && gFsTargetInput) gFsTargetInput.value = path;
-      else if (gFsMode === "quick") {
+      else if (gFsMode === "autoload") {
+        addAutoloadItem(path);
+      } else if (gFsMode === "litejb_elf") {
+        copyLiteJbElfFromData(path);
+      } else if (gFsMode === "quick") {
         document.getElementById("quickPath").value = path;
         renderQuickList();
       }
+    }
+
+    /* ================= AUTO-BOOT MANAGER ================= */
+    async function loadAutoload(notify) {
+      try {
+        gAutoload = await api("/api/autoload?_t=" + Date.now());
+        renderAutoload();
+        if (notify) showToast(lang === "th" ? "อัปเดตสถานะ Auto-Boot แล้ว" : "Auto-Boot refreshed");
+      } catch (e) {
+        if (notify) showToast("❌ " + e.message);
+      }
+    }
+
+    function renderAutoload() {
+      const al = gAutoload || { items: [] };
+      document.getElementById("alAutoRun").checked = !!al.auto_run_on_boot;
+      document.getElementById("alOpenUi").checked = !!al.auto_open_ui;
+      const ljb = document.getElementById("liteJbBadge");
+      ljb.className = "st-pill " + (al.litejb_configured ? "on" : "off");
+      ljb.textContent = al.litejb_configured ? (lang === "th" ? "ผูกแล้ว" : "Linked") : (lang === "th" ? "ยังไม่ผูก" : "Not Set");
+      const curBox = document.getElementById("ljbCurContent");
+      if (curBox) {
+        const raw = (al.litejb_current || "").trim();
+        curBox.textContent = raw ? raw : (lang === "th" ? "(ยังไม่มีไฟล์ autoload.txt)" : "(autoload.txt not found)");
+      }
+      const elfSt = document.getElementById("ljbElfStatus");
+      if (elfSt) {
+        if (al.litejb_elf_exists) {
+          elfSt.className = "st-pill on";
+          elfSt.textContent = (lang === "th" ? "✓ [PLUG]-ing (" : "✓ [PLUG]-ing (") + fmtBytes(al.litejb_elf_size || 0) + ")";
+        } else {
+          elfSt.className = "st-pill off";
+          elfSt.textContent = lang === "th" ? "× ยังไม่พบ [PLUG]-ing" : "× Missing [PLUG]-ing";
+        }
+      }
+      const eldrSt = document.getElementById("ljbElfldrStatus");
+      if (eldrSt) {
+        if (al.litejb_elfldr_exists) {
+          eldrSt.className = "st-pill on";
+          eldrSt.style.color = "";
+          eldrSt.textContent = "✓ " + (al.litejb_elfldr_name || "elfldr-ps5.elf");
+        } else {
+          eldrSt.className = "st-pill off";
+          eldrSt.style.color = "#fde68a";
+          eldrSt.textContent = lang === "th" ? "⚠ ไม่พบ elfldr-ps5.elf" : "⚠ Missing elfldr-ps5.elf";
+        }
+      }
+      const items = al.items || [];
+      document.getElementById("alEnabledCnt").textContent = items.filter((x) => x.enabled).length;
+      document.getElementById("alStatusLine").textContent = (al.status && al.status !== "idle")
+        ? `${al.status} • /data/plug_payloads/autoload.json`
+        : "/data/plug_payloads/autoload.json";
+
+      const box = document.getElementById("alList");
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-box">${lang === "th" ? "ยังไม่มีรายการ Auto-Boot — กดปุ่ม '+ เพิ่ม .elf เข้าชุด Auto' ด้านบนเพื่อเลือกไฟล์จาก /data/" : "No Auto-Boot payloads yet — tap '+ Add .elf to Auto' above"}</div>`;
+        return;
+      }
+      box.innerHTML = items.map((it, i) => {
+        const alive = !!it.running;
+        const missing = it.exists === false;
+        const pEnc = encodeURIComponent(it.path);
+        return `<div class="auto-row ${it.enabled ? "" : "off-item"}">
+          <div class="row-flex" style="min-width:0; flex:1;">
+            <span class="step-num">${i + 1}</span>
+            <label class="sw-wrap" title="Auto ON/OFF">
+              <input type="checkbox" ${it.enabled ? "checked" : ""} onchange="toggleAutoloadItem(${i}, this.checked)" />
+              <span class="sw-track"></span>
+            </label>
+            <div style="min-width:0; flex:1;">
+              <div class="row-flex" style="gap:6px;">
+                <span class="truncate" style="font-size:13px; font-weight:900;">${esc(it.file || basename(it.path))}</span>
+                <span class="st-pill ${alive ? "on" : "off"}">${alive ? (lang === "th" ? "● กำลังทำงาน" : "● Running") : (lang === "th" ? "○ หยุดอยู่" : "○ Stopped")}</span>
+                ${missing ? `<span class="st-pill off" style="color:var(--p-err); border-color:rgba(239,68,68,0.45);">${lang === "th" ? "ไม่พบไฟล์" : "Missing"}</span>` : ""}
+              </div>
+              <div class="mono truncate" style="font-size:11px; color:var(--p-mut); margin-top:2px;">${esc(it.path)}</div>
+            </div>
+          </div>
+          <div class="row-flex" style="flex-shrink:0; gap:5px;">
+            <input type="number" class="inp inp-ms mono" value="${it.delay_after_ms != null ? it.delay_after_ms : 1500}" min="0" step="250" style="height:32px; font-size:11.5px;" onchange="setAutoloadDelay(${i}, this.value)" title="Delay ms" />
+            <button type="button" class="btn-soft" style="height:32px; padding:0 8px;" onclick="moveAutoloadItem(${i}, -1)" title="Up">▲</button>
+            <button type="button" class="btn-soft" style="height:32px; padding:0 8px;" onclick="moveAutoloadItem(${i}, 1)" title="Down">▼</button>
+            <button type="button" class="btn-soft btn-accent" style="height:32px; padding:0 9px;" onclick="resendSinglePath(decodeURIComponent('${pEnc}')).then(()=>setTimeout(()=>loadAutoload(false),700))">▶</button>
+            <button type="button" class="btn-soft btn-danger" style="height:32px; padding:0 9px;" onclick="removeAutoloadItem(${i})">×</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function saveAutoload(silent) {
+      const payload = {
+        auto_run_on_boot: document.getElementById("alAutoRun").checked,
+        auto_open_ui: document.getElementById("alOpenUi").checked,
+        items: (gAutoload.items || []).map((x) => ({
+          path: x.path,
+          label: x.label || basename(x.path),
+          delay_after_ms: Math.max(0, parseInt(x.delay_after_ms, 10) || 0),
+          enabled: !!x.enabled
+        }))
+      };
+      try {
+        gAutoload = await api("/api/autoload", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        renderAutoload();
+        if (!silent) showToast(lang === "th" ? "💾 บันทึกชุด Auto-Boot แล้ว" : "💾 Auto-Boot saved");
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function addAutoloadItem(path) {
+      if (!path) return;
+      gAutoload.items = gAutoload.items || [];
+      if (gAutoload.items.some((x) => x.path === path)) {
+        showToast(lang === "th" ? "มีไฟล์นี้อยู่ในชุด Auto แล้ว" : "Already in Auto-Boot list");
+        return;
+      }
+      gAutoload.items.push({ path, label: basename(path), delay_after_ms: 1500, enabled: true });
+      await saveAutoload(false);
+    }
+
+    async function toggleAutoloadItem(idx, val) {
+      if (!gAutoload.items || !gAutoload.items[idx]) return;
+      gAutoload.items[idx].enabled = !!val;
+      await saveAutoload(true);
+    }
+
+    async function setAutoloadDelay(idx, val) {
+      if (!gAutoload.items || !gAutoload.items[idx]) return;
+      gAutoload.items[idx].delay_after_ms = Math.max(0, parseInt(val, 10) || 0);
+      await saveAutoload(true);
+    }
+
+    async function moveAutoloadItem(idx, dir) {
+      const arr = gAutoload.items || [];
+      const ni = idx + dir;
+      if (ni < 0 || ni >= arr.length) return;
+      const tmp = arr[idx]; arr[idx] = arr[ni]; arr[ni] = tmp;
+      await saveAutoload(true);
+    }
+
+    async function removeAutoloadItem(idx) {
+      if (!gAutoload.items) return;
+      gAutoload.items.splice(idx, 1);
+      await saveAutoload(false);
+    }
+
+    async function launchPayloadManager() {
+      const target = "/data/ps5_autoloader/pldmgr.elf";
+      showToast(lang === "th" ? "📦 กำลังเปิด Payload Manager (pldmgr.elf)..." : "📦 Launching Payload Manager (pldmgr.elf)...");
+      try {
+        const res = await api("/api/payload/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: target })
+        });
+        if (res.ok) {
+          showToast(lang === "th" ? "✅ เปิด Payload Manager แล้ว! กดเข้าแอปจากหน้าหลัก PS5 ได้เลย" : "✅ Payload Manager launched!");
+          setTimeout(() => { loadProcs(false); loadAutoload(false); }, 1200);
+        } else {
+          showToast("❌ " + (res.error || "Failed"));
+        }
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function runAutoloadNow() {
+      try {
+        await api("/api/autoload/run", { method: "POST" });
+        showToast(lang === "th" ? "🚀 เริ่มรันชุด Auto-Boot แล้ว..." : "🚀 Auto-Boot queue started...");
+        setTimeout(() => { loadAutoload(false); loadProcs(false); }, 1500);
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function installLiteJbAutoload(mode) {
+      try {
+        const r = await api("/api/autoload/install-litejb", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: mode || "replace" })
+        });
+        showToast((r.ok ? "✅ " : "⚠️ ") + (r.message || "Done"));
+        await loadAutoload(false);
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function restoreLiteJbAutoload() {
+      try {
+        const r = await api("/api/autoload/restore-litejb", { method: "POST" });
+        showToast((r.ok ? "↩️ " : "⚠️ ") + (r.message || "Restored"));
+        await loadAutoload(false);
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    function triggerUploadLiteJbElf() {
+      if (isPs5WebView()) {
+        /* PS5 WebView doesn't support OS <input type=file> (triggers CE-116960-3) -> open built-in /data picker instead! */
+        showToast(lang === "th" ? "📂 เปิดหน้าเลือกไฟล์จาก /data บน PS5 ให้แทนแล้ว (หรือเปิดจากมือถือเพื่ออัปโหลดจากคอม)" : "📂 Opening PS5 /data picker (use PC/Phone browser for local uploads)");
+        openFsBrowser("litejb_elf");
+        return;
+      }
+      document.getElementById("ljbElfFile").click();
+    }
+
+    async function copyLiteJbElfFromData(path) {
+      if (!path) return;
+      const runNow = !!(document.getElementById("chkUploadReload") && document.getElementById("chkUploadReload").checked);
+      showToast(lang === "th" ? `📦 กำลังคัดลอก ${basename(path)} ลง /data/ps5_autoloader/...` : `📦 Copying ${basename(path)}...`);
+      try {
+        const r = await api("/api/autoload/copy-elf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path, run: runNow })
+        });
+        if (r.restarting) {
+          showToast(lang === "th" ? "✅ อัปเดตสำเร็จ! กำลังเปิดเวอร์ชันใหม่และรีเฟรชหน้าใน 3 วิ..." : "✅ Updated! Launching new version & reloading...");
+          setTimeout(() => { location.reload(); }, 3200);
+        } else {
+          showToast(lang === "th" ? `✅ คัดลอกลง /data/ps5_autoloader/ แล้ว (${fmtBytes(r.size)})` : `✅ Copied to /data/ps5_autoloader/ (${fmtBytes(r.size)})`);
+          await loadAutoload(false);
+        }
+      } catch (e) {
+        showToast("❌ " + e.message);
+      }
+    }
+
+    async function uploadLiteJbElf(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (!f) return;
+      const runNow = !!(document.getElementById("chkUploadReload") && document.getElementById("chkUploadReload").checked);
+      const btn = document.getElementById("btnUploadElf");
+      if (btn) btn.disabled = true;
+      showToast(lang === "th" ? `📤 กำลังส่ง ${f.name} (${fmtBytes(f.size)}) ไปยัง PS5...` : `📤 Uploading ${f.name}...`);
+      try {
+        const r = await api("/api/autoload/upload-elf" + (runNow ? "?run=1" : ""), {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: f
+        });
+        if (r.restarting) {
+          showToast(lang === "th" ? "✅ อัปเดตสำเร็จ! กำลังเปิดเวอร์ชันใหม่และรีเฟรชหน้าใน 3 วิ..." : "✅ Updated! Launching new version & reloading...");
+          setTimeout(() => { location.reload(); }, 3200);
+        } else {
+          showToast(lang === "th" ? `✅ บันทึกไปยัง /data/ps5_autoloader/ แล้ว (${fmtBytes(r.size)})` : `✅ Saved to /data/ps5_autoloader/ (${fmtBytes(r.size)})`);
+          await loadAutoload(false);
+        }
+      } catch (e) {
+        showToast("❌ " + e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    /* ================= RUNNING PAYLOADS & RAM MONITOR ================= */
+    function fmtUptime(sec) {
+      sec = Math.max(0, Number(sec) || 0);
+      if (sec < 60) return lang === "th" ? `${sec} วิ` : `${sec}s`;
+      const m = Math.floor(sec / 60);
+      if (m < 60) return lang === "th" ? `${m} นาที` : `${m}m`;
+      const h = Math.floor(m / 60);
+      return lang === "th" ? `${h} ชม. ${m % 60} น.` : `${h}h ${m % 60}m`;
+    }
+
+    async function loadProcs(notify) {
+      try {
+        const showSys = document.getElementById("prShowSys") && document.getElementById("prShowSys").checked ? "1" : "0";
+        gProcs = await api(`/api/procs?all=${showSys}&_t=${Date.now()}`);
+        renderProcs();
+        if (notify) showToast(lang === "th" ? `อัปเดตแล้ว (${gProcs.payload_count || 0} Payload)` : `Refreshed (${gProcs.payload_count || 0} payloads)`);
+      } catch (e) {
+        if (notify) showToast("❌ " + e.message);
+      }
+    }
+
+    function renderProcs() {
+      const cnt = Number(gProcs.payload_count) || 0;
+      const totRss = Number(gProcs.total_payload_rss_bytes) || 0;
+      document.getElementById("prCount").textContent = lang === "th" ? `${cnt} ตัว` : `${cnt}`;
+      document.getElementById("prTotalRam").textContent = fmtBytes(totRss);
+      const badge = document.getElementById("procTabCnt");
+      badge.textContent = cnt;
+      badge.classList.toggle("hidden", cnt <= 0);
+      renderRestResumeBox();
+
+      const q = (document.getElementById("prSearch").value || "").trim().toLowerCase();
+      let list = (gProcs.processes || []).slice();
+      if (q) {
+        list = list.filter((p) =>
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.comm || "").toLowerCase().includes(q) ||
+          String(p.pid).includes(q)
+        );
+      }
+
+      const box = document.getElementById("prList");
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-box">${lang === "th" ? "ไม่พบโปรเซสที่ตรงเงื่อนไข" : "No matching running processes"}</div>`;
+        return;
+      }
+
+      const showSys = document.getElementById("prShowSys").checked;
+      const maxRef = showSys ? (256 * 1024 * 1024) : (32 * 1024 * 1024);
+
+      box.innerHTML = list.map((p) => {
+        const rss = Number(p.rss_bytes) || 0;
+        const vsz = Number(p.vsz_bytes) || 0;
+        const pct = Math.min(100, Math.max(5, (rss / maxRef) * 100));
+        const ramCls = rss >= 16 * 1024 * 1024 ? "ram-hi" : (rss >= 6 * 1024 * 1024 ? "ram-med" : "ram-low");
+        let act = "";
+        if (p.is_self) {
+          act = `<span class="st-pill on" style="padding:6px 11px;">✨ ${lang === "th" ? "ตัวแอปนี้" : "Self"}</span>`;
+        } else if (p.is_sys) {
+          act = `<span class="st-pill off" style="padding:6px 11px;">🔒 ${lang === "th" ? "ระบบ PS5" : "System"}</span>`;
+        } else {
+          act = `<button type="button" class="btn-soft btn-danger" style="height:34px; padding:0 13px;" onclick="askKillProc(${p.pid}, decodeURIComponent('${encodeURIComponent(p.name || p.comm)}'), ${rss})">⛔ ${lang === "th" ? "ปิด" : "Kill"}</button>`;
+        }
+
+        return `<div class="proc-row">
+          <div style="min-width:0;">
+            <div class="row-flex" style="gap:6px;">
+              <span class="dot-live" style="${p.is_sys ? "background:#60a5fa; box-shadow:0 0 8px #60a5fa;" : ""}"></span>
+              <span class="truncate" style="font-size:13.5px; font-weight:900;">${esc(p.name || p.comm)}</span>
+              <span class="mono" style="font-size:10.5px; padding:2px 6px; border-radius:6px; background:rgba(255,255,255,0.08); color:var(--p-sec);">PID ${p.pid}</span>
+            </div>
+            <div class="mono truncate" style="font-size:11px; color:var(--p-mut); margin-top:3px;">
+              comm: ${esc(p.comm)} • ${p.threads || 1} th • ${fmtUptime(p.uptime_sec)}
+            </div>
+          </div>
+          <div>
+            <div class="row-between" style="font-size:11.5px;">
+              <span style="font-weight:900; color:#fff;">🧠 ${fmtBytes(rss)} <span style="font-size:10px; color:var(--p-mut); font-weight:600;">RSS</span></span>
+              <span class="mono" style="font-size:10.5px; color:var(--p-mut);">VSZ ${fmtBytes(vsz)}</span>
+            </div>
+            <div class="ram-track"><div class="ram-fill ${ramCls}" style="width:${pct}%;"></div></div>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">${act}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function askKillProc(pid, name, rss) {
+      gPendingKillPid = pid;
+      document.getElementById("killDesc").innerHTML = lang === "th"
+        ? `ต้องการปิด <b style="color:#fff;">${esc(name)}</b> (PID <span class="mono">${pid}</span>) หรือไม่?<br>จะคืนแรมประมาณ <b style="color:var(--p-ok);">${esc(fmtBytes(rss))}</b>`
+        : `Terminate <b style="color:#fff;">${esc(name)}</b> (PID <span class="mono">${pid}</span>)?<br>Frees approx. <b style="color:var(--p-ok);">${esc(fmtBytes(rss))}</b> RAM`;
+      openModal("killModal");
+    }
+
+    async function confirmKillProc() {
+      if (!gPendingKillPid) return;
+      const pid = gPendingKillPid;
+      gPendingKillPid = null;
+      closeModal("killModal");
+      try {
+        const r = await api("/api/procs/kill", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pid }) });
+        showToast((r.ok ? "⛔ " : "❌ ") + (r.message || "Done"));
+        await Promise.all([loadProcs(false), loadAutoload(false)]);
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    function updateRestBtnLabel() {
+      const chk = document.getElementById("chkEnterRestNow");
+      const txt = document.getElementById("btnRestMainText");
+      if (!chk || !txt) return;
+      txt.textContent = chk.checked ? t("prBtnRestNow") : t("prBtnRest");
+    }
+
+    function onToggleEnterRestNow(val) {
+      localStorage.setItem("plug_enter_rest_now", val ? "1" : "0");
+      updateRestBtnLabel();
+    }
+
+    async function onToggleAutoRestoreRest(val) {
+      try {
+        await api("/api/procs/rest-config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ auto_restore_after_rest: !!val })
+        });
+        showToast(lang === "th"
+          ? (val ? "🔄 เปิดระบบเปิดตัวเสริมกลับอัตโนมัติหลัง Rest Mode แล้ว" : "⏸ ปิดการเปิดตัวเสริมกลับอัตโนมัติแล้ว")
+          : (val ? "🔄 Auto-restore on Rest Mode wake enabled" : "⏸ Auto-restore disabled"));
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    function renderRestResumeBox() {
+      const rr = gProcs && gProcs.rest_resume ? gProcs.rest_resume : null;
+      const chk = document.getElementById("chkAutoRestoreRest");
+      if (chk && rr && typeof rr.auto_restore === "boolean") {
+        chk.checked = rr.auto_restore;
+      }
+      const strip = document.getElementById("restSavedStrip");
+      const titleEl = document.getElementById("restSavedTitle");
+      const chipsEl = document.getElementById("restSavedChips");
+      const btn = document.getElementById("btnRestoreNow");
+      if (!strip || !titleEl || !chipsEl) return;
+
+      const items = (rr && Array.isArray(rr.items)) ? rr.items : [];
+      if (!items.length) {
+        strip.classList.add("hidden");
+        return;
+      }
+      strip.classList.remove("hidden");
+      const foundCnt = items.filter((x) => x.found).length;
+      const restoredCnt = items.filter((x) => x.restored).length;
+      if (rr.restoring) {
+        titleEl.style.color = "#fde68a";
+        titleEl.textContent = lang === "th" ? "⏳ กำลังเปิดตัวเสริมกลับอัตโนมัติ..." : "⏳ Restoring closed add-ons...";
+      } else if (foundCnt === 0) {
+        titleEl.style.color = "#fbbf24";
+        titleEl.textContent = lang === "th"
+          ? `⚠️ ไม่พบไฟล์ .elf ของ ${items.length} ตัวนี้ใน /data (ตรวจสอบโฟลเดอร์ Payload)`
+          : `⚠️ Could not locate .elf files for these ${items.length} add-on(s) under /data`;
+      } else if (rr.pending) {
+        titleEl.style.color = "#6ee7b7";
+        titleEl.textContent = lang === "th"
+          ? `📌 บันทึกคิวเปิดกลับหลังตื่นจาก Rest Mode (${foundCnt}/${items.length} ไฟล์พร้อมส่ง)`
+          : `📌 Queued for Rest Mode wake restore (${foundCnt}/${items.length} ready)`;
+      } else {
+        titleEl.style.color = "#6ee7b7";
+        titleEl.textContent = lang === "th"
+          ? `✅ เปิดตัวเสริมกลับเรียบร้อยแล้ว (${restoredCnt || foundCnt}/${items.length} ตัว)`
+          : `✅ Restored closed add-ons (${restoredCnt || foundCnt}/${items.length})`;
+      }
+      chipsEl.innerHTML = items.map((it) => {
+        const cls = it.found ? "ok" : "miss";
+        const ico = it.restored ? "✓" : (it.found ? "●" : "?");
+        return `<span class="rest-chip ${cls}" title="${esc(it.path || "ไม่พบไฟล์บน /data")}">${ico} ${esc(it.name)}</span>`;
+      }).join("");
+      if (btn) btn.disabled = !!(rr.restoring || foundCnt === 0);
+    }
+
+    async function restoreSavedProcsNow() {
+      try {
+        const r = await api("/api/procs/restore-now", { method: "POST" });
+        showToast((r.ok ? "🔄 " : "⚠️ ") + (r.message || "Done"));
+        setTimeout(() => { loadProcs(false); }, 1800);
+      } catch (e) { showToast("❌ " + e.message); }
+    }
+
+    async function killRestMode() {
+      const chk = document.getElementById("chkEnterRestNow");
+      const enterStandby = !!(chk && chk.checked);
+      try {
+        const r = await api("/api/procs/kill-restmode", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ enter_standby: enterStandby })
+        });
+        if (enterStandby) {
+          showToast(lang === "th"
+            ? `🌙 ${r.message || "ปิดตัวเสริมแล้ว"} • กำลังเข้า Rest Mode ใน 3.5 วิ...`
+            : `🌙 ${r.message || "Add-ons closed"} • Entering Rest Mode in 3.5s...`);
+        } else {
+          showToast("🌙 " + (r.message || "Done"));
+        }
+        await Promise.all([loadProcs(false), loadAutoload(false)]);
+      } catch (e) { showToast("❌ " + e.message); }
     }
 
     /* ================= LOGS & SETTINGS & DIAGNOSTICS ================= */
@@ -1991,6 +3099,8 @@
       document.getElementById("setScanDir").value = s.default_scan_dir || "/data/plug_payloads";
       document.getElementById("stElfTitle").textContent = `elfldr :${s.elfldr_port || 9021}`;
       document.getElementById("stSmpTitle").textContent = `ShadowMount+ :${s.smp_port || 10101}`;
+      const accSet = document.getElementById("accSetPort");
+      if (accSet) accSet.textContent = ":" + (s.http_port || 1717);
       if (d.sequence) gSeq = d.sequence;
       applyLang();
     }
@@ -2034,8 +3144,15 @@
           gWebViewAutoCloseArmed = false;
           showGoGamePopup(s.preset_name || s.title_id, s.title_id);
         }
-        if (!document.getElementById("tab-logs").classList.contains("hidden")) {
+        const sysVisible = !document.getElementById("tab-sys").classList.contains("hidden");
+        if (sysVisible && document.getElementById("acc-logs").classList.contains("open")) {
           await pollLogs();
+        }
+        if (!document.getElementById("tab-procs").classList.contains("hidden") || !document.getElementById("tab-rest").classList.contains("hidden")) {
+          await loadProcs(false);
+        }
+        if (!document.getElementById("tab-autoboot").classList.contains("hidden") && gAutoload.running) {
+          await loadAutoload(false);
         }
         schedulePoll(s.active ? 500 : 2800);
       } catch (e) {
@@ -2046,10 +3163,13 @@
     (async function boot() {
       applyTheme(curTheme, true);
       loadBookmarks();
+      const savedRest = localStorage.getItem("plug_enter_rest_now");
+      const restChk = document.getElementById("chkEnterRestNow");
+      if (restChk) restChk.checked = (savedRest === "1");
       applyLang();
       try {
         await refreshAll(false);
-        await pollLogs();
+        await Promise.all([pollLogs(), loadAutoload(false), loadProcs(false)]);
         testConnections(false);
       } catch (e) {
         showToast("❌ " + e.message);

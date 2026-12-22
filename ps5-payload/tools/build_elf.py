@@ -26,6 +26,8 @@ SOURCES = [
     "elf_sender.c",
     "app_launcher.c",
     "media_shortcut.c",
+    "proc_manager.c",
+    "autoload.c",
     "sequence.c",
     "http_server.c",
 ]

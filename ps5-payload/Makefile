@@ -8,7 +8,7 @@ endif
 ELF     := [PLUG]-ing - Payload.elf
 SRCS    := src/main.c src/json_util.c src/logger.c src/config.c src/presets.c \
            src/scanner.c src/elf_sender.c src/app_launcher.c src/media_shortcut.c \
-           src/sequence.c src/http_server.c
+           src/proc_manager.c src/autoload.c src/sequence.c src/http_server.c
 ASMS    := src/media_assets.S
 CFLAGS  := -std=c11 -Os -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter
 LDFLAGS := -Wl,--gc-sections -Wl,--strip-debug -Wl,--no-as-needed \

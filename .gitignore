@@ -13,6 +13,7 @@ ps5-payload/*.o
 output/*.elf
 output/*.bin
 output/*.log
+output/USB_RECOVERY/
 payloads/*.elf
 payloads/*.bin
 

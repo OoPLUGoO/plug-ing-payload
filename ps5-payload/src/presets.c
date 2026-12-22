@@ -1,6 +1,7 @@
 #include "presets.h"
 #include "json_util.h"
 #include "logger.h"
+#include "proc_manager.h"
 
 #include <ctype.h>
 #include <dirent.h>
@@ -206,6 +207,7 @@ static bool parse_preset_obj(const jval_t *root, const char *fallback_id, game_p
             if (d < 0) d = 0;
             if (d > 60000) d = 60000;
             p->pre_payloads[p->pre_count].delay_after_ms = d;
+            proc_manager_register_name(p->pre_payloads[p->pre_count].path);
             p->pre_count++;
         }
     }
@@ -235,6 +237,7 @@ static bool parse_preset_obj(const jval_t *root, const char *fallback_id, game_p
             if (d < 0) d = 0;
             if (d > 60000) d = 60000;
             p->post_payloads[p->post_count].delay_after_ms = d;
+            proc_manager_register_name(p->post_payloads[p->post_count].path);
             p->post_count++;
         }
     }

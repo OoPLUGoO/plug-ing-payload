@@ -1,4 +1,5 @@
 #include "elf_sender.h"
+#include "proc_manager.h"
 #include "scanner.h"
 
 #include <arpa/inet.h>
@@ -183,5 +184,6 @@ bool elf_send_loopback(const char *path, int port, int timeout_sec, elf_send_res
     fclose(f);
     res->elapsed_ms = (int)(monotonic_ms() - t0);
     res->ok = ok;
+    if (ok) proc_manager_register_name(safe_path);
     return ok;
 }

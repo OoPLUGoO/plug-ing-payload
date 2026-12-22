@@ -1,4 +1,4 @@
-const CACHE_NAME = "plug-ing-payload-v3";
+const CACHE_NAME = "plug-ing-payload-v5";
 const APP_SHELL = [
   "/",
   "/manifest.json",

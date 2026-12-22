@@ -1,4 +1,5 @@
 #include "app_launcher.h"
+#include "autoload.h"
 #include "common.h"
 #include "config.h"
 #include "http_server.h"
@@ -36,6 +37,7 @@ int main(int argc, char *argv[]) {
     (void)argv;
 
     signal(SIGPIPE, SIG_IGN);
+    signal(SIGHUP, SIG_IGN);
 
     char base_dir[MAX_PATH_LEN];
     char presets_dir[MAX_PATH_LEN];
@@ -51,6 +53,7 @@ int main(int argc, char *argv[]) {
     app_config_t cfg;
     config_load(&cfg);
     presets_init_and_seed();
+    autoload_init();
 
 #ifndef HOST_TEST
     uint32_t fw = kernel_get_fw_version();

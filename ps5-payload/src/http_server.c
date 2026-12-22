@@ -1,5 +1,6 @@
 #include "http_server.h"
 #include "app_launcher.h"
+#include "autoload.h"
 #include "common.h"
 #include "config.h"
 #include "elf_sender.h"
@@ -7,6 +8,7 @@
 #include "logger.h"
 #include "media_shortcut.h"
 #include "presets.h"
+#include "proc_manager.h"
 #include "scanner.h"
 #include "sequence.h"
 #include "web_assets.h"
@@ -20,8 +22,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/select.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/time.h>
+#include <time.h>
 #include <unistd.h>
 
 #define MAX_REQ_BODY (64 * 1024)
@@ -834,6 +839,190 @@ static void handle_request(int fd, const char *method, const char *full_path, co
         return;
     }
 
+    /* Auto-Boot / Payload Manager endpoints */
+    if (strcmp(method, "GET") == 0 && strcmp(path, "/api/autoload") == 0) {
+        strbuf_t sb;
+        sb_init(&sb, 1024);
+        autoload_to_json(&sb);
+        send_json(fd, 200, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "PUT") == 0 && strcmp(path, "/api/autoload") == 0) {
+        char err[256] = "";
+        if (!autoload_update_from_json(body, err, sizeof(err))) {
+            send_json_error(fd, 400, err);
+            return;
+        }
+        strbuf_t sb;
+        sb_init(&sb, 1024);
+        autoload_to_json(&sb);
+        send_json(fd, 200, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/autoload/run") == 0) {
+        char err[256] = "";
+        if (!autoload_run_now(err, sizeof(err))) {
+            send_json_error(fd, 409, err);
+            return;
+        }
+        send_json(fd, 200, "{\"ok\":true}");
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/autoload/install-litejb") == 0) {
+        jval_t *root = jval_parse(body);
+        const char *mode = jval_str(jval_get(root, "mode"), "replace");
+        bool append_mode = (strcmp(mode, "append") == 0);
+        jval_free(root);
+
+        char msg[256] = "";
+        bool ok = autoload_install_litejb(append_mode, msg, sizeof(msg));
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        sb_append(&sb, "{\"ok\":");
+        sb_append(&sb, ok ? "true" : "false");
+        sb_append(&sb, ",\"message\":");
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, ok ? 200 : 500, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/autoload/restore-litejb") == 0) {
+        char msg[256] = "";
+        bool ok = autoload_restore_litejb(msg, sizeof(msg));
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        sb_append(&sb, "{\"ok\":");
+        sb_append(&sb, ok ? "true" : "false");
+        sb_append(&sb, ",\"message\":");
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, ok ? 200 : 500, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/autoload/copy-elf") == 0) {
+        jval_t *root = jval_parse(body);
+        const char *fp = jval_str(jval_get(root, "path"), "");
+        bool run_now = jval_bool(jval_get(root, "run"), false);
+        char fp_copy[MAX_PATH_LEN];
+        strlcpy_s(fp_copy, fp, sizeof(fp_copy));
+        jval_free(root);
+
+        if (!fp_copy[0]) {
+            send_json_error(fd, 400, "path is required");
+            return;
+        }
+        uint64_t sz = 0;
+        char msg[256] = "";
+        bool ok = autoload_copy_elf_from_data(fp_copy, run_now, &sz, msg, sizeof(msg));
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        char num[128];
+        snprintf(num, sizeof(num), "{\"ok\":%s,\"size\":%llu,\"restarting\":%s,\"message\":",
+                 ok ? "true" : "false", (unsigned long long)sz, (ok && run_now) ? "true" : "false");
+        sb_append(&sb, num);
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, ok ? 200 : 400, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    /* Running Payloads & RAM Monitor endpoints */
+    if (strcmp(method, "GET") == 0 && strcmp(path, "/api/procs") == 0) {
+        char all_v[16] = "";
+        bool include_sys = query_get(query, "all", all_v, sizeof(all_v)) &&
+                           (strcmp(all_v, "1") == 0 || strcmp(all_v, "true") == 0);
+        strbuf_t sb;
+        sb_init(&sb, 2048);
+        proc_manager_list_json(include_sys, &sb);
+        send_json(fd, 200, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/procs/kill") == 0) {
+        jval_t *root = jval_parse(body);
+        int pid = (int)jval_int(jval_get(root, "pid"), -1);
+        jval_free(root);
+        if (pid <= 1) {
+            send_json_error(fd, 400, "Valid pid is required");
+            return;
+        }
+        char msg[256] = "";
+        bool ok = proc_manager_kill_pid((pid_t)pid, msg, sizeof(msg));
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        sb_append(&sb, "{\"ok\":");
+        sb_append(&sb, ok ? "true" : "false");
+        sb_append(&sb, ",\"message\":");
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, ok ? 200 : 400, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/procs/kill-restmode") == 0) {
+        jval_t *root = jval_parse(body);
+        bool enter_standby = jval_bool(jval_get(root, "enter_standby"), false);
+        jval_free(root);
+
+        uint64_t freed = 0;
+        char msg[256] = "";
+        int killed = proc_manager_kill_non_essential(&freed, msg, sizeof(msg));
+        if (enter_standby) {
+            /* Give killed daemons (ShadowMount+, tailscale, ps5upload) 3.5s to release kernel mounts/sockets */
+            proc_manager_schedule_rest_mode(3500);
+        }
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        char num[160];
+        snprintf(num, sizeof(num), "{\"ok\":true,\"killed\":%d,\"freed_bytes\":%llu,\"entering_standby\":%s,\"message\":",
+                 killed, (unsigned long long)freed, enter_standby ? "true" : "false");
+        sb_append(&sb, num);
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, 200, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/procs/rest-config") == 0) {
+        jval_t *root = jval_parse(body);
+        const jval_t *v = jval_get(root, "auto_restore_after_rest");
+        bool enabled = (v && v->type == JVAL_BOOL) ? v->u.b : true;
+        jval_free(root);
+        config_set_auto_restore(enabled);
+        char resp[96];
+        snprintf(resp, sizeof(resp), "{\"ok\":true,\"auto_restore_after_rest\":%s}", enabled ? "true" : "false");
+        send_json(fd, 200, resp);
+        return;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/procs/restore-now") == 0) {
+        char msg[256] = "";
+        bool ok = proc_manager_restore_saved_now(msg, sizeof(msg));
+        strbuf_t sb;
+        sb_init(&sb, 384);
+        sb_append(&sb, "{\"ok\":");
+        sb_append(&sb, ok ? "true" : "false");
+        sb_append(&sb, ",\"message\":");
+        sb_append_json_str(&sb, msg);
+        sb_append(&sb, "}");
+        send_json(fd, ok ? 200 : 400, sb.data);
+        sb_free(&sb);
+        return;
+    }
+
     /* Logs */
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/logs") == 0) {
         char sid[32] = "";
@@ -882,6 +1071,7 @@ static void *client_thread(void *arg) {
     size_t used = 0;
     size_t hdr_end = 0;
     size_t content_len = 0;
+    size_t raw_content_len = 0;
 
     while (used + 1 < sizeof(hdr_buf)) {
         ssize_t r = recv(fd, hdr_buf + used, sizeof(hdr_buf) - 1 - used, 0);
@@ -896,7 +1086,10 @@ static void *client_thread(void *arg) {
                 if (!eol) break;
                 if (strncasecmp(line, "Content-Length:", 15) == 0) {
                     long cl = strtol(line + 15, NULL, 10);
-                    if (cl > 0 && cl <= MAX_REQ_BODY) content_len = (size_t)cl;
+                    if (cl > 0) {
+                        raw_content_len = (size_t)cl;
+                        if (cl <= MAX_REQ_BODY) content_len = (size_t)cl;
+                    }
                 }
                 line = eol + 2;
             }
@@ -906,6 +1099,108 @@ static void *client_thread(void *arg) {
 
     if (hdr_end == 0) {
         close(fd);
+        return NULL;
+    }
+
+    char method[16] = "";
+    char full_path[512] = "";
+    if (sscanf(hdr_buf, "%15s %511s", method, full_path) != 2) {
+        close(fd);
+        return NULL;
+    }
+
+    /* Streamed binary .elf upload directly to /data/ps5_autoloader/[PLUG]-ing - Payload.elf (max 16 MB, 32 KB buffer) */
+    if (strcmp(method, "POST") == 0 && strncmp(full_path, "/api/autoload/upload-elf", 24) == 0) {
+        const size_t MAX_ELF_UPLOAD = 16 * 1024 * 1024;
+        if (raw_content_len < 64 || raw_content_len > MAX_ELF_UPLOAD) {
+            send_json_error(fd, 400, "Invalid ELF size (must be 64B - 16MB)");
+            close(fd);
+            return NULL;
+        }
+        char dir[MAX_PATH_LEN];
+        char dst[MAX_PATH_LEN + 64];
+        char tmp[MAX_PATH_LEN + 72];
+        snprintf(dir, sizeof(dir), "%s/ps5_autoloader", plug_data_root());
+        snprintf(dst, sizeof(dst), "%s/[PLUG]-ing - Payload.elf", dir);
+        snprintf(tmp, sizeof(tmp), "%s.tmp", dst);
+        (void)mkdir(dir, 0777);
+
+        FILE *out = fopen(tmp, "wb");
+        if (!out) {
+            send_json_error(fd, 500, "Cannot open /data/ps5_autoloader/ for writing");
+            close(fd);
+            return NULL;
+        }
+
+        uint8_t magic[4] = {0, 0, 0, 0};
+        size_t written = 0;
+        bool ok = true;
+
+        size_t already = (used > hdr_end) ? (used - hdr_end) : 0;
+        if (already > raw_content_len) already = raw_content_len;
+        if (already > 0) {
+            size_t mc = already < 4 ? already : 4;
+            memcpy(magic, hdr_buf + hdr_end, mc);
+            if (fwrite(hdr_buf + hdr_end, 1, already, out) != already) ok = false;
+            written += already;
+        }
+
+        uint8_t *chunk = (uint8_t *)malloc(32768);
+        if (!chunk) ok = false;
+        while (ok && written < raw_content_len) {
+            size_t want = raw_content_len - written;
+            if (want > 32768) want = 32768;
+            ssize_t r = recv(fd, chunk, want, 0);
+            if (r <= 0) {
+                ok = false;
+                break;
+            }
+            if (written < 4) {
+                size_t need = 4 - written;
+                size_t mc = (size_t)r < need ? (size_t)r : need;
+                memcpy(magic + written, chunk, mc);
+            }
+            if (fwrite(chunk, 1, (size_t)r, out) != (size_t)r) {
+                ok = false;
+                break;
+            }
+            written += (size_t)r;
+        }
+        free(chunk);
+        if (fclose(out) != 0) ok = false;
+
+        if (!ok || written != raw_content_len) {
+            remove(tmp);
+            send_json_error(fd, 400, "Upload interrupted or write failed");
+            close(fd);
+            return NULL;
+        }
+        if (magic[0] != 0x7f || magic[1] != 'E' || magic[2] != 'L' || magic[3] != 'F') {
+            remove(tmp);
+            send_json_error(fd, 400, "File is not a valid PS5 .elf binary");
+            close(fd);
+            return NULL;
+        }
+        if (rename(tmp, dst) != 0) {
+            remove(tmp);
+            send_json_error(fd, 500, "Failed replacing target .elf in /data/ps5_autoloader/");
+            close(fd);
+            return NULL;
+        }
+
+        bool run_now = (strstr(full_path, "run=1") != NULL);
+        logger_log("success", "update", "Uploaded %s (%zu bytes, run_now=%d)", dst, written, run_now ? 1 : 0);
+
+        char resp[320];
+        snprintf(resp, sizeof(resp),
+                 "{\"ok\":true,\"size\":%zu,\"restarting\":%s,\"path\":\"/data/ps5_autoloader/[PLUG]-ing - Payload.elf\",\"message\":\"Saved %zu bytes to /data/ps5_autoloader/[PLUG]-ing - Payload.elf\"}",
+                 written, run_now ? "true" : "false", written);
+        send_json(fd, 200, resp);
+        close(fd);
+
+        if (run_now) {
+            autoload_schedule_self_reload(900);
+        }
         return NULL;
     }
 
@@ -930,11 +1225,7 @@ static void *client_thread(void *arg) {
         body_ptr = body_alloc;
     }
 
-    char method[16] = "";
-    char full_path[512] = "";
-    if (sscanf(hdr_buf, "%15s %511s", method, full_path) == 2) {
-        handle_request(fd, method, full_path, body_ptr);
-    }
+    handle_request(fd, method, full_path, body_ptr);
 
     free(body_alloc);
     close(fd);
@@ -951,32 +1242,66 @@ static void *media_shortcut_thread(void *arg) {
     return NULL;
 }
 
+static int open_listen_socket(int target_port) {
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) return -1;
+
+    int opt = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+#ifdef SO_REUSEPORT
+    setsockopt(fd, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt));
+#endif
+
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+    addr.sin_port = htons((uint16_t)target_port);
+
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) == 0 && listen(fd, 16) == 0) {
+        return fd;
+    }
+    close(fd);
+    return -1;
+}
+
+static int rebind_after_resume(int old_srv, int target_port, const char *reason, bool is_true_wake) {
+    if (old_srv >= 0) close(old_srv);
+    g_listen_fd = -1;
+    logger_log("warn", "http", "Re-binding HTTP listener on :%d (%s)...", target_port, reason);
+
+    /* Wait for PS5 network stack to finish coming back up after Rest Mode */
+    for (int attempt = 0; attempt < 15 && !g_server_stop; ++attempt) {
+        usleep(attempt == 0 ? 1500000 : 1000000);
+        int nfd = open_listen_socket(target_port);
+        if (nfd >= 0) {
+            g_listen_fd = nfd;
+            char ip[64];
+            http_server_get_local_ip(ip, sizeof(ip));
+            logger_log("success", "http", "HTTP listener recovered on http://%s:%d", ip, target_port);
+            if (is_true_wake) {
+                char msg[128];
+                snprintf(msg, sizeof(msg), "Rest Mode Ready: http://%s:%d", ip, target_port);
+                ps5_notify_toast("[PLUG]-ing - Payload", msg);
+                /* ONLY restore payloads on confirmed wall-clock jump wake (never during standby entry!) */
+                proc_manager_on_rest_resume();
+            }
+            return nfd;
+        }
+    }
+    return -1;
+}
+
 int http_server_run(int port) {
     int target_port = (port >= 1 && port <= 65535 && port != 8090) ? port : 1717;
     int srv = -1;
     g_server_stop = 0;
 
     for (int attempt = 0; attempt < 6; ++attempt) {
-        int fd = socket(AF_INET, SOCK_STREAM, 0);
-        if (fd < 0) break;
+        srv = open_listen_socket(target_port);
+        if (srv >= 0) break;
 
-        int opt = 1;
-        setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
-
-        struct sockaddr_in addr;
-        memset(&addr, 0, sizeof(addr));
-        addr.sin_family = AF_INET;
-        addr.sin_addr.s_addr = htonl(INADDR_ANY);
-        addr.sin_port = htons((uint16_t)target_port);
-
-        if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) == 0 && listen(fd, 16) == 0) {
-            srv = fd;
-            break;
-        }
-        int be = errno;
-        close(fd);
-
-        if (attempt == 0 && be == EADDRINUSE) {
+        if (attempt == 0) {
             logger_log("info", "http", "Port %d in use - asking previous instance to stop...", target_port);
             request_old_instance_shutdown(target_port);
         }
@@ -1018,17 +1343,97 @@ int http_server_run(int port) {
         pthread_attr_destroy(&scattr);
     }
 
+    /* Trigger Auto-Boot queue + optional PS5 WebView launch in background */
+    autoload_trigger_on_boot(target_port);
+
+    time_t last_tick = time(NULL);
+    int consecutive_errs = 0;
+
     while (!g_server_stop) {
+        time_t now = time(NULL);
+        /* Confirmed Rest Mode wake: CPU slept so wall-clock jumped >= 12s since last 2s tick */
+        if (last_tick > 0 && now > last_tick && (now - last_tick) >= 12) {
+            int nfd = rebind_after_resume(srv, target_port, "Rest Mode wake detected", true);
+            if (nfd >= 0) {
+                srv = nfd;
+                consecutive_errs = 0;
+            }
+            last_tick = time(NULL);
+            continue;
+        }
+        last_tick = time(NULL);
+
+        /* Stay completely quiet if socket dropped while PS5 is transitioning into Rest Mode */
+        if (srv < 0) {
+            if (proc_manager_is_entering_standby()) {
+                usleep(1000000);
+                continue;
+            }
+            int nfd = rebind_after_resume(-1, target_port, "socket closed", false);
+            if (nfd < 0) {
+                usleep(1000000);
+                continue;
+            }
+            srv = nfd;
+            last_tick = time(NULL);
+        }
+
+        fd_set rfds;
+        FD_ZERO(&rfds);
+        FD_SET(srv, &rfds);
+        struct timeval tv;
+        tv.tv_sec = 2;
+        tv.tv_usec = 0;
+        int sel = select(srv + 1, &rfds, NULL, NULL, &tv);
+        if (sel == 0) {
+            /* Normal 2s idle tick; loop back to check Rest Mode wake */
+            continue;
+        }
+        if (sel < 0) {
+            if (g_server_stop) break;
+            if (errno == EINTR) continue;
+            if (proc_manager_is_entering_standby()) {
+                if (srv >= 0) { close(srv); srv = -1; g_listen_fd = -1; }
+                usleep(1000000);
+                continue;
+            }
+            consecutive_errs++;
+            if (errno == EBADF || errno == EINVAL || consecutive_errs >= 3) {
+                time_t wake_now = time(NULL);
+                bool true_wake = (last_tick > 0 && wake_now > last_tick && (wake_now - last_tick) >= 12);
+                srv = rebind_after_resume(srv, target_port, "select error after suspend", true_wake);
+                last_tick = time(NULL);
+                consecutive_errs = 0;
+            } else {
+                usleep(100000);
+            }
+            continue;
+        }
+
         struct sockaddr_in cli;
         socklen_t clen = sizeof(cli);
         int cfd = accept(srv, (struct sockaddr *)&cli, &clen);
         if (cfd < 0) {
             if (g_server_stop) break;
             if (errno == EINTR) continue;
-            if (errno == EBADF || errno == EINVAL) break;
-            usleep(50000);
+            if (proc_manager_is_entering_standby()) {
+                if (srv >= 0) { close(srv); srv = -1; g_listen_fd = -1; }
+                usleep(1000000);
+                continue;
+            }
+            consecutive_errs++;
+            if (errno == EBADF || errno == EINVAL || errno == ENETDOWN || errno == ENETRESET || consecutive_errs >= 3) {
+                time_t wake_now = time(NULL);
+                bool true_wake = (last_tick > 0 && wake_now > last_tick && (wake_now - last_tick) >= 12);
+                srv = rebind_after_resume(srv, target_port, "accept error after suspend", true_wake);
+                last_tick = time(NULL);
+                consecutive_errs = 0;
+            } else {
+                usleep(50000);
+            }
             continue;
         }
+        consecutive_errs = 0;
 
         int *pfd = (int *)malloc(sizeof(int));
         if (!pfd) {
@@ -1048,9 +1453,7 @@ int http_server_run(int port) {
         pthread_attr_destroy(&attr);
     }
 
-    if (g_listen_fd >= 0) {
-        close(g_listen_fd);
-        g_listen_fd = -1;
-    }
+    if (srv >= 0) close(srv);
+    g_listen_fd = -1;
     return 0;
 }
