@@ -553,15 +553,18 @@ bool autoload_install_litejb(bool append_mode, char *msg_out, size_t msg_cap) {
     struct stat st;
     bool elf_ready = (stat(elf_dst, &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 0);
     if (!elf_ready) {
-        const char *candidates[6] = {
+        const char *candidates[9] = {
+            "/data/ps5_autoloader/plug-ing-payload.elf",
+            "/data/ps5_autoloader/PLUG.-ing.-.Payload.elf",
             "/data/OnionHEN/payloads/[PLUG]-ing - Payload.elf",
+            "/data/OnionHEN/payloads/plug-ing-payload.elf",
             "/data/pldmgr/payloads/local/[PLUG]-ing - Payload.elf",
             "/data/pldmgr/payloads/[PLUG]-ing - Payload.elf",
             "/data/payloads/[PLUG]-ing - Payload.elf",
             "/data/plug_payloads/[PLUG]-ing - Payload.elf",
             "/data/homebrew/[PLUG]-ing - Payload.elf"
         };
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < 9; ++i) {
             if (stat(candidates[i], &st) == 0 && S_ISREG(st.st_mode)) {
                 if (copy_file_bytes(candidates[i], elf_dst)) {
                     elf_ready = true;

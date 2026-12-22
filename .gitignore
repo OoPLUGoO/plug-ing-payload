@@ -12,6 +12,7 @@ ps5-payload/*.o
 # Built Binaries & Logs (upload .elf to GitHub Releases instead)
 output/*.elf
 output/*.bin
+output/*.zip
 output/*.log
 output/USB_RECOVERY/
 payloads/*.elf
