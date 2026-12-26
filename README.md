@@ -7,13 +7,13 @@
 ### **One-Tap PS5 Automated Payload Launcher, Auto-Boot Manager & Rest Mode Companion**
 **MAKE BY PLUG**
 
-![Platform](https://img.shields.io/badge/Platform-PlayStation%205-0070D1?style=for-the-badge&logo=playstation&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-PS5%20(up%20to%20FW%2014.42)-0070D1?style=for-the-badge&logo=playstation&logoColor=white)
 ![Size](https://img.shields.io/badge/ELF%20Size-595%20KB-ff2a85?style=for-the-badge)
 ![UI](https://img.shields.io/badge/Web%20UI-100%25%20Offline%20PWA-10b981?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-Thai%20%2F%20English-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)
 
-[![Download Latest Release](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20%5BPLUG%5D--ing%20-%20Payload.elf-v1.1.0-ff2a85?style=for-the-badge&logo=github)](https://github.com/OoPLUGoO/plug-ing-payload/releases/latest)
+[![Download Latest Release](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20%5BPLUG%5D--ing%20-%20Payload.elf-v1.1.1-ff2a85?style=for-the-badge&logo=github)](https://github.com/OoPLUGoO/plug-ing-payload/releases/latest)
 
 **[🇹🇭 ภาษาไทย](#-ภาษาไทย) • [🇺🇸 English](#-english) • [📸 ภาพตัวอย่าง](#-screenshots--ภาพตัวอย่าง) • [🚀 วิธีติดตั้ง](#-วิธีติดตั้งและใช้งาน-quick-start) • [🛠️ วิธีคอมไพล์](#-build-from-source)**
 
@@ -29,7 +29,8 @@
 
 **`[PLUG]-ing - Payload`** คือ Native PS5 `.elf` Payload แบบ **Standalone** ที่รันค้างไว้บนตัวเครื่อง PS5 ได้เลยเหมือน `ShadowMountPlus` — **ไม่ต้องเปิดคอม ไม่ต้องต่อเน็ต** ครบจบในแอปเดียวทั้ง **คลังเกมกดเล่นทีเดียวจบ**, **ระบบ Auto-Boot หลัง Lite JB**, **ตัวจัดการโปรเซส & แรมสด**, และ **โหมดพักเครื่อง Rest Mode อัตโนมัติ**!
 
-### 🆕 มีอะไรใหม่ใน v1.1.0?
+### 🆕 มีอะไรใหม่ใน v1.1.1?
+- 🔥 **รองรับ PS5 FW 14.23 / 14.40 / 14.42 (ElNino / BreadJS):** อัปเดต `ps5-payload-sdk` CRT ล่าสุด (`dfcd88c`) พร้อมเคอร์เนลออฟเซ็ต FW `14.23`, `14.40`, `14.42` และแพตช์แก้บั๊ก `rtld` + `kernel_proc_copyin/copyout`
 - ✨ **ยกเครื่อง UI โฉมใหม่ (Spotlight Hero + Floating Bottom Glass Dock):** หน้าหลักโล่งสะอาดตา โชว์การ์ดเกมเด่นขนาดใหญ่ด้านบนพร้อมปกเบลอจาก ShadowMount+ และแถบเมนู Glass Dock ลอยด้านล่าง 6 ปุ่ม (**`🎮 เกม`** • **`⚡ ส่ง .elf`** • **`🚀 Auto`** • **`📊 โปรเซส`** • **`🌙 โหมดพัก`** • **`⚙️ ระบบ`** แบบพับซ่อน/แสดง)
 - 🚀 **ระบบ Auto-Boot หลัง Lite JB (Payload Manager):**
   - จัดคิว `.elf` ที่จะรันอัตโนมัติหลังเจลเบรค (สูงสุด 16 ไฟล์, เปิด/ปิดรายตัว, สลับลำดับ, ตั้งหน่วงเวลา `ms`, ข้ามตัวที่ทำงานอยู่แล้วอัตโนมัติ)
@@ -130,7 +131,8 @@ flowchart LR
 
 It combines **one-tap modded game automation**, **Lite JB Auto-Boot management**, a **live kernel Process & RAM monitor**, and **Rest Mode add-on cleanup + auto-restore** into one sleek console/mobile dashboard — no PC required!
 
-### 🆕 New in v1.1.0
+### 🆕 New in v1.1.1
+- **Full PS5 FW 14.23 / 14.40 / 14.42 Support (ElNino / BreadJS)**: Rebuilt with the latest `ps5-payload-dev/sdk` CRT (`dfcd88c`) adding kernel offsets for FW `14.23`, `14.40`, and `14.42`, plus upstream `rtld` and `kernel_proc_copyin/copyout` fixes.
 - **Redesigned Spotlight + Floating Bottom Glass Dock UI**: Clean featured game hero card with blurred ShadowMount+ HD backdrop, 6-tab floating dock (`Games`, `Send .elf`, `Auto`, `Procs`, `Rest`, `System`), and collapsible accordion panels for Logs & Settings.
 - **Lite JB Auto-Boot Manager (`🚀 Auto`)**: Up to 16 ordered payloads with per-item toggles & delays, automatic skip for already-running payloads, optional PS5 WebView auto-open, one-tap **Launch Payload Manager**, safe `autoload.txt` linking/reversion, and **one-click Self-Update** (via PC/phone upload or on-PS5 `/data` picker).
 - **Live Kernel Process & RAM Monitor (`📊 Procs`)**: Reads real PS5 `kinfo_proc` RSS/VSZ memory usage via `sysctl`, safely hides & protects PS5 OS processes and `ps5u-*` helper children, and lets you cleanly terminate individual `.elf` payloads.

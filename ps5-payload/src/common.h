@@ -8,7 +8,7 @@
 #include <string.h>
 
 #define APP_NAME            "[PLUG]-ing - Payload"
-#define APP_VERSION         "1.1.0-ps5"
+#define APP_VERSION         "1.1.1-ps5"
 
 #define MAX_PATH_LEN        512
 #define MAX_STR_LEN         160
